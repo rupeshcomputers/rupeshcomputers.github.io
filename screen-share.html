@@ -22,7 +22,6 @@
         .card-shadow {
             box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
         }
-        /* रिमोट स्क्रीन पर कर्सर इंडिकेटर एनीमेशन */
         @keyframes pulseRing {
             0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
             100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
@@ -53,8 +52,8 @@
                     <i class="fa-solid fa-desktop"></i>
                 </div>
                 <div>
-                    <h2 class="text-base sm:text-lg font-black tracking-tight text-slate-900">लाइव स्क्रीन शेयर एवं रिमोट कंट्रोल (AnyDesk Style)</h2>
-                    <p class="text-xs text-slate-500 font-medium">दूसरे कंप्यूटर या मोबाइल से लाइव स्क्रीन देखें और माउस व कीबोर्ड से पूरा कंट्रोल करें</p>
+                    <h2 class="text-base sm:text-lg font-black tracking-tight text-slate-900">लाइव स्क्रीन शेयर एवं रिमोट कंट्रोल</h2>
+                    <p class="text-xs text-slate-500 font-medium">मोबाइल या दूसरे कंप्यूटर से लाइव स्क्रीन देखें, फ़ाइलें भेजें और पूरा माउस-कीबोर्ड कंट्रोल पाएं</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -72,28 +71,33 @@
     <!-- Main Workspace -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow space-y-6">
 
-        <!-- Technical Truth & Full Mouse/Keyboard Bridge Banner -->
-        <div class="bg-indigo-950 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-indigo-800/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-            <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Full Access Control</span>
-                    <h3 class="text-sm sm:text-base font-extrabold">असली Windows माउस व कीबोर्ड कंट्रोल कैसे काम करता है?</h3>
+        <!-- Clear 2-Mode Usage Guide Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-indigo-800/70 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">आसान उपयोग गाइड</span>
+                    <h3 class="text-sm sm:text-base font-extrabold">दोनों तरह से उपयोग करें — बिना किसी झंझट के:</h3>
                 </div>
-                <p class="text-xs text-indigo-200 leading-relaxed max-w-3xl">
-                    वेब ब्राउज़र सुरक्षा कारणों से सीधे दूसरे ऐप में माउस क्लिक नहीं कर सकते। इसलिए जिस कंप्यूटर का <strong>पूरा माउस व कीबोर्ड कंट्रोल (Full Access)</strong> देना है, उस पर नीचे दिया गया <strong>1-क्लिक रिमोट कंट्रोल ब्रिज (.BAT)</strong> चला दें—फिर आप अपने मोबाइल या दूसरे कंप्यूटर से उस PC के किसी भी फ़ोल्डर, ब्राउज़र या सॉफ़्टवेयर को सीधे चला सकेंगे!
-                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-indigo-100 pt-0.5">
+                    <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/10">
+                        <strong class="text-amber-300">1. केवल स्क्रीन देखने व डेटा भेजने के लिए:</strong> किसी भी फ़ाइल को डाउनलोड करने की ज़रूरत नहीं है—सीधे कोड या QR से जुड़ें।
+                    </div>
+                    <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/10">
+                        <strong class="text-emerald-300">2. पूरा माउस व कीबोर्ड कंट्रोल (Full Access) के लिए:</strong> जिस PC को चलाना है, उस पर केवल यह <strong>1-क्लिक ब्रिज (.BAT)</strong> चालू रखें।
+                    </div>
+                </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button type="button" onclick="downloadRemoteControlBridgeBat()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 rounded-2xl text-xs font-black transition shadow-md flex items-center gap-2">
-                    <i class="fa-solid fa-download"></i><span>1-क्लिक माउस/कीबोर्ड ब्रिज (.BAT)</span>
+            <div class="shrink-0 self-stretch sm:self-center flex items-center">
+                <button type="button" onclick="downloadRemoteControlBridgeBat()" class="w-full sm:w-auto px-4 py-3 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 rounded-2xl text-xs font-black transition shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i><span>माउस/कीबोर्ड ब्रिज (.BAT) डाउनलोड करें</span>
                 </button>
             </div>
         </div>
 
-        <!-- Two-Column Control Hub: Share My Screen (Host) vs View & Control Remote Screen (Controller) -->
+        <!-- Two-Column Control Hub -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-            <!-- CARD 1: SHARE MY SCREEN (HOST / जिस कंप्यूटर को कंट्रोल करवाना है) -->
+            <!-- CARD 1: SHARE MY SCREEN (HOST PC) -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 card-shadow border border-slate-200/90 flex flex-col justify-between space-y-5">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
@@ -103,7 +107,7 @@
                             </span>
                             <div>
                                 <h3 class="text-sm sm:text-base font-black text-slate-900">1. अपनी स्क्रीन शेयर करें (Host PC)</h3>
-                                <p class="text-[11px] text-slate-500">इस कंप्यूटर की स्क्रीन दूसरे डिवाइस पर दिखाएं व कंट्रोल दें</p>
+                                <p class="text-[11px] text-slate-500">इस कंप्यूटर की लाइव स्क्रीन दिखाएं और मनचाहा कंट्रोल दें</p>
                             </div>
                         </div>
                         <span id="bridge-status-badge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
@@ -115,24 +119,24 @@
                     <div class="bg-gradient-to-br from-teal-50 to-emerald-50/70 border border-teal-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
                         <div class="bg-white p-2.5 rounded-2xl border-2 border-teal-300 shadow-xs shrink-0 text-center">
                             <div id="host-qrcode" class="w-28 h-28 flex items-center justify-center text-xs text-slate-400">QR...</div>
-                            <span class="block mt-1 text-[10px] font-bold text-teal-800">स्कैन करें</span>
+                            <span class="block mt-1 text-[10px] font-bold text-teal-800">मोबाइल से स्कैन करें</span>
                         </div>
                         <div class="flex-grow text-center sm:text-left space-y-2.5 w-full">
-                            <p class="text-xs font-bold text-slate-700">आपका रिमोट कनेक्शन कोड (ID):</p>
+                            <p class="text-xs font-bold text-slate-700">आपका कनेक्शन कोड (ID):</p>
                             <div class="flex items-center justify-center sm:justify-start gap-2">
                                 <span id="my-share-code" class="text-2xl sm:text-3xl font-black font-mono tracking-[0.18em] text-slate-900 bg-white px-4 py-2 rounded-2xl border-2 border-teal-300 select-all">
                                     ------
                                 </span>
-                                <button type="button" onclick="copyMyShareCode()" class="px-3.5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-xs font-extrabold transition shadow-xs">
+                                <button type="button" onclick="copyMyShareCode()" class="px-3.5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-xs font-extrabold transition shadow-xs" title="कोड कॉपी करें">
                                     <i class="fa-solid fa-copy"></i>
                                 </button>
                             </div>
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
                                 <button type="button" onclick="copyInviteUrl()" class="px-3 py-1.5 bg-white hover:bg-teal-50 text-slate-800 border border-teal-200 rounded-xl text-[11px] font-bold transition">
-                                    <i class="fa-solid fa-link text-blue-600 mr-1"></i>डायरेक्ट लिंक कॉपी
+                                    <i class="fa-solid fa-link text-blue-600 mr-1"></i>लिंक कॉपी करें
                                 </button>
                                 <button type="button" onclick="checkLocalBridgeStatus(true)" class="px-3 py-1.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-[11px] font-bold transition">
-                                    <i class="fa-solid fa-plug-circle-check mr-1"></i>ब्रिज जाँचें
+                                    <i class="fa-solid fa-plug-circle-check mr-1"></i>ब्रिज स्थिति जाँचें
                                 </button>
                             </div>
                         </div>
@@ -143,13 +147,13 @@
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-extrabold text-slate-800 flex items-center gap-2 cursor-pointer">
                                 <input type="checkbox" id="allow-remote-control-chk" checked class="w-4 h-4 accent-teal-600 rounded">
-                                <span>माउस क्लिक और कीबोर्ड टाइपिंग की पूरी अनुमति दें (Full Access)</span>
+                                <span>माउस क्लिक और कीबोर्ड कंट्रोल की अनुमति दें (Full Access)</span>
                             </label>
                         </div>
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-semibold text-slate-600 flex items-center gap-2 cursor-pointer">
                                 <input type="checkbox" id="share-system-audio-chk" checked class="w-4 h-4 accent-teal-600 rounded">
-                                <span>सिस्टम की आवाज़ (Audio) भी साथ में शेयर करें</span>
+                                <span>कंप्यूटर की आवाज़ (System Audio) भी साथ भेजें</span>
                             </label>
                         </div>
                     </div>
@@ -158,15 +162,15 @@
                 <!-- Start / Stop Screen Share Buttons -->
                 <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
                     <button type="button" id="start-share-btn" onclick="startScreenSharing()" class="flex-grow py-3.5 px-5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 active:scale-98 text-white rounded-2xl text-sm font-black transition shadow-md shadow-teal-500/20 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-play"></i><span>अभी स्क्रीन शेयर शुरू करें</span>
+                        <i class="fa-solid fa-play"></i><span>स्क्रीन शेयर शुरू करें</span>
                     </button>
                     <button type="button" id="stop-share-btn" onclick="stopScreenSharing()" class="hidden py-3.5 px-5 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-sm font-black transition shadow-md flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-stop"></i><span>स्क्रीन शेयर रोकें</span>
+                        <i class="fa-solid fa-stop"></i><span>स्क्रीन शेयर बंद करें</span>
                     </button>
                 </div>
             </div>
 
-            <!-- CARD 2: CONNECT & CONTROL REMOTE PC (CONTROLLER / जिस डिवाइस से देखना व चलाना है) -->
+            <!-- CARD 2: CONNECT & CONTROL REMOTE PC -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 card-shadow border border-slate-200/90 flex flex-col justify-between space-y-5">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
@@ -175,48 +179,48 @@
                                 <i class="fa-solid fa-computer-mouse"></i>
                             </span>
                             <div>
-                                <h3 class="text-sm sm:text-base font-black text-slate-900">2. दूसरे कंप्यूटर को चलाएं (Remote Control)</h3>
-                                <p class="text-[11px] text-slate-500">सामने वाले PC का 6-अंकीय कोड डालकर लाइव स्क्रीन व कंट्रोल पाएं</p>
+                                <h3 class="text-sm sm:text-base font-black text-slate-900">2. दूसरे कंप्यूटर से जुड़ें (Viewer / Control)</h3>
+                                <p class="text-[11px] text-slate-500">सामने वाले PC का 6-अंकीय कोड डालें और लाइव स्क्रीन देखें व चलाएं</p>
                             </div>
                         </div>
                         <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                            PC व मोबाइल दोनों से
+                            मोबाइल व PC सपोर्ट
                         </span>
                     </div>
 
                     <!-- Enter Remote ID Form -->
                     <div class="bg-gradient-to-br from-indigo-50 to-blue-50/70 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-3">
                         <label for="remote-id-input" class="block text-xs font-extrabold text-slate-800">
-                            जिस कंप्यूटर की स्क्रीन देखनी व चलानी है, उसका 6-अंकीय कोड डालें:
+                            सामने वाले कंप्यूटर का 6-अंकीय कोड यहाँ लिखें:
                         </label>
                         <form onsubmit="connectToRemoteScreen(event)" class="flex gap-2">
                             <input type="tel" inputmode="numeric" pattern="[0-9]*" id="remote-id-input" maxlength="6" placeholder="जैसे: 739204"
                                 autocomplete="off"
                                 class="flex-grow min-w-0 px-4 py-3 text-xl sm:text-2xl text-center font-mono font-black tracking-[0.2em] bg-white border-2 border-indigo-300 rounded-2xl focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-600 text-slate-900">
                             <button type="submit" id="connect-remote-btn" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white rounded-2xl text-xs sm:text-sm font-black transition shadow-md shadow-indigo-500/20 flex items-center gap-1.5 shrink-0">
-                                <i class="fa-solid fa-arrow-right-to-bracket"></i><span>कनेक्ट करें</span>
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i><span>जुड़ें (Connect)</span>
                             </button>
                         </form>
                     </div>
 
-                    <!-- Mobile Virtual Mouse & Keyboard Quick Guide -->
+                    <!-- Mobile & PC Touch Shortcuts -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2 text-xs">
                         <div class="font-extrabold text-slate-800 flex items-center gap-1.5">
-                            <i class="fa-solid fa-mobile-screen-button text-indigo-600"></i>
-                            <span>मोबाइल और कंप्यूटर से चलाने के शॉर्टकट:</span>
+                            <i class="fa-solid fa-hand-pointer text-indigo-600"></i>
+                            <span>मोबाइल फुलस्क्रीन व माउस चलाने के आसान संकेत:</span>
                         </div>
                         <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
-                            <li><strong>Left Click:</strong> लाइव स्क्रीन पर कहीं भी क्लिक या मोबाइल पर टैप करें।</li>
-                            <li><strong>Right Click / Double Click:</strong> ऊपर दिए गए टूलबार बटन या माउस का दायां बटन दबाएं।</li>
-                            <li><strong>Keyboard Typing:</strong> रिमोट स्क्रीन पर क्लिक करके सीधे कीबोर्ड से टाइप करें (मोबाइल पर "कीबोर्ड खोलें" बटन दबाएं)।</li>
+                            <li><strong>एक टैप (Single Tap):</strong> Left Click &nbsp;|&nbsp; <strong>दो बार टैप (Double Tap):</strong> फ़ाइल/फ़ोल्डर खोलें</li>
+                            <li><strong>उंगली सरकाएं:</strong> माउस कर्सर चलाएं &nbsp;|&nbsp; <strong>दो उंगलियों से स्लाइड:</strong> पेज स्क्रॉल करें</li>
+                            <li><strong>टाइपिंग:</strong> मोबाइल पर <strong>"कीबोर्ड खोलें"</strong> दबाकर सीधे कंप्यूटर में लिखें।</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Live Activity Log Box -->
+                <!-- Live Activity Status Bar -->
                 <div class="bg-slate-900 text-slate-200 rounded-2xl p-3 text-[11px] font-mono flex items-center justify-between">
-                    <span id="live-activity-log" class="truncate pr-2 text-emerald-300">● सिस्टम तैयार है — कोड शेयर करें या डालें।</span>
-                    <span id="fps-badge" class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-slate-300 shrink-0">HD 60 FPS</span>
+                    <span id="live-activity-log" class="truncate pr-2 text-emerald-300">● सिस्टम तैयार है — कोड शेयर करें या डालकर जुड़ें।</span>
+                    <span id="fps-badge" class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-slate-300 shrink-0">HD Live</span>
                 </div>
             </div>
 
@@ -229,13 +233,13 @@
             <div class="bg-slate-900 text-white px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="text-xs sm:text-sm font-black tracking-wide">लाइव रिमोट स्क्रीन (<span id="connected-remote-label">Connected</span>)</span>
+                    <span class="text-xs sm:text-sm font-black tracking-wide">लाइव स्क्रीन (<span id="connected-remote-label">Connected</span>)</span>
                     <span id="control-mode-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         माउस व कीबोर्ड सक्रिय
                     </span>
                 </div>
 
-                <!-- Quick Remote Actions (Useful especially on Mobile Touchscreens) -->
+                <!-- Quick Remote Actions -->
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" onclick="triggerRemoteSpecialAction('double-click')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-[11px] font-bold border border-slate-700 transition">
                         Double Click
@@ -252,31 +256,50 @@
                     <button type="button" onclick="sendSpecialKey('Alt+F4')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-rose-900/60 text-rose-300 rounded-xl text-[11px] font-bold border border-slate-700 transition">
                         Alt+F4
                     </button>
-                    <button type="button" onclick="toggleFullscreenViewer()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-[11px] font-bold border border-slate-700 transition" title="फुलस्क्रीन">
-                        <i class="fa-solid fa-expand"></i>
+                    <button type="button" onclick="toggleFullscreenViewer()" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-[11px] font-extrabold transition flex items-center gap-1" title="फुलस्क्रीन">
+                        <i class="fa-solid fa-expand"></i><span>फुलस्क्रीन</span>
                     </button>
                     <button type="button" onclick="disconnectRemoteViewer()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-[11px] font-extrabold transition">
-                        डिस्कनेक्ट
+                        बंद करें
                     </button>
                 </div>
             </div>
 
-            <!-- Hidden Mobile Keyboard Capture Input -->
+            <!-- Mobile Keyboard Proxy Input -->
             <input type="text" id="mobile-remote-keyboard-proxy" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                 placeholder="यहाँ टाइप किया गया हर अक्षर सीधे रिमोट कंप्यूटर पर टाइप होगा..."
                 class="w-full bg-slate-900 text-amber-300 text-xs px-4 py-2 border-b border-slate-800 focus:outline-none focus:bg-slate-800">
 
             <!-- Interactive Video Screen Container -->
-            <div id="video-stage" tabindex="0" class="relative w-full bg-black flex items-center justify-center overflow-hidden cursor-crosshair select-none focus:outline-none" style="min-height: 420px; max-height: 75vh;">
+            <div id="video-stage" tabindex="0" class="relative w-full bg-black flex items-center justify-center overflow-hidden cursor-crosshair select-none focus:outline-none touch-none" style="min-height: 420px; max-height: 75vh;">
                 <video id="remote-screen-video" autoplay playsinline class="w-full h-full object-contain pointer-events-none"></video>
                 
                 <!-- Visual Remote Cursor Overlay -->
                 <div id="remote-cursor-dot" class="hidden absolute w-4 h-4 -ml-2 -mt-2 rounded-full bg-rose-500/80 border-2 border-white shadow-lg pointer-events-none transition-all duration-75"></div>
+
+                <!-- Mobile Fullscreen Floating Quick Action Dock -->
+                <div id="fs-floating-dock" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-2xl">
+                    <button type="button" onclick="sendControlCommand({ type: 'mouse-click', x: lastNormX, y: lastNormY })" class="px-2.5 py-1.5 bg-emerald-600 text-white rounded-xl text-[11px] font-extrabold active:scale-95">
+                        Click
+                    </button>
+                    <button type="button" onclick="sendControlCommand({ type: 'mouse-dblclick', x: lastNormX, y: lastNormY })" class="px-2.5 py-1.5 bg-blue-600 text-white rounded-xl text-[11px] font-extrabold active:scale-95">
+                        2x Click
+                    </button>
+                    <button type="button" onclick="sendControlCommand({ type: 'mouse-rightclick', x: lastNormX, y: lastNormY })" class="px-2.5 py-1.5 bg-slate-700 text-white rounded-xl text-[11px] font-extrabold active:scale-95">
+                        Right
+                    </button>
+                    <button type="button" onclick="focusMobileKeyboardInput()" class="px-2.5 py-1.5 bg-indigo-600 text-white rounded-xl text-[11px] font-extrabold active:scale-95">
+                        <i class="fa-solid fa-keyboard"></i>
+                    </button>
+                    <button type="button" onclick="toggleFullscreenViewer()" class="px-2.5 py-1.5 bg-rose-600 text-white rounded-xl text-[11px] font-extrabold active:scale-95">
+                        <i class="fa-solid fa-compress"></i>
+                    </button>
+                </div>
             </div>
 
         </section>
 
-        <!-- INTEGRATED FILE, SOFTWARE & MESSAGE TRANSFER PANEL (During Screen Share or Direct) -->
+        <!-- INTEGRATED FILE, SOFTWARE & MESSAGE TRANSFER PANEL -->
         <section class="bg-white rounded-3xl card-shadow border border-slate-200/90 overflow-hidden">
             <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
@@ -284,12 +307,12 @@
                         <i class="fa-solid fa-paper-plane"></i>
                     </span>
                     <div>
-                        <h3 class="text-sm font-black">रिमोट सेशन के दौरान डेटा, फ़ाइलें व सॉफ़्टवेयर भेजें</h3>
-                        <p class="text-[11px] text-slate-300">कनेक्टेड कंप्यूटर/मोबाइल पर सीधे फ़ोटो, PDF, सॉफ़्टवेयर (.exe/.zip) या लिंक भेजें</p>
+                        <h3 class="text-sm font-black">डेटा, फ़ाइलें व सॉफ़्टवेयर तुरंत भेजें (बिना किसी अतिरिक्त ऐप के)</h3>
+                        <p class="text-[11px] text-slate-300">कनेक्ट होने के बाद फ़ोटो, PDF, ZIP, सॉफ़्टवेयर (.exe) या कोई भी संदेश सीधे भेजें</p>
                     </div>
                 </div>
                 <button type="button" onclick="document.getElementById('rdp-file-input').click()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-file-arrow-up"></i><span>फ़ाइल / डेटा चुनें</span>
+                    <i class="fa-solid fa-file-arrow-up"></i><span>फ़ाइल / सॉफ़्टवेयर चुनें</span>
                 </button>
             </div>
 
@@ -307,7 +330,7 @@
             <!-- Received & Sent Data Log -->
             <div id="rdp-data-stream" class="p-4 bg-slate-50/80 max-h-56 overflow-y-auto space-y-2 text-xs">
                 <div id="rdp-empty-data" class="text-center text-slate-400 py-4">
-                    कनेक्ट होने के बाद यहाँ से कोई भी फ़ाइल, फ़ोटो, सॉफ़्टवेयर या संदेश तुरंत भेजा व प्राप्त किया जा सकता है।
+                    कनेक्ट होते ही यहाँ से कोई भी फ़ाइल, फ़ोटो, सॉफ़्टवेयर या संदेश तुरंत भेजा और प्राप्त किया जा सकता है।
                 </div>
             </div>
 
@@ -318,7 +341,7 @@
                     class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-600 border border-slate-300 flex items-center justify-center transition shrink-0">
                     <i class="fa-solid fa-paperclip"></i>
                 </button>
-                <input type="text" id="rdp-chat-input" placeholder="रिमोट डिवाइस को कोई लिंक, पासवर्ड या संदेश भेजें..."
+                <input type="text" id="rdp-chat-input" placeholder="कोई लिंक, पासवर्ड या ज़रूरी संदेश लिखें..."
                     onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendTextOverRemoteSession(); }"
                     class="flex-grow px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 text-slate-900">
                 <button type="button" onclick="sendTextOverRemoteSession()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-extrabold transition shrink-0 flex items-center gap-1.5">
@@ -417,6 +440,20 @@
             document.body.removeChild(ta);
         }
 
+        function copyMyShareCode() {
+            if (!myCode) return;
+            copyTextSafe(myCode);
+            showToast(`कनेक्शन कोड ${myCode} कॉपी हो गया!`);
+        }
+
+        function copyInviteUrl() {
+            if (!myCode) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set('remote', myCode);
+            copyTextSafe(url.toString());
+            showToast("डायरेक्ट कनेक्शन लिंक कॉपी हो गया!");
+        }
+
         function formatBytes(bytes) {
             if (!bytes || bytes === 0) return '0 Bytes';
             const k = 1024;
@@ -474,19 +511,19 @@
                 if (res.ok) {
                     bridgeConnected = true;
                     if (badge) {
-                        badge.textContent = "ब्रिज: सक्रिय (Full OS Control)";
+                        badge.textContent = "ब्रिज: सक्रिय (Full Control)";
                         badge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
                     }
-                    if (showNotify) showToast("Windows माउस व कीबोर्ड ब्रिज सक्रिय है! पूरा कंट्रोल मिलेगा।");
+                    if (showNotify) showToast("माउस व कीबोर्ड ब्रिज सक्रिय है—पूरा कंट्रोल मिलेगा!");
                     return true;
                 }
             } catch (e) {}
             bridgeConnected = false;
             if (badge) {
-                badge.textContent = "ब्रिज: ऑफलाइन (ब्राउज़र मोड)";
+                badge.textContent = "ब्रिज: बंद (केवल View/Data)";
                 badge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
             }
-            if (showNotify) showToast("ब्रिज चालू नहीं है—असली Windows माउस/कीबोर्ड कंट्रोल के लिए ऊपर से .BAT चलाएं।");
+            if (showNotify) showToast("ब्रिज बंद है—केवल स्क्रीन देखने और फ़ाइल भेजने के लिए इसकी ज़रूरत नहीं है।");
             return false;
         }
 
@@ -507,7 +544,7 @@
             }
 
             if (typeof Peer === 'undefined') {
-                updateStatusPill('ready', 'तैयार (लाइव साइट पर P2P सक्रिय)');
+                updateStatusPill('ready', 'तैयार (लाइव साइट पर सक्रिय)');
                 return;
             }
 
@@ -553,7 +590,7 @@
                         disconnectRemoteViewer();
                     });
                     call.on('error', () => {
-                        showToast("लाइव वीडियो स्ट्रीम में रुकावट आई—दोबारा कनेक्ट करें।");
+                        showToast("लाइव स्क्रीन स्ट्रीम में रुकावट आई—दोबारा जुड़ें।");
                     });
                 });
 
@@ -561,17 +598,17 @@
                     if (err.type === 'unavailable-id') {
                         initPeer();
                     } else if (err.type === 'peer-unavailable') {
-                        setActivityLog("कोड नहीं मिला—सामने वाले डिवाइस पर कोड चेक करें।");
-                        showToast("यह कोड नहीं मिला! कृपया सामने वाले PC पर नया कोड चेक करें।");
+                        setActivityLog("कोड नहीं मिला—सामने वाले डिवाइस पर नया कोड जाँचें।");
+                        showToast("यह कोड नहीं मिला! कृपया सामने वाले PC पर नया कोड जाँचें।");
                     } else if (err.type === 'network' || err.type === 'server-error' || err.type === 'socket-error') {
                         updateStatusPill('loading', 'सर्वर से दोबारा जुड़ रहा है...');
-                        setActivityLog("सिग्नलिंग सर्वर से दोबारा जुड़ने का प्रयास जारी है...");
+                        setActivityLog("सर्वर से दोबारा जुड़ने का प्रयास जारी है...");
                     } else {
-                        updateStatusPill('ready', 'लोकल मोड • लाइव साइट पर P2P सक्रिय');
+                        updateStatusPill('ready', 'लोकल मोड • लाइव साइट पर सक्रिय');
                     }
                 });
             } catch (e) {
-                updateStatusPill('ready', 'प्रीव्यू मोड • लाइव साइट पर P2P सक्रिय');
+                updateStatusPill('ready', 'प्रीव्यू मोड • लाइव साइट पर सक्रिय');
             }
         }
 
@@ -579,7 +616,7 @@
             stopScreenSharing();
             disconnectRemoteViewer();
             initPeer();
-            showToast("नया रिमोट कोड तैयार किया गया!");
+            showToast("नया कनेक्शन कोड तैयार किया गया!");
         }
 
         async function startScreenSharing() {
@@ -597,7 +634,7 @@
                 document.getElementById('start-share-btn').classList.add('hidden');
                 document.getElementById('stop-share-btn').classList.remove('hidden');
                 updateStatusPill('live', 'लाइव स्क्रीन शेयर चालू है');
-                setActivityLog("आपकी स्क्रीन शेयर हो रही है—कंट्रोलर के जुड़ने पर कंट्रोल शुरू होगा।");
+                setActivityLog("आपकी स्क्रीन शेयर हो रही है—कोड या QR से जुड़ें।");
 
                 if (activeDataConn && activeDataConn.peer && peer) {
                     activeMediaCall = peer.call(activeDataConn.peer, localScreenStream);
@@ -608,7 +645,7 @@
                 };
 
                 await checkLocalBridgeStatus(false);
-                showToast("स्क्रीन शेयर चालू हो गई! अपना 6-अंकीय कोड सामने वाले को दें।");
+                showToast("स्क्रीन शेयर शुरू हो गई! अपना 6-अंकीय कोड साझा करें।");
             } catch (e) {
                 showToast("स्क्रीन शेयर रद्द कर दी गई या अनुमति नहीं मिली।");
             }
@@ -626,14 +663,13 @@
             document.getElementById('start-share-btn').classList.remove('hidden');
             document.getElementById('stop-share-btn').classList.add('hidden');
             updateStatusPill('ready', 'ऑनलाइन • तैयार');
-            setActivityLog("स्क्रीन शेयर रोक दी गई है।");
+            setActivityLog("स्क्रीन शेयर बंद कर दी गई है।");
         }
 
-        // डेटा चैनल: माउस/कीबोर्ड कंट्रोल + फ़ाइल/टेक्स्ट ट्रांसफ़र दोनों संभालता है
         function setupBidirectionalDataChannel(conn) {
             conn.on('open', () => {
                 const remoteCode = conn.peer.replace(SHARE_PREFIX, '');
-                setActivityLog(`डिवाइस (${remoteCode}) जुड़ गया है! कंट्रोल व डेटा शेयर सक्रिय।`);
+                setActivityLog(`डिवाइस (${remoteCode}) जुड़ गया है! स्क्रीन व डेटा शेयर सक्रिय।`);
                 showToast(`डिवाइस ${remoteCode} जुड़ गया है!`);
                 if (localScreenStream && peer) {
                     activeMediaCall = peer.call(conn.peer, localScreenStream);
@@ -643,10 +679,9 @@
             conn.on('data', async (pkt) => {
                 if (!pkt || !pkt.type) return;
 
-                // 1. फ़ाइल / टेक्स्ट डेटा हैंडलिंग
                 if (pkt.type === 'rdp-text') {
                     appendRdpDataBubble('received', 'text', pkt.text, 'प्राप्त संदेश');
-                    showToast("सामने वाले डिवाइस से नया संदेश आया!");
+                    showToast("नया संदेश प्राप्त हुआ!");
                     return;
                 }
                 if (pkt.type === 'rdp-file-meta') {
@@ -686,7 +721,6 @@
                     return;
                 }
 
-                // 2. रिमोट माउस व कीबोर्ड कमांड्स (Host PC पर)
                 const allowControl = document.getElementById('allow-remote-control-chk').checked;
                 if (!allowControl) return;
 
@@ -704,13 +738,13 @@
             });
 
             conn.on('close', () => {
-                setActivityLog("रिमोट कनेक्शन बंद हो गया है।");
+                setActivityLog("कनेक्शन बंद हो गया है।");
                 disconnectRemoteViewer();
             });
 
             conn.on('error', () => {
-                setActivityLog("कनेक्शन में त्रुटि आई—कृपया पुनः कनेक्ट करें।");
-                showToast("कनेक्शन में समस्या आई, कृपया दोबारा कनेक्ट करें।");
+                setActivityLog("कनेक्शन में त्रुटि आई—कृपया पुनः जुड़ें।");
+                showToast("कनेक्शन में समस्या आई, कृपया दोबारा प्रयास करें।");
             });
         }
 
@@ -731,7 +765,7 @@
                 return;
             }
             if (code === myCode) {
-                showToast("आप अपने ही कोड से कनेक्ट नहीं कर सकते!");
+                showToast("आप अपने ही कोड से नहीं जुड़ सकते!");
                 return;
             }
             connectToRemoteCode(code);
@@ -758,8 +792,8 @@
             video.srcObject = stream;
             section.classList.remove('hidden');
             section.scrollIntoView({ behavior: 'smooth' });
-            updateStatusPill('live', `रिमोट स्क्रीन सक्रिय (${remoteCode})`);
-            setActivityLog(`कंप्यूटर ${remoteCode} की लाइव स्क्रीन चल रही है—माउस व कीबोर्ड सक्रिय!`);
+            updateStatusPill('live', `लाइव स्क्रीन सक्रिय (${remoteCode})`);
+            setActivityLog(`कंप्यूटर ${remoteCode} की लाइव स्क्रीन चल रही है।`);
         }
 
         function disconnectRemoteViewer() {
@@ -774,13 +808,12 @@
             updateStatusPill('ready', 'ऑनलाइन • तैयार');
         }
 
-        // डेटा और फ़ाइल भेजने के फंक्शंस
         function sendTextOverRemoteSession() {
             const inp = document.getElementById('rdp-chat-input');
             const text = (inp.value || '').trim();
             if (!text) return;
             if (!activeDataConn || !activeDataConn.open) {
-                showToast("पहले किसी कंप्यूटर या मोबाइल को कनेक्ट करें!");
+                showToast("पहले किसी कंप्यूटर या मोबाइल से जुड़ें!");
                 return;
             }
             activeDataConn.send({ type: 'rdp-text', text });
@@ -791,7 +824,7 @@
         async function sendFilesOverRemoteSession(fileList) {
             if (!fileList || fileList.length === 0) return;
             if (!activeDataConn || !activeDataConn.open) {
-                showToast("पहले किसी कंप्यूटर या मोबाइल को कनेक्ट करें!");
+                showToast("पहले किसी कंप्यूटर या मोबाइल से जुड़ें!");
                 return;
             }
             const pWrap = document.getElementById('rdp-transfer-progress');
@@ -849,7 +882,6 @@
             box.scrollTop = box.scrollHeight;
         }
 
-        // CONTROLLER: माउस और कीबोर्ड इवेंट्स भेजना
         function sendControlCommand(payload) {
             if (activeDataConn && activeDataConn.open) {
                 activeDataConn.send(payload);
@@ -859,8 +891,28 @@
         function getNormalizedCoords(clientX, clientY) {
             const video = document.getElementById('remote-screen-video');
             const rect = video.getBoundingClientRect();
-            const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-            const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+
+            let renderW = rect.width;
+            let renderH = rect.height;
+            let offsetX = rect.left;
+            let offsetY = rect.top;
+
+            if (video.videoWidth && video.videoHeight && rect.width && rect.height) {
+                const videoRatio = video.videoWidth / video.videoHeight;
+                const boxRatio = rect.width / rect.height;
+                if (boxRatio > videoRatio) {
+                    renderH = rect.height;
+                    renderW = renderH * videoRatio;
+                    offsetX = rect.left + (rect.width - renderW) / 2;
+                } else {
+                    renderW = rect.width;
+                    renderH = renderW / videoRatio;
+                    offsetY = rect.top + (rect.height - renderH) / 2;
+                }
+            }
+
+            const x = Math.max(0, Math.min(1, (clientX - offsetX) / renderW));
+            const y = Math.max(0, Math.min(1, (clientY - offsetY) / renderH));
             lastNormX = x;
             lastNormY = y;
 
@@ -901,6 +953,7 @@
             });
 
             videoStage.addEventListener('dblclick', (e) => {
+                e.preventDefault();
                 const { x, y } = getNormalizedCoords(e.clientX, e.clientY);
                 sendControlCommand({ type: 'mouse-dblclick', x, y });
             });
@@ -913,19 +966,23 @@
 
             videoStage.addEventListener('wheel', (e) => {
                 e.preventDefault();
-                sendControlCommand({ type: 'mouse-scroll', deltaY: e.deltaY > 0 ? -3 : 3 });
+                sendControlCommand({ type: 'mouse-scroll', deltaY: e.deltaY });
             }, { passive: false });
 
-            // मोबाइल टचस्क्रीन के लिए लाइव कर्सर मूवमेंट, डबल-टैप और दो-उंगली स्क्रॉल सपोर्ट
             let lastTouchTapTime = 0;
             let lastTwoFingerY = null;
+            let touchStartPos = { x: 0, y: 0 };
+            let touchMoved = false;
 
             videoStage.addEventListener('touchstart', (e) => {
                 if (e.touches.length === 1) {
                     const touch = e.touches[0];
+                    touchStartPos = { x: touch.clientX, y: touch.clientY };
+                    touchMoved = false;
                     const { x, y } = getNormalizedCoords(touch.clientX, touch.clientY);
                     sendControlCommand({ type: 'mouse-move', x, y });
                 } else if (e.touches.length === 2) {
+                    touchMoved = true;
                     lastTwoFingerY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
                 }
             }, { passive: true });
@@ -933,16 +990,19 @@
             videoStage.addEventListener('touchmove', (e) => {
                 e.preventDefault();
                 if (e.touches.length === 1) {
-                    const now = Date.now();
-                    if (now - lastMouseMoveSent < 30) return;
-                    lastMouseMoveSent = now;
                     const touch = e.touches[0];
+                    if (Math.hypot(touch.clientX - touchStartPos.x, touch.clientY - touchStartPos.y) > 8) {
+                        touchMoved = true;
+                    }
+                    const now = Date.now();
+                    if (now - lastMouseMoveSent < 28) return;
+                    lastMouseMoveSent = now;
                     const { x, y } = getNormalizedCoords(touch.clientX, touch.clientY);
                     sendControlCommand({ type: 'mouse-move', x, y });
                 } else if (e.touches.length === 2 && lastTwoFingerY !== null) {
                     const currentY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
                     const diff = currentY - lastTwoFingerY;
-                    if (Math.abs(diff) > 12) {
+                    if (Math.abs(diff) > 10) {
                         sendControlCommand({ type: 'mouse-scroll', deltaY: diff > 0 ? 3 : -3 });
                         lastTwoFingerY = currentY;
                     }
@@ -951,14 +1011,21 @@
 
             videoStage.addEventListener('touchend', (e) => {
                 lastTwoFingerY = null;
-                if (e.changedTouches && e.changedTouches.length === 1) {
+                if (e.changedTouches && e.changedTouches.length === 1 && !touchMoved) {
                     const now = Date.now();
                     const touch = e.changedTouches[0];
                     const { x, y } = getNormalizedCoords(touch.clientX, touch.clientY);
-                    if (now - lastTouchTapTime < 300) {
+                    if (nextClickModifier === 'double-click') {
+                        sendControlCommand({ type: 'mouse-dblclick', x, y });
+                        nextClickModifier = null;
+                    } else if (nextClickModifier === 'right-click') {
+                        sendControlCommand({ type: 'mouse-rightclick', x, y });
+                        nextClickModifier = null;
+                    } else if (now - lastTouchTapTime < 320) {
                         sendControlCommand({ type: 'mouse-dblclick', x, y });
                         lastTouchTapTime = 0;
                     } else {
+                        sendControlCommand({ type: 'mouse-click', x, y });
                         lastTouchTapTime = now;
                     }
                 }
@@ -1015,26 +1082,55 @@
 
         function toggleFullscreenViewer() {
             const sec = document.getElementById('remote-viewer-section');
-            if (!document.fullscreenElement) {
-                sec.requestFullscreen().catch(() => {});
+            const stage = document.getElementById('video-stage');
+            const dock = document.getElementById('fs-floating-dock');
+            const isPseudoFs = sec.classList.contains('fixed');
+
+            if (!document.fullscreenElement && !isPseudoFs) {
+                if (sec.requestFullscreen) {
+                    sec.requestFullscreen().then(() => {
+                        if (screen.orientation && screen.orientation.lock) {
+                            screen.orientation.lock('landscape').catch(() => {});
+                        }
+                    }).catch(() => {
+                        sec.classList.add('fixed', 'inset-0', 'z-50', 'rounded-none', 'border-0');
+                        stage.style.maxHeight = 'calc(100vh - 96px)';
+                        stage.style.height = 'calc(100vh - 96px)';
+                        if (dock) dock.classList.remove('hidden');
+                    });
+                } else {
+                    sec.classList.add('fixed', 'inset-0', 'z-50', 'rounded-none', 'border-0');
+                    stage.style.maxHeight = 'calc(100vh - 96px)';
+                    stage.style.height = 'calc(100vh - 96px)';
+                    if (dock) dock.classList.remove('hidden');
+                }
+                if (dock) dock.classList.remove('hidden');
             } else {
-                document.exitFullscreen().catch(() => {});
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                sec.classList.remove('fixed', 'inset-0', 'z-50', 'rounded-none', 'border-0');
+                stage.style.maxHeight = '75vh';
+                stage.style.height = '';
+                if (dock) dock.classList.add('hidden');
             }
         }
 
-        function copyMyShareCode() {
-            if (!myCode) return;
-            copyTextSafe(myCode);
-            showToast(`रिमोट कोड ${myCode} कॉपी हो गया!`);
-        }
-
-        function copyInviteUrl() {
-            if (!myCode) return;
-            const url = new URL(window.location.href);
-            url.searchParams.set('remote', myCode);
-            copyTextSafe(url.toString());
-            showToast("डायरेक्ट रिमोट लिंक कॉपी हो गया!");
-        }
+        document.addEventListener('fullscreenchange', () => {
+            const sec = document.getElementById('remote-viewer-section');
+            const stage = document.getElementById('video-stage');
+            const dock = document.getElementById('fs-floating-dock');
+            if (document.fullscreenElement) {
+                stage.style.maxHeight = 'calc(100vh - 96px)';
+                stage.style.height = 'calc(100vh - 96px)';
+                if (dock) dock.classList.remove('hidden');
+            } else {
+                sec.classList.remove('fixed', 'inset-0', 'z-50', 'rounded-none', 'border-0');
+                stage.style.maxHeight = '75vh';
+                stage.style.height = '';
+                if (dock) dock.classList.add('hidden');
+            }
+        });
 
         function encodePowerShellBase64(script) {
             const bytes = new Uint8Array(script.length * 2);
@@ -1050,12 +1146,11 @@
             return btoa(binary);
         }
 
-        // 1-Click Windows Full Mouse & Keyboard Remote Bridge (.BAT)
         function downloadRemoteControlBridgeBat() {
             const psBridge = `
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
-$code = @"
+Add-Type @"
 using System;
 using System.Runtime.InteropServices;
 public class WinInput {
@@ -1064,7 +1159,6 @@ public class WinInput {
     [DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, int dwExtraInfo);
 }
 "@
-Add-Type -TypeDefinition $code
 
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://127.0.0.1:18923/")
