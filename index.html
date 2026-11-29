@@ -93,6 +93,15 @@
                     <button onclick="openPage('hindi-tool')" class="hover:bg-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
                         <i class="fa-solid fa-language text-pink-400"></i> Hindi Typing & Kruti Dev
                     </button>
+                    <button onclick="openPage('screen-share')" class="hover:bg-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-desktop text-cyan-400"></i> Screen Share <span class="bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">NEW</span>
+                    </button>
+                    <button onclick="openPage('file-transfer')" class="hover:bg-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-amber-400"></i> P2P File Share <span class="bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">NEW</span>
+                    </button>
+                    <button onclick="openPage('system-scanner')" class="hover:bg-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-stethoscope text-teal-400"></i> PC Scanner <span class="bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">NEW</span>
+                    </button>
                     <a href="#contact-footer" class="hover:bg-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
                         <i class="fa-solid fa-location-dot text-emerald-400"></i> शाखाएँ
                     </a>
@@ -185,6 +194,27 @@
                                 <span class="h-px flex-1 bg-slate-200 hidden sm:block max-w-[140px]"></span>
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                                <button onclick="openPage('screen-share')" class="relative bg-gradient-to-b from-indigo-50 to-white border border-indigo-200 hover:border-indigo-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
+                                    <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
+                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-desktop text-base"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-indigo-950">Screen Share</div>
+                                </button>
+                                <button onclick="openPage('file-transfer')" class="relative bg-gradient-to-b from-sky-50 to-white border border-sky-200 hover:border-sky-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
+                                    <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
+                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-bolt text-base"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-sky-950">P2P File Share</div>
+                                </button>
+                                <button onclick="openPage('system-scanner')" class="relative bg-gradient-to-b from-teal-50 to-white border border-teal-200 hover:border-teal-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
+                                    <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
+                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-stethoscope text-base"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-teal-950">PC Scanner</div>
+                                </button>
                                 <button onclick="openPage('lpg-booking')" class="bg-gradient-to-b from-orange-50 to-white border border-orange-200 hover:border-orange-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
                                     <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-fire-flame-simple text-base"></i>
@@ -561,6 +591,12 @@
                             </button>
                             <button onclick="handleQuickAction('tools')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
                                 🛠️ वेबसाइट के मुफ्त टूल्स
+                            </button>
+                            <button onclick="handleQuickAction('remote')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
+                                🖥️ Screen Share & P2P फ़ाइल
+                            </button>
+                            <button onclick="handleQuickAction('branch')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
+                                📍 शाखा पता व संपर्क नंबर
                             </button>
                         </div>
                     </div>
@@ -974,14 +1010,12 @@
                     const rows = csv.split("\n");
                     if (rows.length < 2) return;
 
-                    // हेडर की पहचान करके अपने आप सही टैब का डेटा पार्स करें
                     const headerCols = rows[0].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
 
                     for (let i = 1; i < rows.length; i++) {
                         if (!rows[i].trim()) continue;
                         const cols = rows[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
 
-                        // 1. Job_Admission_Alerts Format: Title, Category, LastDate, Details, Link, Status
                         if (headerCols.includes("category") && headerCols.includes("lastdate")) {
                             const title = cols[0] || "";
                             const category = cols[1] || "सूचना";
@@ -995,9 +1029,7 @@
                                 seenKeys.add(key);
                                 liveJobs.push({ title, category, lastDate, details, link });
                             }
-                        }
-                        // 2. Whats_New_Popup Format: Date, Update_Type, Feature_Title, Details, Status
-                        else if (headerCols.includes("update_type") || headerCols.includes("feature_title")) {
+                        } else if (headerCols.includes("update_type") || headerCols.includes("feature_title")) {
                             const date = cols[0] || "";
                             const type = cols[1] || "अपडेट";
                             const title = cols[2] || "";
@@ -1009,9 +1041,7 @@
                                 seenKeys.add(key);
                                 liveUpdates.push({ type, title, details });
                             }
-                        }
-                        // 3. Daily_Popup Format: Date, Status, Message
-                        else if (headerCols.includes("message")) {
+                        } else if (headerCols.includes("message")) {
                             const date = cols[0] || "";
                             const status = (cols[1] || "").toUpperCase();
                             const msg = cols[2] || "";
@@ -1321,7 +1351,10 @@ ${items}
                 'passport-tool': 'passport-tool.html',
                 'dob-tool': 'dob-tool.html',
                 'scanner-tool': 'scanner-tool.html',
-                'hindi-tool': 'hindi-tool.html'
+                'hindi-tool': 'hindi-tool.html',
+                'screen-share': 'screen-share.html',
+                'file-transfer': 'file-transfer.html',
+                'system-scanner': 'system_info_scanner.html'
             };
             const targetFile = pageMap[pageName] || (pageName + '.html');
             const proto = window.location.protocol;
@@ -1361,7 +1394,13 @@ ${items}
                         <i class="fa-solid fa-wand-magic-sparkles text-xs text-amber-400"></i>
                     </div>
                     <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-200/80 text-slate-700 text-xs leading-relaxed">
-                        चैट रीसेट कर दी गई है। ✨ बताइए, मैं आपकी क्या मदद करूँ?
+                        चैट रीसेट कर दी गई है। ✨ बताइए, आज मैं आपकी क्या सहायता कर सकता हूँ?
+                        <div class="mt-2.5 flex flex-wrap gap-1.5">
+                            <button onclick="handleQuickAction('docs')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-1 rounded-xl text-[11px] font-bold transition">📄 दस्तावेज सूची</button>
+                            <button onclick="handleQuickAction('tools')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-xl text-[11px] font-bold transition">🛠️ सभी टूल्स</button>
+                            <button onclick="handleQuickAction('remote')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-xl text-[11px] font-bold transition">🖥️ Screen Share</button>
+                            <button onclick="handleQuickAction('branch')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-1 rounded-xl text-[11px] font-bold transition">📍 संपर्क नंबर</button>
+                        </div>
                     </div>
                 </div>
             `;
@@ -1416,31 +1455,38 @@ ${items}
 
         function generateSmartLocalReply(q) {
             const text = q.toLowerCase();
-            if (text.includes('नमस्ते') || text.includes('hello') || text.includes('hi') || text.includes('कैसे हो')) {
-                return 'नमस्ते जी! 🙏 रूपेश कंप्यूटर्स में आपका स्वागत है। मैं बिल्कुल ठीक हूँ। बताइए, आपको किस प्रमाण पत्र, सरकारी योजना या ऑनलाइन सेवा की जानकारी चाहिए?';
+            if (text.includes('नमस्ते') || text.includes('hello') || text.includes('hi') || text.includes('कैसे हो') || text.includes('pranam') || text.includes('प्रणाम')) {
+                return 'नमस्ते जी! 🙏 <b>रूपेश कंप्यूटर्स</b> में आपका हार्दिक स्वागत है। मैं <b>Rupesh AI</b> हूँ। आप मुझसे प्रमाण पत्रों के दस्तावेज, सरकारी पोर्टल लिंक, हमारे मुफ्त डिजिटल टूल्स या शाखा के पते के बारे में कुछ भी पूछ सकते हैं।';
             }
-            if (text.includes('आय') || text.includes('जाति') || text.includes('निवास') || text.includes('प्रमाण') || text.includes('docs')) {
-                return 'जी हाँ, हमारे केंद्र पर <b>आय, जाति और निवास प्रमाण पत्र</b> तुरंत बनाए जाते हैं। इसके लिए ये दस्तावेज लेकर आएं:<br>• आवेदक का आधार कार्ड व पासपोर्ट फोटो<br>• राशन कार्ड एवं मोबाइल नंबर<br>• पटवारी प्रतिवेदन / स्व-घोषणा पत्र<br>• जाति के लिए मिशल / बी-1 खसरा या पिता का प्रमाण पत्र।<br><br>आप हमारी <b>चोंगरीबहार</b> या <b>दोकड़ा</b> शाखा में आकर आवेदन करवा सकते हैं।';
+            if (text.includes('आय') || text.includes('जाति') || text.includes('निवास') || text.includes('प्रमाण') || text.includes('docs') || text.includes('दस्तावेज')) {
+                return '📄 हमारे केंद्र पर <b>आय, जाति और निवास प्रमाण पत्र (लोक सेवा केंद्र / सेवा सेतु)</b> तुरंत बनाए जाते हैं। इसके लिए ये दस्तावेज साथ लाएं:<br>• आवेदक का <b>आधार कार्ड</b> एवं <b>पासपोर्ट साइज फोटो</b><br>• <b>राशन कार्ड</b> एवं चालू <b>मोबाइल नंबर</b><br>• <b>पटवारी प्रतिवेदन</b> / स्व-घोषणा पत्र<br>• जाति प्रमाण पत्र हेतु <b>मिशल रिकॉर्ड / बी-1 खसरा</b> या पिता/दादा का पुराना प्रमाण पत्र।<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">सेवा सेतु स्टेटस देखें →</a></div>';
             }
-            if (text.includes('धान') || text.includes('किसान') || text.includes('kisan') || text.includes('टोकन')) {
-                return '🌾 <b>धान खरीदी व किसान कोड</b> की जानकारी देखने के लिए आप होम पेज के <b>"महत्वपूर्ण सरकारी लिंक"</b> में <b>"धान खरीदी"</b> या <b>"DCS पोर्टल"</b> पर क्लिक कर सकते हैं। नए पंजीयन या रकबा संशोधन के लिए किसान पुस्तिका (बी-1), आधार कार्ड और बैंक पासबुक के साथ केंद्र पर संपर्क करें।';
+            if (text.includes('धान') || text.includes('किसान') || text.includes('kisan') || text.includes('टोकन') || text.includes('भुइयां') || text.includes('खसरा')) {
+                return '🌾 <b>धान खरीदी, टोकन व किसान कोड</b> की जाँच या ऑनलाइन रकबा सत्यापन के लिए नीचे दिए गए आधिकारिक पोर्टल पर जाएं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" class="bg-orange-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">धान खरीदी पोर्टल →</a><a href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" class="bg-amber-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">बी-1 / खसरा देखें →</a></div>';
             }
             if (text.includes('गैस') || text.includes('indane') || text.includes('lpg') || text.includes('सिलेंडर')) {
-                return '🔥 <b>Indane गैस बुकिंग</b> के लिए ऊपर मेनू में दिए गए <b>"Indane गैस बुकिंग"</b> विकल्प पर क्लिक करें। वहाँ से आप अपना कंज्यूमर नंबर या रजिस्टर्ड मोबाइल नंबर डालकर आसानी से सिलेंडर बुक कर सकते हैं।';
+                return '🔥 <b>Indane गैस सिलेंडर बुकिंग</b> आप सीधे हमारी वेबसाइट के गैस बुकिंग टूल से अपना 17-अंकीय LPG ID या रजिस्टर्ड मोबाइल नंबर डालकर कर सकते हैं:<br><div class="mt-2.5"><button onclick="openPage(\'lpg-booking\')" class="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Indane गैस बुकिंग खोलें →</button></div>';
             }
-            if (text.includes('आधार') || text.includes('aadhaar') || text.includes('पैन') || text.includes('pan')) {
-                return '🪪 <b>आधार कार्ड प्रिंट</b> के लिए ऊपर <b>"आधार प्रिंट"</b> बटन दबाएं। यदि आपको आधार या पैन कार्ड का स्टेटस चेक करना है, तो दाएँ साइडबार में <b>"आधार स्टेटस"</b> और <b>"पैन स्टेटस"</b> के सीधे लिंक दिए गए हैं।';
+            if (text.includes('आधार') || text.includes('aadhaar') || text.includes('पैन') || text.includes('pan') || text.includes('राशन') || text.includes('वोटर')) {
+                return '🪪 <b>आधार कार्ड प्रिंट, पैन कार्ड, वोटर ID और राशन कार्ड</b> से जुड़ी सभी सेवाएं हमारे केंद्र पर उपलब्ध हैं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button onclick="openPage(\'aadhaar-print\')" class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">आधार प्रिंट टूल →</button><a href="https://myaadhaarbeta.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">आधार स्टेटस →</a><a href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">पैन स्टेटस →</a></div>';
             }
-            if (text.includes('पता') || text.includes('कहाँ') || text.includes('दुकान') || text.includes('नंबर') || text.includes('संपर्क') || text.includes('शाखा')) {
-                return '📍 हमारी दो शाखाएँ हैं:<br>1. <b>चोंगरीबहार शाखा:</b> मुख्य मार्ग, चोंगरीबहार — 📞 <a href="tel:6264531630" class="text-blue-600 font-bold underline">6264531630</a><br>2. <b>दोकड़ा शाखा:</b> ग्राम दोकड़ा, मुख्य मार्ग — 📞 <a href="tel:9713926390" class="text-blue-600 font-bold underline">9713926390</a><br>हमारा समय सोमवार से शनिवार सुबह 10:00 से शाम 6:00 बजे तक है।';
+            if (text.includes('screen') || text.includes('स्क्रीन') || text.includes('share') || text.includes('शेयर') || text.includes('transfer') || text.includes('फ़ाइल') || text.includes('फाइल') || text.includes('remote') || text.includes('scanner') || text.includes('स्कैनर')) {
+                return '🖥️ हमारी वेबसाइट पर <b>3 नए एडवांस टूल्स</b> जोड़े गए हैं (100% मुफ़्त एवं विज्ञापन-मुक्त):<br>• <b>Live Screen Share:</b> मोबाइल या दूसरे PC से लाइव स्क्रीन देखें और माउस-कीबोर्ड चलाएं।<br>• <b>P2P File Share:</b> QR कोड स्कैन करके बिना साइज लिमिट के फ़ोटो, PDF व सॉफ़्टवेयर (.exe) भेजें।<br>• <b>PC Scanner:</b> लैपटॉप/PC के RAM स्लॉट्स, SSD, बैटरी हेल्थ व इंटरनेट स्पीड जाँचें।<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button onclick="openPage(\'screen-share\')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Screen Share खोलें →</button><button onclick="openPage(\'file-transfer\')" class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">P2P File Share →</button><button onclick="openPage(\'system-scanner\')" class="bg-teal-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">PC Scanner →</button></div>';
             }
-            if (text.includes('टूल') || text.includes('tool') || text.includes('pdf') || text.includes('फोटो') || text.includes('hindi') || text.includes('टाइपिंग')) {
-                return '🛠️ हमारी वेबसाइट पर कई मुफ्त ऑनलाइन टूल्स उपलब्ध हैं — जैसे <b>JPEG to PDF</b>, <b>पासपोर्ट फोटो मेकर</b>, <b>DOB कैलकुलेटर</b>, <b>Barcode Reader</b> और <b>Hindi & Kruti Dev कन्वर्टर</b>। आप होम पेज से किसी भी टूल को सीधे इस्तेमाल कर सकते हैं और आपका डेटा कहीं सेव नहीं होता।';
+            if (text.includes('पता') || text.includes('कहाँ') || text.includes('दुकान') || text.includes('नंबर') || text.includes('संपर्क') || text.includes('शाखा') || text.includes('branch') || text.includes('समय')) {
+                return '📍 <b>RUPESH COMPUTERS की दोनों शाखाएँ:</b><br>1. <b>चोंगरीबहार शाखा:</b> मुख्य मार्ग, चोंगरीबहार (जशपुर)<br>📞 <a href="tel:6264531630" class="text-blue-600 font-bold underline">6264531630</a> | <a href="https://wa.me/916264531630" target="_blank" class="text-emerald-600 font-bold underline">WhatsApp करें</a><br><br>2. <b>दोकड़ा शाखा:</b> ग्राम दोकड़ा, मुख्य मार्ग (जशपुर)<br>📞 <a href="tel:9713926390" class="text-blue-600 font-bold underline">9713926390</a> | <a href="https://wa.me/919713926390" target="_blank" class="text-emerald-600 font-bold underline">WhatsApp करें</a><br><br>⏰ <b>समय:</b> सोमवार से शनिवार (सुबह 10:00 से शाम 06:00 बजे तक)।';
+            }
+            if (text.includes('टूल') || text.includes('tool') || text.includes('pdf') || text.includes('फोटो') || text.includes('hindi') || text.includes('टाइपिंग') || text.includes('dob') || text.includes('barcode')) {
+                return '🛠️ हमारी वेबसाइट पर ये सभी <b>निःशुल्क डिजिटल टूल्स</b> उपलब्ध हैं (कोई डेटा सेव नहीं होता):<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button onclick="openPage(\'passport-tool\')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">पासपोर्ट फोटो →</button><button onclick="openPage(\'pdf-tool\')" class="bg-rose-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">JPEG to PDF →</button><button onclick="openPage(\'hindi-tool\')" class="bg-pink-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Hindi & Kruti Dev →</button><button onclick="openPage(\'dob-tool\')" class="bg-purple-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">DOB Calculator →</button><button onclick="openPage(\'scanner-tool\')" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Barcode Reader →</button></div>';
+            }
+            if (text.includes('पंचांग') || text.includes('तिथि') || text.includes('राहुकाल') || text.includes('राशिफल')) {
+                const p = getHindiPanchang(new Date());
+                return `🕉️ <b>आज का पंचांग (${p.dateStr}):</b><br>• <b>विक्रम संवत्:</b> ${p.vikramSamvat}<br>• <b>हिंदू मास / पक्ष:</b> ${p.hinduMonth}, ${p.paksha}<br>• <b>आज की तिथि:</b> ${p.tithi}<br>• <b>राहुकाल:</b> ${p.rahukaal}<br><span class="text-[11px] text-slate-500">अपना दैनिक राशिफल देखने के लिए दाईं ओर कैलेंडर के नीचे अपनी राशि चुनें।</span>`;
             }
             if (text.includes('बैंक') || text.includes('sbi') || text.includes('कियोस्क') || text.includes('पैसा') || text.includes('खाता')) {
-                return '🏦 हमारे केंद्र पर <b>SBI कियोस्क बैंकिंग</b> की सुविधा उपलब्ध है — जहाँ आप आधार से पैसे निकालने/जमा करने, बैलेंस चेक करने, नया खाता खोलने और मनी ट्रांसफर का कार्य सुरक्षित रूप से करवा सकते हैं।';
+                return '🏦 हमारे केंद्र पर <b>SBI कियोस्क बैंकिंग (CSP)</b> की सुविधा उपलब्ध है — जहाँ आप आधार से पैसे निकालने/जमा करने, बैलेंस चेक करने, नया खाता खोलने, पासबुक प्रिंट और मनी ट्रांसफर का कार्य सुरक्षित रूप से करवा सकते हैं।';
             }
-            return 'जी बिल्कुल! इस विषय में अधिक जानकारी या तुरंत ऑनलाइन आवेदन के लिए आप हमारी <b>चोंगरीबहार शाखा (6264531630)</b> या <b>दोकड़ा शाखा (9713926390)</b> पर कॉल या व्हाट्सएप कर सकते हैं। आप चाहें तो मुझे थोड़ा विस्तार से बताएं कि आपको कौन सा फॉर्म या सेवा चाहिए, मैं पूरी मदद करूँगा। 😊';
+            return 'जी बिल्कुल! इस विषय में तुरंत सहायता या ऑनलाइन आवेदन के लिए आप हमारी <b>चोंगरीबहार शाखा (6264531630)</b> या <b>दोकड़ा शाखा (9713926390)</b> से सीधे जुड़ सकते हैं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://wa.me/916264531630" target="_blank" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> चोंगरीबहार WhatsApp</a><a href="https://wa.me/919713926390" target="_blank" class="bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> दोकड़ा WhatsApp</a><button onclick="openPage(\'services\')" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">सभी सेवाएँ देखें →</button></div>';
         }
 
         async function processUserQuery(queryText) {
@@ -1461,7 +1507,9 @@ ${items}
                 docs: 'आय, जाति और निवास प्रमाण पत्र बनवाने के लिए क्या-क्या दस्तावेज लगेंगे?',
                 kisan: 'धान खरीदी और किसान कोड की जानकारी कैसे देखें?',
                 lpg: 'Indane गैस सिलेंडर ऑनलाइन कैसे बुक करें?',
-                tools: 'इस वेबसाइट पर कौन-कौन से डिजिटल टूल्स उपलब्ध हैं?'
+                tools: 'इस वेबसाइट पर कौन-कौन से डिजिटल टूल्स उपलब्ध हैं?',
+                remote: 'Screen Share, P2P File Share और PC Scanner कैसे उपयोग करें?',
+                branch: 'चोंगरीबहार और दोकड़ा शाखा का पता और मोबाइल नंबर बताएं?'
             };
             const q = prompts[type] || 'सेवाओं की जानकारी दें';
             appendChatMessage(q, true);
