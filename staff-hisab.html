@@ -21,7 +21,7 @@
           RC
         </div>
         <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight">रूपेश कंप्यूटर्स (चोंगरीबहार / दोकड़ा)</h1>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">रूपेश कंप्यूटर्स — दोकड़ा शाखा</h1>
           <p class="text-xs text-slate-300">दैनिक कैश मिलान, होल्डिंग व लाभ-हानि प्रणाली</p>
         </div>
       </div>
@@ -38,142 +38,228 @@
     </div>
   </header>
 
-  <!-- TOAST MESSAGE -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium"></div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium"></div>
 
   <!-- MAIN CONTAINER -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
 
-    <!-- 1. PRIVATE PIN LOGIN SCREEN -->
-    <section id="loginSection" class="max-w-md mx-auto mt-8 bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+    <!-- 1. PRIVATE PIN LOGIN SECTION -->
+    <section id="loginSection" class="max-w-md mx-auto mt-6 bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
       <div class="text-center mb-6">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl font-extrabold mb-3 shadow">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 font-extrabold text-xl flex items-center justify-center mx-auto mb-3 shadow">
           🔒
         </div>
         <h2 class="text-xl font-bold text-slate-900">निजी स्टाफ व ओनर लॉगिन</h2>
-        <p class="text-xs text-slate-500 mt-1">प्रवेश करने के लिए अपना निजी 4-अंकीय PIN दर्ज करें</p>
+        <p class="text-xs text-slate-500 mt-1">कृपया अपना व्यक्तिगत PIN दर्ज करें</p>
       </div>
 
       <div class="space-y-4">
         <div>
-          <label for="pinInput" class="block text-sm font-semibold text-slate-700 mb-1.5">निजी PIN</label>
-          <input
-            type="password"
-            id="pinInput"
-            maxlength="8"
-            inputmode="numeric"
-            placeholder="••••"
+          <label for="pinInput" class="block text-xs font-semibold text-slate-700 mb-1.5">व्यक्तिगत PIN</label>
+          <input type="password" id="pinInput" maxlength="8" inputmode="numeric" placeholder="••••"
             onkeydown="if(event.key==='Enter') handleLogin()"
-            class="w-full text-center tracking-widest text-2xl font-bold px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
-          />
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-center text-lg tracking-widest font-bold" />
         </div>
-
-        <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow transition text-base">
+        <button onclick="handleLogin()" id="loginBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow transition text-base">
           सुरक्षित प्रवेश करें
         </button>
-
-        <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold text-center"></div>
+        <div id="loginError" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 text-center"></div>
       </div>
     </section>
 
-    <!-- 2. AUTHENTICATED WORKSPACE -->
+    <!-- 2. AUTHENTICATED APP SECTION -->
     <section id="appSection" class="hidden space-y-5">
 
-      <!-- ROLE NAVIGATION TABS -->
-      <div id="navTabs" class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
-        <button id="tabBtnEntry" onclick="switchTab('entryTab')" class="px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
+      <!-- ROLE-BASED NAVIGATION TABS -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+        <button id="tabBtnEntry" onclick="switchTab('entryTab')" class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
           📝 दैनिक कैश एंट्री (Operator)
         </button>
+        <button id="tabBtnUdhari" onclick="switchTab('udhariTab')" class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          📒 उधारी खाता (प्रमोद भैया व भाई लोग)
+        </button>
         <button id="tabBtnFather" onclick="switchTab('fatherTab')" class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          📊 लाभ-हानि डैशबोर्ड (पिता जी व्यू)
+          📊 लाभ-हानि डैशबोर्ड (Profit & Loss)
         </button>
         <button id="tabBtnAdmin" onclick="switchTab('adminTab')" class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          🏦 होल्डिंग मिलान व मासिक आय (Owner)
+          🛡️ होल्डिंग मिलान व मासिक आय
         </button>
         <button id="tabBtnLogs" onclick="switchTab('logsTab')" class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          🕒 सुधार हिस्ट्री (Audit Log)
+          🕒 गलत एंट्री सुधार लॉग (Audit)
         </button>
       </div>
 
       <!-- TAB A: OPERATOR DAILY ENTRY -->
-      <div id="entryTab" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-6">
+      <div id="entryTab" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">दैनिक कैश व काउंटर कार्य एंट्री</h2>
-            <p class="text-xs text-slate-500">गलत एंट्री होने पर आज की तारीख चुनकर सुधार किया जा सकता है (बदलाव लॉग दर्ज होगा)</p>
+            <h2 class="text-lg font-bold text-slate-900">दैनिक कैश, Kiosk व काम की एंट्री</h2>
+            <p class="text-xs text-slate-500">गलती होने पर उसी दिन लॉक होने से पहले सुधार कर सकते हैं</p>
           </div>
           <span id="lockStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-            खुला (Editable)
+            खुला (सुधार उपलब्ध)
           </span>
         </div>
 
-        <!-- Date & Branch -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">दिनांक (Date)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">दिनांक (Date)</label>
             <input type="date" id="entryDate" onchange="loadExistingEntryForDate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">शाखा (Branch)</label>
-            <select id="entryBranch" onchange="loadExistingEntryForDate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
-              <option value="दोकड़ा">दोकड़ा</option>
-              <option value="चोंगरीबहार">चोंगरीबहार</option>
-            </select>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">शाखा (Branch)</label>
+            <input type="text" id="entryBranch" value="दोकड़ा" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 text-sm font-bold cursor-not-allowed" />
           </div>
         </div>
 
-        <!-- Section A: SBI Kiosk Cash Flow -->
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-4">
-          <h3 class="text-sm font-bold text-slate-800">A. SBI Kiosk नकद लेनदेन</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Section A: SBI, CRGB & DigiPay Cash Flow -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-800">A. सभी Kiosk पोर्टल (SBI, CRGB ग्रामीण बैंक, DigiPay) व कैश लेनदेन</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">
+              कुल निकासी (SBI + CRGB + DigiPay): <span id="totalWithdrawalBadge">₹0</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">सुबह गल्ले का ओपनिंग कैश (₹)</label>
-              <input type="number" id="openingCash" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">सुबह ओपनिंग कैश (₹)</label>
+              <input type="number" id="openingCash" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">घर से लाया कैश (₹)</label>
-              <input type="number" id="cashBrought" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <label class="block text-xs font-semibold text-emerald-700 mb-1">कुल पोर्टल जमा / Cash In (₹)</label>
+              <input type="number" id="deposit" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-semibold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">पोर्टल निकासी / Cash Out (₹)</label>
-              <input type="number" id="withdrawal" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">शाम को वापस ले जाया कैश (₹)</label>
+              <input type="number" id="cashReturned" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white" />
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <span class="block text-[11px] text-slate-500">दिन में कुल अतिरिक्त कैश आया</span>
+              <strong id="cashBroughtDisplay" class="text-base font-extrabold text-indigo-700">₹0</strong>
+              <input type="hidden" id="cashBrought" value="0" />
+            </div>
+          </div>
+
+          <!-- Cash Brought Source Log (घर से किसने दिया / अविनाश भैया / प्रमोद भैया उधारी) -->
+          <div class="bg-white rounded-xl p-3 border border-indigo-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-950">दिन में कैश कहाँ से / किससे आया? (उल्लेख करें)</span>
+              <span class="text-[11px] text-slate-500">प्रमोद भैया से उधारी चुनने पर उधारी खाते में भी जुड़ जाएगा</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">किससे पैसा आया (Source)</label>
+                <select id="cashSourcePerson" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                  <option value="अविनाश भैया (दोपहर में दिया)">अविनाश भैया (दोपहर में दिया)</option>
+                  <option value="घर से (पिता जी ने दिया)">घर से (पिता जी ने दिया)</option>
+                  <option value="घर से (माता जी / घर से लाया)">घर से (माता जी / घर से लाया)</option>
+                  <option value="प्रमोद भैया से उधारी लिया">प्रमोद भैया से उधारी लिया (वापस करना है)</option>
+                  <option value="अन्य स्रोत">अन्य स्रोत</option>
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">विवरण / समय (वैकल्पिक)</label>
+                <input type="text" id="cashSourceNote" placeholder="जैसे: दोपहर 2 बजे कम पड़ने पर" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-indigo-700 mb-1">रकम (₹)</label>
+                <input type="number" id="cashSourceAmt" value="0" min="0" class="w-full px-2.5 py-2 rounded-lg border border-indigo-200 text-xs font-bold" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="button" onclick="addCashSource()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded-lg text-xs">
+                  + कैश जोड़ें
+                </button>
+              </div>
+            </div>
+            <div id="cashSourcesList" class="text-xs space-y-1"></div>
+          </div>
+
+          <!-- Separate Portal Withdrawals -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-rose-700 mb-1">1. SBI Kiosk निकासी (₹)</label>
+              <input type="number" id="sbiWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-semibold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">पोर्टल जमा / Cash In (₹)</label>
-              <input type="number" id="deposit" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <label class="block text-xs font-bold text-rose-700 mb-1">2. CRGB (ग्रामीण बैंक) निकासी (₹)</label>
+              <input type="number" id="crgbWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-semibold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">शाम को वापस ले गया कैश (₹)</label>
-              <input type="number" id="cashReturned" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <label class="block text-xs font-bold text-rose-700 mb-1">3. CSC DigiPay निकासी (₹)</label>
+              <input type="number" id="digipayWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-semibold bg-white" />
             </div>
+            <input type="hidden" id="withdrawal" value="0" />
           </div>
         </div>
 
-        <!-- Section B: Counter Work & Expenses -->
+        <!-- Section B: Counter Work & Expenses (Itemized List - No Rough Notebook Needed) -->
         <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-4">
-          <h3 class="text-sm font-bold text-slate-800">B. अन्य काम (फोटो / फॉर्म) व दुकान खर्च</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">फोटो / फॉर्म / अन्य आय (₹)</label>
-              <input type="number" id="otherIncome" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <h3 class="text-sm font-bold text-slate-800">B. आज के काम व खर्च की सूची (रफ कॉपी की जगह यहीं लिखें)</h3>
+              <p class="text-[11px] text-slate-500">जैसे: PAN कार्ड में ग्राहक से ₹250 लिया और ₹100 पोर्टल खर्च हुआ, तो दोनों लिखें—कमाई ₹150 अपने आप निकलेगी</p>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">खर्च की श्रेणी</label>
-              <select id="expenseCategory" onchange="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                <option value="दुकान खर्च">दुकान खर्च (पेपर/स्याही/अन्य)</option>
-                <option value="पेमेंट/रिचार्ज">पेमेंट / रिचार्ज</option>
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">कुल प्राप्त: <span id="itemTotalIn">₹0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">कुल खर्च: <span id="itemTotalOut">₹0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">शुद्ध बचत: <span id="itemNetProfit">₹0</span></span>
+            </div>
+          </div>
+
+          <!-- Quick Add Item Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-slate-200 items-end">
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">काम या खर्च का नाम</label>
+              <input type="text" id="newItemTitle" placeholder="जैसे: PAN कार्ड, जन्म पंजीयन, प्रिंट, पेटीएम" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">श्रेणी</label>
+              <select id="newItemType" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+                <option value="काम (Counter)">काम (PAN / फॉर्म / प्रिंट)</option>
+                <option value="दुकान खर्च">दुकान खर्च (पेपर / पेटीएम / चाय)</option>
+                <option value="प्रमोद भैया उधारी वापसी">प्रमोद भैया उधारी वापसी (गल्ले से दिया)</option>
+                <option value="भाई को उधार दिया">भाई को उधार दिया (गल्ले से दिया)</option>
                 <option value="Operator Advance">ऑपरेटर एडवांस (सैलरी में कटेगा)</option>
               </select>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">खर्च की रकम (₹)</label>
-              <input type="number" id="expenseAmount" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-blue-700 mb-1">ग्राहक से लिया (₹)</label>
+              <input type="number" id="newItemReceived" value="0" min="0" class="w-full px-3 py-2 rounded-lg border border-blue-200 text-xs sm:text-sm font-semibold" />
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">खर्च का विवरण / नोट</label>
-              <input type="text" id="expenseNote" placeholder="जैसे: रिम पेपर, चाय आदि" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-rose-700 mb-1">खर्च / कटा (₹)</label>
+              <input type="number" id="newItemCost" value="0" min="0" class="w-full px-3 py-2 rounded-lg border border-rose-200 text-xs sm:text-sm font-semibold" />
+            </div>
+            <div class="sm:col-span-1">
+              <button type="button" onclick="addLineItem()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg text-xs sm:text-sm shadow-sm">
+                + जोड़ें
+              </button>
             </div>
           </div>
+
+          <!-- Added Items Table -->
+          <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-2.5">विवरण (काम / खर्च)</th>
+                  <th class="p-2.5">श्रेणी</th>
+                  <th class="p-2.5 text-blue-700">प्राप्त (₹)</th>
+                  <th class="p-2.5 text-rose-700">खर्च (₹)</th>
+                  <th class="p-2.5 text-emerald-700">शुद्ध बचत (₹)</th>
+                  <th class="p-2.5 text-center">हटाएं</th>
+                </tr>
+              </thead>
+              <tbody id="lineItemsBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Hidden / Auto-Synced Summary Inputs for Compatibility -->
+          <input type="hidden" id="otherIncome" value="0" />
+          <input type="hidden" id="expenseCategory" value="दुकान खर्च" />
+          <input type="hidden" id="expenseAmount" value="0" />
+          <input type="hidden" id="expenseNote" value="" />
         </div>
 
         <!-- Section C: Closing Cash & Instant Check -->
@@ -207,13 +293,153 @@
         </div>
       </div>
 
+      <!-- TAB U: UDHARI LEDGER (PRAMOD BHAIYA & BROTHERS) -->
+      <div id="udhariTab" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Left: Pramod Bhaiya Udhari (To Pay Back) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">1. प्रमोद भैया उधारी खाता (हमें वापस करना है)</h3>
+                <p class="text-xs text-slate-500">हीरा द्वारा लिया गया उधार और वापसी का पूरा हिसाब</p>
+              </div>
+              <div class="text-right">
+                <span class="block text-[11px] text-slate-500">शेष बकाया</span>
+                <strong id="pramodNetBalance" class="text-lg font-black text-rose-600">₹0</strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">तारीख</label>
+                <input type="date" id="pramodDate" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">प्रकार</label>
+                <select id="pramodType" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                  <option value="उधार लिया">उधार लिया (+)</option>
+                  <option value="वापस किया">वापस किया (-)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">रकम (₹)</label>
+                <input type="number" id="pramodAmt" value="0" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">नोट</label>
+                <input type="text" id="pramodNote" placeholder="विवरण" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <button onclick="addPramodEntry()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-1.5 px-2 rounded-lg text-xs">
+                  + दर्ज
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-72">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700">
+                    <th class="p-2.5">तारीख</th>
+                    <th class="p-2.5">प्रकार</th>
+                    <th class="p-2.5">विवरण</th>
+                    <th class="p-2.5">रकम (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="pramodLedgerBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Brothers Udhari Account (To Receive Back + WhatsApp/PDF Share) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">2. भाइयों का उधारी खाता (हमें लेना है)</h3>
+                <p class="text-xs text-slate-500">अलग-अलग भाई का हिसाब देखें और WhatsApp या PDF भेजें</p>
+              </div>
+              <div class="text-right">
+                <span class="block text-[11px] text-slate-500">कुल लेना बाकी</span>
+                <strong id="brothersTotalDue" class="text-lg font-black text-blue-700">₹0</strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-blue-50/60 p-3 rounded-xl border border-blue-200 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">भाई का नाम</label>
+                <input type="text" id="broName" list="brothersNameList" placeholder="नाम लिखें" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
+                <datalist id="brothersNameList"></datalist>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">तारीख</label>
+                <input type="date" id="broDate" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">लेनदेन</label>
+                <select id="broType" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                  <option value="उधार दिया">उधार दिया (+)</option>
+                  <option value="जमा मिला">जमा मिला (-)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">रकम (₹)</label>
+                <input type="number" id="broAmt" value="0" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+              </div>
+              <div class="sm:col-span-2">
+                <button onclick="addBrotherEntry()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-1.5 px-2 rounded-lg text-xs">
+                  + जोड़ें
+                </button>
+              </div>
+              <div class="sm:col-span-12">
+                <input type="text" id="broNote" placeholder="कारण / विवरण (जैसे: नकद लिया, फोनपे किया)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+              </div>
+            </div>
+
+            <!-- Filter by Brother & Send via WhatsApp / PDF -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-700">खाता चुनें:</label>
+                <select id="broFilterSelect" onchange="renderUdhariTab()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                  <option value="ALL">सभी भाई (कुल विवरण)</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="sendBrotherWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                  📲 WhatsApp भेजें
+                </button>
+                <button onclick="printBrotherPdf()" class="bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                  📄 PDF / प्रिंट
+                </button>
+              </div>
+            </div>
+
+            <!-- Person-wise Summary Badges -->
+            <div id="brothersSummaryBadges" class="flex flex-wrap gap-2"></div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-64">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700">
+                    <th class="p-2.5">तारीख</th>
+                    <th class="p-2.5">नाम</th>
+                    <th class="p-2.5">प्रकार / विवरण</th>
+                    <th class="p-2.5">रकम (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="brothersLedgerBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB B: FATHER'S PROFIT & LOSS DASHBOARD (SIMPLE, LARGE & READ-ONLY) -->
       <div id="fatherTab" class="hidden space-y-5">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
             <div>
               <h2 class="text-xl font-extrabold text-slate-900">दुकान लाभ-हानि विवरण (Profit & Loss)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">रूपेश कंप्यूटर्स — चोंगरीबहार व दोकड़ा शाखा का सरल आय-व्यय सारांश</p>
+              <p class="text-xs text-slate-500 mt-0.5">रूपेश कंप्यूटर्स — दोकड़ा शाखा का सरल आय-व्यय सारांश</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="fatherMonthFilter" class="text-xs font-bold text-slate-600">महीना चुनें:</label>
@@ -328,10 +554,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">शाखा</label>
-                <select id="mBranch" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                  <option value="दोकड़ा">दोकड़ा</option>
-                  <option value="चोंगरीबहार">चोंगरीबहार</option>
-                </select>
+                <input type="text" id="mBranch" value="दोकड़ा" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 text-sm font-bold cursor-not-allowed" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">SBI Kiosk कमीशन (₹)</label>
@@ -358,11 +581,12 @@
               <thead>
                 <tr class="bg-slate-100 text-slate-700">
                   <th class="p-3">तारीख / शाखा</th>
-                  <th class="p-3">कैश मिलान</th>
-                  <th class="p-3">आय / खर्च</th>
-                  <th class="p-3">सेटलमेंट आया (₹)</th>
-                  <th class="p-3">होल्डिंग पेंडिंग (₹)</th>
-                  <th class="p-3">स्टेटस</th>
+                  <th class="p-3">गल्ला कैश मिलान</th>
+                  <th class="p-3">हीरा ने नकद बांटा (Net Out)</th>
+                  <th class="p-3">कम्पनी सेटलमेंट आया (₹)</th>
+                  <th class="p-3">BC होल्डिंग में रुका (₹)</th>
+                  <th class="p-3">बैंक बनाम हीरा मिलान</th>
+                  <th class="p-3">रसीद स्टेटस</th>
                   <th class="p-3 text-center">Lock</th>
                   <th class="p-3">सेव</th>
                 </tr>
@@ -407,6 +631,10 @@
     let dailyRecords = [];
     let monthlySettings = {};
     let auditLogs = [];
+    let currentLineItems = [];
+    let currentCashSources = [];
+    let pramodLedger = [];
+    let brothersLedger = [];
 
     // Google Sheet से लाइव डेटा लोड करें
     async function syncFromGoogleSheet(silent = false) {
@@ -457,6 +685,7 @@
             reconcileStatus: String(r[19] || 'Pending'),
             locked: String(r[20] || '').toUpperCase() === 'YES'
           })).reverse();
+          rebuildUdhariFromRecords();
         }
 
         if (data.monthly && data.monthly.length > 1) {
@@ -490,6 +719,11 @@
     }
 
     async function postToGoogleSheet(payload) {
+      if (!currentUser || !currentUser.pin) {
+        showToast('अनधिकृत प्रयास! कृपया पहले अपने निजी PIN से लॉगिन करें।', true);
+        return false;
+      }
+
       if (window.location.protocol === 'blob:') {
         showToast('Preview मोड में लोकल सेव हुआ। लाइव शीट में सेव करने के लिए rupeshcomputers.in पर उपयोग करें।');
         return true;
@@ -500,7 +734,7 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ ...payload, authPin: currentUser.pin, authRole: currentUser.role })
         });
         setTimeout(() => syncFromGoogleSheet(true), 1500);
         return true;
@@ -526,26 +760,47 @@
       setTimeout(() => box.classList.add('hidden'), 3500);
     }
 
+    let failedLoginAttempts = 0;
+    let loginBlockedUntil = 0;
+
     async function handleLogin() {
-      const pin = document.getElementById('pinInput').value.trim();
+      const nowMs = Date.now();
       const errBox = document.getElementById('loginError');
+
+      if (nowMs < loginBlockedUntil) {
+        const waitSec = Math.ceil((loginBlockedUntil - nowMs) / 1000);
+        errBox.textContent = `सुरक्षा कारणों से लॉगिन अस्थायी रूप से बंद है। कृपया ${waitSec} सेकंड बाद प्रयास करें।`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const pin = document.getElementById('pinInput').value.trim();
+      if (!pin) {
+        errBox.textContent = 'कृपया अपना निजी PIN दर्ज करें।';
+        errBox.classList.remove('hidden');
+        return;
+      }
 
       if (sheetPins.length === 0) {
         await syncFromGoogleSheet(true);
       }
 
+      // केवल आपकी Google Sheet (Users_Pin टैब) में मौजूद गुप्त PIN से ही लॉगिन होगा
       const matchedSheetUser = sheetPins.find(u => u.pin === pin);
 
       if (matchedSheetUser) {
+        failedLoginAttempts = 0;
         currentUser = matchedSheetUser;
-      } else if (pin === '1111') {
-        currentUser = { role: 'OPERATOR', name: 'HEERALAL', branch: 'दोकड़ा' };
-      } else if (pin === '5555') {
-        currentUser = { role: 'FATHER', name: 'पिता जी (लाभ-हानि व्यू)', branch: 'ALL' };
-      } else if (pin === '1234') {
-        currentUser = { role: 'ADMIN', name: 'अविनाश (Owner)', branch: 'ALL' };
       } else {
-        errBox.textContent = 'अमान्य PIN! कृपया सही निजी PIN दर्ज करें।';
+        failedLoginAttempts++;
+        document.getElementById('pinInput').value = '';
+        if (failedLoginAttempts >= 3) {
+          loginBlockedUntil = Date.now() + 30000;
+          failedLoginAttempts = 0;
+          errBox.textContent = '3 बार गलत PIN डालने के कारण 30 सेकंड के लिए लॉक किया गया है।';
+        } else {
+          errBox.textContent = 'अमान्य PIN! केवल अधिकृत व्यक्ति ही प्रवेश कर सकते हैं।';
+        }
         errBox.classList.remove('hidden');
         return;
       }
@@ -558,24 +813,27 @@
       document.getElementById('userBadge').textContent = currentUser.name;
 
       document.getElementById('entryDate').value = todayStr;
+      document.getElementById('pramodDate').value = todayStr;
+      document.getElementById('broDate').value = todayStr;
       document.getElementById('monthFilter').value = currentMonthStr;
       document.getElementById('fatherMonthFilter').value = currentMonthStr;
 
       const btnEntry = document.getElementById('tabBtnEntry');
+      const btnUdhari = document.getElementById('tabBtnUdhari');
       const btnFather = document.getElementById('tabBtnFather');
       const btnAdmin = document.getElementById('tabBtnAdmin');
       const btnLogs = document.getElementById('tabBtnLogs');
 
       btnEntry.classList.add('hidden');
+      btnUdhari.classList.add('hidden');
       btnFather.classList.add('hidden');
       btnAdmin.classList.add('hidden');
       btnLogs.classList.add('hidden');
 
       if (currentUser.role === 'OPERATOR') {
         btnEntry.classList.remove('hidden');
-        if (currentUser.branch && currentUser.branch !== 'ALL') {
-          document.getElementById('entryBranch').value = currentUser.branch;
-        }
+        btnUdhari.classList.remove('hidden');
+        document.getElementById('entryBranch').value = 'दोकड़ा';
         switchTab('entryTab');
         loadExistingEntryForDate();
       } else if (currentUser.role === 'FATHER') {
@@ -585,6 +843,7 @@
         btnFather.classList.remove('hidden');
         btnAdmin.classList.remove('hidden');
         btnEntry.classList.remove('hidden');
+        btnUdhari.classList.remove('hidden');
         btnLogs.classList.remove('hidden');
         switchTab('adminTab');
       }
@@ -598,12 +857,13 @@
     }
 
     function switchTab(tabId) {
-      ['entryTab', 'fatherTab', 'adminTab', 'logsTab'].forEach(id => {
+      ['entryTab', 'udhariTab', 'fatherTab', 'adminTab', 'logsTab'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== tabId);
       });
 
       const map = {
         entryTab: 'tabBtnEntry',
+        udhariTab: 'tabBtnUdhari',
         fatherTab: 'tabBtnFather',
         adminTab: 'tabBtnAdmin',
         logsTab: 'tabBtnLogs'
@@ -617,6 +877,7 @@
         }
       });
 
+      if (tabId === 'udhariTab') renderUdhariTab();
       if (tabId === 'fatherTab') renderFatherDashboard();
       if (tabId === 'adminTab') renderAdminDashboard();
       if (tabId === 'logsTab') renderLogs();
@@ -643,6 +904,19 @@
         document.getElementById('actualClosingCash').value = rec.actualClosingCash;
         document.getElementById('cashKeptTomorrow').value = rec.cashKeptTomorrow;
 
+        // तीनों पोर्टल की निकासी अलग-अलग रीस्टोर करें
+        const portalBreakup = parsePortalBreakup(rec);
+        document.getElementById('sbiWithdrawal').value = portalBreakup.sbi;
+        document.getElementById('crgbWithdrawal').value = portalBreakup.crgb;
+        document.getElementById('digipayWithdrawal').value = portalBreakup.digipay;
+        document.getElementById('totalWithdrawalBadge').textContent = '₹' + rec.withdrawal.toLocaleString('en-IN');
+
+        // पुराने या सेव किए गए आइटम-वार नोट को वापस लिस्ट में लोड करें
+        currentLineItems = parseItemsFromRecord(rec);
+        currentCashSources = parseSourcesFromRecord(rec);
+        renderCashSources();
+        renderLineItems();
+
         if (rec.locked && currentUser.role !== 'ADMIN') {
           lockBadge.textContent = 'लॉक है (Locked by Owner)';
           lockBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
@@ -655,15 +929,214 @@
           saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         }
       } else {
-        ['openingCash', 'cashBrought', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow']
+        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow']
           .forEach(id => document.getElementById(id).value = 0);
+        document.getElementById('cashBroughtDisplay').textContent = '₹0';
+        document.getElementById('totalWithdrawalBadge').textContent = '₹0';
         document.getElementById('expenseNote').value = '';
-        lockBadge.textContent = 'नई एंट्री (New)';
+        currentLineItems = [];
+        currentCashSources = [];
+        renderCashSources();
+        renderLineItems();
+        lockBadge.textContent = 'नई एंट्री';
         lockBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
         saveBtn.disabled = false;
         saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
       recalcPreview();
+    }
+
+    function parsePortalBreakup(rec) {
+      if (rec.expenseNote && rec.expenseNote.includes('PORTALS:')) {
+        try {
+          const part = rec.expenseNote.split('PORTALS:')[1].split('|')[0];
+          return JSON.parse(part);
+        } catch (e) {}
+      }
+      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0 };
+    }
+
+    function parseItemsFromRecord(rec) {
+      if (rec.expenseNote && rec.expenseNote.includes('ITEMS:')) {
+        try {
+          const itemPart = rec.expenseNote.split('ITEMS:')[1].split('|SOURCES:')[0];
+          return JSON.parse(itemPart);
+        } catch (e) {}
+      }
+      const list = [];
+      if (rec.otherIncome > 0) {
+        list.push({ title: 'काउंटर आय', type: 'काम (Counter)', received: rec.otherIncome, cost: 0 });
+      }
+      if (rec.expenseAmount > 0 && !rec.expenseNote.includes('PORTALS:')) {
+        list.push({
+          title: rec.expenseNote || 'दुकान खर्च',
+          type: rec.expenseCategory === 'Operator Advance' ? 'Operator Advance' : 'दुकान खर्च',
+          received: 0,
+          cost: rec.expenseAmount
+        });
+      }
+      return list;
+    }
+
+    function parseSourcesFromRecord(rec) {
+      if (rec.expenseNote && rec.expenseNote.includes('SOURCES:')) {
+        try {
+          const srcPart = rec.expenseNote.split('SOURCES:')[1];
+          return JSON.parse(srcPart);
+        } catch (e) {}
+      }
+      if (rec.cashBrought > 0) {
+        return [{ person: 'घर से / पूर्व एंट्री', note: '', amount: rec.cashBrought }];
+      }
+      return [];
+    }
+
+    function addCashSource() {
+      const person = document.getElementById('cashSourcePerson').value;
+      const note = document.getElementById('cashSourceNote').value.trim();
+      const amount = Number(document.getElementById('cashSourceAmt').value || 0);
+      if (amount <= 0) {
+        showToast('कृपया लाई गई रकम (₹) दर्ज करें', true);
+        return;
+      }
+      currentCashSources.push({ person, note, amount });
+      document.getElementById('cashSourceNote').value = '';
+      document.getElementById('cashSourceAmt').value = 0;
+      renderCashSources();
+      recalcPreview();
+    }
+
+    function removeCashSource(idx) {
+      currentCashSources.splice(idx, 1);
+      renderCashSources();
+      recalcPreview();
+    }
+
+    function renderCashSources() {
+      let total = 0;
+      const box = document.getElementById('cashSourcesList');
+      if (currentCashSources.length === 0) {
+        box.innerHTML = '<div class="text-[11px] text-slate-400">अभी कोई अतिरिक्त कैश एंट्री नहीं जुड़ी है।</div>';
+      } else {
+        box.innerHTML = currentCashSources.map((s, idx) => {
+          total += s.amount;
+          return `
+            <div class="flex items-center justify-between bg-indigo-50/70 px-2.5 py-1.5 rounded-lg border border-indigo-100">
+              <span><strong>${s.person}</strong> ${s.note ? '(' + s.note + ')' : ''}</span>
+              <div class="flex items-center gap-2">
+                <strong class="text-indigo-800">₹${s.amount.toLocaleString('en-IN')}</strong>
+                <button type="button" onclick="removeCashSource(${idx})" class="text-rose-600 font-bold">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('cashBrought').value = total;
+      document.getElementById('cashBroughtDisplay').textContent = '₹' + total.toLocaleString('en-IN');
+      syncNoteMetadata();
+    }
+
+    function addLineItem() {
+      const title = document.getElementById('newItemTitle').value.trim();
+      const type = document.getElementById('newItemType').value;
+      const received = Number(document.getElementById('newItemReceived').value || 0);
+      const cost = Number(document.getElementById('newItemCost').value || 0);
+
+      if (!title) {
+        showToast('कृपया काम या खर्च का नाम लिखें (जैसे: PAN कार्ड)', true);
+        return;
+      }
+      if (received === 0 && cost === 0) {
+        showToast('कृपया प्राप्त या खर्च की रकम दर्ज करें', true);
+        return;
+      }
+
+      currentLineItems.push({ title, type, received, cost });
+      document.getElementById('newItemTitle').value = '';
+      document.getElementById('newItemReceived').value = 0;
+      document.getElementById('newItemCost').value = 0;
+
+      renderLineItems();
+      recalcPreview();
+    }
+
+    function removeLineItem(index) {
+      currentLineItems.splice(index, 1);
+      renderLineItems();
+      recalcPreview();
+    }
+
+    function syncPortalWithdrawals() {
+      const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
+      const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
+      const digipay = Number(document.getElementById('digipayWithdrawal').value || 0);
+      const total = sbi + crgb + digipay;
+
+      document.getElementById('withdrawal').value = total;
+      document.getElementById('totalWithdrawalBadge').textContent = '₹' + total.toLocaleString('en-IN');
+      syncNoteMetadata();
+      recalcPreview();
+    }
+
+    function syncNoteMetadata() {
+      const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
+      const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
+      const digipay = Number(document.getElementById('digipayWithdrawal').value || 0);
+      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay })}`;
+      const itemsMeta = currentLineItems.length > 0 ? `|ITEMS:${JSON.stringify(currentLineItems)}` : '';
+      const sourcesMeta = currentCashSources.length > 0 ? `|SOURCES:${JSON.stringify(currentCashSources)}` : '';
+      document.getElementById('expenseNote').value = portalMeta + itemsMeta + sourcesMeta;
+    }
+
+    function renderLineItems() {
+      let totalIn = 0;
+      let totalShopCost = 0;
+      let totalAdvance = 0;
+
+      const tbody = document.getElementById('lineItemsBody');
+      if (currentLineItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-3 text-center text-slate-400">अभी कोई काम या खर्च नहीं जोड़ा गया है। ऊपर से "+ जोड़ें" दबाएं।</td></tr>';
+      } else {
+        tbody.innerHTML = currentLineItems.map((item, idx) => {
+          totalIn += item.received;
+          if (item.type === 'Operator Advance') {
+            totalAdvance += item.cost;
+          } else {
+            totalShopCost += item.cost;
+          }
+          const net = item.received - item.cost;
+          return `
+            <tr>
+              <td class="p-2.5 font-semibold text-slate-800">${item.title}</td>
+              <td class="p-2.5 text-slate-500">${item.type}</td>
+              <td class="p-2.5 font-bold text-blue-700">₹${item.received}</td>
+              <td class="p-2.5 font-bold text-rose-600">₹${item.cost}</td>
+              <td class="p-2.5 font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-700'}">₹${net}</td>
+              <td class="p-2.5 text-center">
+                <button type="button" onclick="removeLineItem(${idx})" class="text-rose-600 hover:text-rose-800 font-bold px-2">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const allCost = totalShopCost + totalAdvance;
+      const netProfit = totalIn - allCost;
+
+      document.getElementById('itemTotalIn').textContent = '₹' + totalIn;
+      document.getElementById('itemTotalOut').textContent = '₹' + allCost;
+      document.getElementById('itemNetProfit').textContent = (netProfit >= 0 ? '₹' : '-₹') + Math.abs(netProfit);
+
+      // मुख्य कैलकुलेशन और Google Sheet फ़ील्ड में अपने आप सिंक करें
+      document.getElementById('otherIncome').value = totalIn;
+      if (totalAdvance > 0 && totalShopCost === 0) {
+        document.getElementById('expenseCategory').value = 'Operator Advance';
+        document.getElementById('expenseAmount').value = totalAdvance;
+      } else {
+        document.getElementById('expenseCategory').value = 'दुकान खर्च';
+        document.getElementById('expenseAmount').value = allCost;
+      }
+      syncNoteMetadata();
     }
 
     function recalcPreview() {
@@ -673,11 +1146,13 @@
       const deposit = Number(document.getElementById('deposit').value || 0);
       const returned = Number(document.getElementById('cashReturned').value || 0);
       const otherInc = Number(document.getElementById('otherIncome').value || 0);
-      const expCat = document.getElementById('expenseCategory').value;
-      const expAmt = Number(document.getElementById('expenseAmount').value || 0);
       const actual = Number(document.getElementById('actualClosingCash').value || 0);
 
-      const shopExp = expCat === 'Operator Advance' ? 0 : expAmt;
+      let shopExp = 0;
+      currentLineItems.forEach(item => {
+        if (item.type !== 'Operator Advance') shopExp += item.cost;
+      });
+
       const expected = (opening + brought + deposit + otherInc) - (withdrawal + shopExp + returned);
       const diff = actual - expected;
 
@@ -747,9 +1222,198 @@
       showToast('Google Sheet में सेव हो रहा है...');
       await postToGoogleSheet({ action: 'SAVE_DAILY', record });
 
+      rebuildUdhariFromRecords();
       renderFatherDashboard();
       renderAdminDashboard();
       renderLogs();
+    }
+
+    // दैनिक एंट्री और अलग उधारी प्रविष्टियों से प्रमोद भैया व भाइयों का उधारी खाता अपडेट करें
+    function rebuildUdhariFromRecords() {
+      const autoPramod = [];
+      const autoBrothers = [];
+
+      dailyRecords.forEach(r => {
+        const srcs = parseSourcesFromRecord(r);
+        srcs.forEach(s => {
+          if (s.person.includes('प्रमोद भैया')) {
+            autoPramod.push({
+              date: r.date,
+              type: 'उधार लिया',
+              note: s.note || 'दुकान कैश हेतु लिया',
+              amount: s.amount
+            });
+          }
+        });
+
+        const items = parseItemsFromRecord(r);
+        items.forEach(it => {
+          if (it.type === 'प्रमोद भैया उधारी वापसी' && it.cost > 0) {
+            autoPramod.push({
+              date: r.date,
+              type: 'वापस किया',
+              note: it.title || 'गल्ले से वापस दिया',
+              amount: it.cost
+            });
+          } else if (it.type === 'भाई को उधार दिया' && it.cost > 0) {
+            autoBrothers.push({
+              name: it.title || 'भाई',
+              date: r.date,
+              type: 'उधार दिया',
+              note: 'दुकान गल्ले से दिया',
+              amount: it.cost
+            });
+          }
+        });
+      });
+
+      const manualPramod = pramodLedger.filter(x => x.manual);
+      const manualBrothers = brothersLedger.filter(x => x.manual);
+      pramodLedger = [...manualPramod, ...autoPramod];
+      brothersLedger = [...manualBrothers, ...autoBrothers];
+    }
+
+    async function addPramodEntry() {
+      const date = document.getElementById('pramodDate').value || todayStr;
+      const type = document.getElementById('pramodType').value;
+      const amount = Number(document.getElementById('pramodAmt').value || 0);
+      const note = document.getElementById('pramodNote').value.trim();
+      if (amount <= 0) {
+        showToast('कृपया रकम दर्ज करें', true);
+        return;
+      }
+      const entry = { date, type, amount, note: note || type, manual: true };
+      pramodLedger.unshift(entry);
+      document.getElementById('pramodAmt').value = 0;
+      document.getElementById('pramodNote').value = '';
+      renderUdhariTab();
+      await postToGoogleSheet({ action: 'SAVE_UDHARI', ledgerType: 'PRAMOD', entry });
+      showToast('प्रमोद भैया उधारी खाता अपडेट हो गया ✓');
+    }
+
+    async function addBrotherEntry() {
+      const name = document.getElementById('broName').value.trim();
+      const date = document.getElementById('broDate').value || todayStr;
+      const type = document.getElementById('broType').value;
+      const amount = Number(document.getElementById('broAmt').value || 0);
+      const note = document.getElementById('broNote').value.trim();
+
+      if (!name || amount <= 0) {
+        showToast('कृपया भाई का नाम और रकम दोनों लिखें', true);
+        return;
+      }
+      const entry = { name, date, type, amount, note: note || type, manual: true };
+      brothersLedger.unshift(entry);
+      document.getElementById('broAmt').value = 0;
+      document.getElementById('broNote').value = '';
+      renderUdhariTab();
+      await postToGoogleSheet({ action: 'SAVE_UDHARI', ledgerType: 'BROTHER', entry });
+      showToast(`${name} का उधारी खाता अपडेट हो गया ✓`);
+    }
+
+    function renderUdhariTab() {
+      // 1. Pramod Bhaiya Ledger
+      let pTaken = 0, pPaid = 0;
+      pramodLedger.forEach(p => {
+        if (p.type === 'उधार लिया') pTaken += p.amount;
+        else pPaid += p.amount;
+      });
+      const pDue = pTaken - pPaid;
+      document.getElementById('pramodNetBalance').textContent = '₹' + pDue.toLocaleString('en-IN');
+      document.getElementById('pramodLedgerBody').innerHTML = pramodLedger.length === 0
+        ? '<tr><td colspan="4" class="p-3 text-center text-slate-400">कोई रिकॉर्ड नहीं है</td></tr>'
+        : pramodLedger.map(p => `
+          <tr>
+            <td class="p-2.5">${p.date}</td>
+            <td class="p-2.5 font-bold ${p.type === 'उधार लिया' ? 'text-rose-600' : 'text-emerald-600'}">${p.type}</td>
+            <td class="p-2.5 text-slate-600">${p.note}</td>
+            <td class="p-2.5 font-extrabold">₹${p.amount.toLocaleString('en-IN')}</td>
+          </tr>
+        `).join('');
+
+      // 2. Brothers Ledger
+      const personMap = {};
+      brothersLedger.forEach(b => {
+        if (!personMap[b.name]) personMap[b.name] = 0;
+        personMap[b.name] += (b.type === 'उधार दिया' ? b.amount : -b.amount);
+      });
+
+      const names = Object.keys(personMap);
+      const filterSel = document.getElementById('broFilterSelect');
+      const currentFilter = filterSel.value || 'ALL';
+      filterSel.innerHTML = '<option value="ALL">सभी भाई (कुल विवरण)</option>' +
+        names.map(n => `<option value="${n}" ${n === currentFilter ? 'selected' : ''}>${n} (शेष: ₹${personMap[n]})</option>`).join('');
+
+      document.getElementById('brothersNameList').innerHTML = names.map(n => `<option value="${n}">`).join('');
+
+      let totalDue = 0;
+      document.getElementById('brothersSummaryBadges').innerHTML = names.map(n => {
+        totalDue += personMap[n];
+        return `<span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-bold text-blue-900">${n}: ₹${personMap[n].toLocaleString('en-IN')}</span>`;
+      }).join('');
+      document.getElementById('brothersTotalDue').textContent = '₹' + totalDue.toLocaleString('en-IN');
+
+      const visibleRows = currentFilter === 'ALL' ? brothersLedger : brothersLedger.filter(b => b.name === currentFilter);
+      document.getElementById('brothersLedgerBody').innerHTML = visibleRows.length === 0
+        ? '<tr><td colspan="4" class="p-3 text-center text-slate-400">कोई उधारी रिकॉर्ड नहीं है</td></tr>'
+        : visibleRows.map(b => `
+          <tr>
+            <td class="p-2.5">${b.date}</td>
+            <td class="p-2.5 font-bold text-slate-900">${b.name}</td>
+            <td class="p-2.5"><span class="font-semibold ${b.type === 'उधार दिया' ? 'text-rose-600' : 'text-emerald-600'}">${b.type}</span> • ${b.note}</td>
+            <td class="p-2.5 font-extrabold">₹${b.amount.toLocaleString('en-IN')}</td>
+          </tr>
+        `).join('');
+    }
+
+    function sendBrotherWhatsApp() {
+      const selected = document.getElementById('broFilterSelect').value;
+      const rows = selected === 'ALL' ? brothersLedger : brothersLedger.filter(b => b.name === selected);
+      if (rows.length === 0) {
+        showToast('भेजने के लिए कोई हिसाब मौजूद नहीं है', true);
+        return;
+      }
+      let net = 0;
+      let lines = [`*रूपेश कंप्यूटर्स — दोकड़ा*`, `*उधारी हिसाब विवरण (${selected === 'ALL' ? 'सभी' : selected})*`, `--------------------`];
+      rows.forEach(r => {
+        net += (r.type === 'उधार दिया' ? r.amount : -r.amount);
+        lines.push(`${r.date} | ${r.name} | ${r.type}: ₹${r.amount} (${r.note})`);
+      });
+      lines.push(`--------------------`);
+      lines.push(`*कुल शेष बकाया: ₹${net.toLocaleString('en-IN')}*`);
+
+      const url = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
+    }
+
+    function printBrotherPdf() {
+      const selected = document.getElementById('broFilterSelect').value;
+      const rows = selected === 'ALL' ? brothersLedger : brothersLedger.filter(b => b.name === selected);
+      if (rows.length === 0) {
+        showToast('प्रिंट/PDF के लिए कोई हिसाब मौजूद नहीं है', true);
+        return;
+      }
+      let net = 0;
+      const trs = rows.map(r => {
+        net += (r.type === 'उधार दिया' ? r.amount : -r.amount);
+        return `<tr><td style="border:1px solid #ccc;padding:6px">${r.date}</td><td style="border:1px solid #ccc;padding:6px">${r.name}</td><td style="border:1px solid #ccc;padding:6px">${r.type} (${r.note})</td><td style="border:1px solid #ccc;padding:6px">₹${r.amount}</td></tr>`;
+      }).join('');
+
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <html><head><title>उधारी हिसाब - रूपेश कंप्यूटर्स</title></head>
+        <body style="font-family:sans-serif;padding:20px">
+          <h2>रूपेश कंप्यूटर्स — दोकड़ा शाखा</h2>
+          <h3>उधारी खाता विवरण (${selected === 'ALL' ? 'सभी भाई' : selected})</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:14px">
+            <thead><tr style="background:#f1f5f9"><th style="border:1px solid #ccc;padding:6px">तारीख</th><th style="border:1px solid #ccc;padding:6px">नाम</th><th style="border:1px solid #ccc;padding:6px">विवरण</th><th style="border:1px solid #ccc;padding:6px">रकम</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+          <h3 style="margin-top:16px">कुल शेष बकाया: ₹${net.toLocaleString('en-IN')}</h3>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+      win.document.close();
     }
 
     function calculateMonthStats(monthKey) {
@@ -868,11 +1532,18 @@
       document.getElementById('kNet').textContent = '₹' + st.netProfit.toLocaleString('en-IN');
 
       const tbody = document.getElementById('adminEntriesBody');
-      tbody.innerHTML = dailyRecords.map((r, idx) => `
+      tbody.innerHTML = dailyRecords.map((r, idx) => {
+        const netDisbursedByHira = r.withdrawal - r.deposit;
+        const totalAccountedBank = r.settlementReceived + r.holdingPending;
+        const bankDiff = totalAccountedBank - netDisbursedByHira;
+        const pBreak = parsePortalBreakup(r);
+
+        return `
         <tr class="hover:bg-slate-50">
           <td class="p-3">
             <strong class="block text-slate-900">${r.date}</strong>
             <span class="text-xs text-slate-500">${r.branch} • ${r.operator}</span>
+            <div class="text-[11px] text-blue-700 font-semibold mt-0.5">आय: ₹${r.otherIncome} | खर्च: ₹${r.expenseAmount}</div>
           </td>
           <td class="p-3 text-xs">
             <div>Exp: ₹${r.expectedCash}</div>
@@ -880,14 +1551,23 @@
             <strong class="${r.cashDiff === 0 ? 'text-emerald-600' : 'text-rose-600'}">Diff: ₹${r.cashDiff}</strong>
           </td>
           <td class="p-3 text-xs">
-            <div class="text-blue-700 font-semibold">आय: ₹${r.otherIncome}</div>
-            <div class="text-rose-600">खर्च: ₹${r.expenseAmount} (${r.expenseCategory})</div>
+            <strong class="block text-sm text-slate-900">₹${netDisbursedByHira.toLocaleString('en-IN')}</strong>
+            <span class="block text-[11px] text-slate-500">SBI ₹${pBreak.sbi} | CRGB ₹${pBreak.crgb} | DigiPay ₹${pBreak.digipay}</span>
+            <span class="text-[11px] text-emerald-700">कुल जमा: ₹${r.deposit}</span>
           </td>
           <td class="p-3">
-            <input type="number" id="set_${idx}" value="${r.settlementReceived}" class="w-24 px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            <input type="number" id="set_${idx}" value="${r.settlementReceived}" class="w-24 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
           </td>
           <td class="p-3">
             <input type="number" id="hold_${idx}" value="${r.holdingPending}" class="w-24 px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold" />
+          </td>
+          <td class="p-3 text-xs">
+            <div class="font-semibold text-slate-700">कुल बैंक+होल्डिंग: ₹${totalAccountedBank.toLocaleString('en-IN')}</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              bankDiff === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+            }">
+              ${bankDiff === 0 ? 'पूरा मिला ✓' : (bankDiff < 0 ? 'कम आया: ₹' + Math.abs(bankDiff) : 'अतिरिक्त: ₹' + bankDiff)}
+            </span>
           </td>
           <td class="p-3">
             <select id="st_${idx}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
@@ -905,7 +1585,8 @@
             </button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
     async function saveReconcileRow(idx) {
