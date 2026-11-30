@@ -474,27 +474,32 @@
           </div>
 
           <!-- Final Drawer Count -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 items-end">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-extrabold text-slate-800">गल्ले में असली कैश गिनती (₹)</label>
-                <button type="button" onclick="toggleNoteCounter()" class="text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 px-2 py-0.5 rounded-md">
-                  🧮 नोट गिनें
-                </button>
+          <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-500 shadow-md space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+              <div>
+                <span class="block text-xs font-bold text-amber-300 uppercase">हीरा मिलान बॉक्स • शाम को गल्ले में बचना चाहिए</span>
+                <strong id="previewExpected" class="text-3xl sm:text-4xl font-black text-emerald-400">₹0</strong>
               </div>
-              <input type="number" id="actualClosingCash" value="0" oninput="recalcPreview()" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-500 text-base font-black bg-white" />
+              <div class="text-right">
+                <span class="block text-xs font-bold text-slate-300">गल्ला मिलान परिणाम</span>
+                <strong id="previewDiff" class="text-lg sm:text-xl font-black text-emerald-400">₹0 (बिल्कुल बराबर ✓)</strong>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">कल सुबह के लिए रखा कैश (₹)</label>
-              <input type="number" id="cashKeptTomorrow" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <span class="block text-[11px] text-slate-500">गल्ले में इतना होना चाहिए</span>
-              <strong id="previewExpected" class="text-base font-extrabold text-slate-900">₹0</strong>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <span class="block text-[11px] text-slate-500">कैश मिलान परिणाम</span>
-              <strong id="previewDiff" class="text-base font-extrabold text-emerald-600">₹0 (बराबर)</strong>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div class="bg-slate-800 p-3.5 rounded-xl border border-emerald-500/60">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-extrabold text-emerald-300">गल्ले में असली कैश गिनती लिखें (₹)</label>
+                  <button type="button" onclick="toggleNoteCounter()" class="text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 px-2.5 py-1 rounded-lg">
+                    🧮 नोट गिनें
+                  </button>
+                </div>
+                <input type="number" id="actualClosingCash" value="0" oninput="recalcPreview()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-400 text-lg font-black bg-white text-slate-950" />
+              </div>
+              <div class="bg-slate-800 p-3.5 rounded-xl border border-slate-600">
+                <label class="block text-xs font-bold text-amber-200 mb-1.5">कल सुबह दुकान खोलने के लिए रखा कैश (₹)</label>
+                <input type="number" id="cashKeptTomorrow" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-base font-extrabold bg-white text-slate-950" />
+              </div>
             </div>
           </div>
 
@@ -902,12 +907,12 @@
                   <th class="p-2.5">निकासी कमीशन (1%)</th>
                   <th class="p-2.5">घर कैश (लाया/जमा)</th>
                   <th class="p-2.5">गल्ला मिलान</th>
-                  <th class="p-2.5">नकद बांटा</th>
-                  <th class="p-2.5">सेटलमेंट (₹)</th>
-                  <th class="p-2.5">होल्डिंग (₹)</th>
-                  <th class="p-2.5">बैंक मिलान</th>
-                  <th class="p-2.5">रसीद</th>
-                  <th class="p-2.5 text-center">Lock</th>
+                  <th class="p-2.5">हीरा ने बांटा (₹)</th>
+                  <th class="p-2.5">कंपनी से आया (₹)</th>
+                  <th class="p-2.5">होल्डिंग बाकी (₹)</th>
+                  <th class="p-2.5 text-center">1. पर्ची मिली</th>
+                  <th class="p-2.5 text-center">2. होल्डिंग मिली</th>
+                  <th class="p-2.5 text-center">3. लॉक (🔒)</th>
                 </tr>
               </thead>
               <tbody id="adminEntriesBody" class="divide-y divide-slate-200"></tbody>
@@ -1323,7 +1328,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ ...payload, authPin: currentUser.pin, authRole: currentUser.role })
         });
-        setTimeout(() => syncFromGoogleSheet(true), 1500);
+        setTimeout(() => syncFromGoogleSheet(true), 3500);
         return true;
       } catch (err) {
         showToast('शीट में सेव नहीं हो सका, इंटरनेट जांचें', true);
@@ -1615,9 +1620,6 @@
         !(item.date === dt && item.branch === br && index !== dailyRecords.findIndex(x => x.date === dt && x.branch === br))
       );
 
-      showToast('Google Sheet में सेव हो रहा है...');
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record });
-
       if (saveBtn) {
         saveBtn.disabled = false;
         saveBtn.textContent = '💾 आज का पूरा हिसाब सेव करें';
@@ -1628,6 +1630,9 @@
       renderFatherDashboard();
       renderAdminDashboard();
       renderLogs();
+
+      showToast('✅ आज का पूरा हिसाब सेव हो गया है!');
+      postToGoogleSheet({ action: 'SAVE_DAILY', record });
     }
 
     function parseAttendanceFromRecord(rec) {
@@ -2037,13 +2042,13 @@
       const diffEl = document.getElementById('previewDiff');
       if (diff === 0) {
         diffEl.textContent = '₹0 (बिल्कुल बराबर ✓)';
-        diffEl.className = 'text-base font-extrabold text-emerald-600';
+        diffEl.className = 'text-lg sm:text-xl font-black text-emerald-400';
       } else if (diff < 0) {
-        diffEl.textContent = '₹' + diff.toLocaleString('en-IN') + ' (कैश कम)';
-        diffEl.className = 'text-base font-extrabold text-rose-600';
+        diffEl.textContent = '₹' + diff.toLocaleString('en-IN') + ' (गल्ले में कैश कम है!)';
+        diffEl.className = 'text-lg sm:text-xl font-black text-rose-400';
       } else {
-        diffEl.textContent = '+₹' + diff.toLocaleString('en-IN') + ' (अतिरिक्त कैश)';
-        diffEl.className = 'text-base font-extrabold text-amber-600';
+        diffEl.textContent = '+₹' + diff.toLocaleString('en-IN') + ' (गल्ले में ज्यादा कैश है!)';
+        diffEl.className = 'text-lg sm:text-xl font-black text-amber-300';
       }
       return { expected, diff };
     }
@@ -2508,8 +2513,10 @@
       const tbody = document.getElementById('adminEntriesBody');
       tbody.innerHTML = dailyRecords.map((r, idx) => {
         const netDisbursedByHira = r.withdrawal - r.deposit;
-        const totalAccountedBank = r.settlementReceived + r.holdingPending;
-        const bankDiff = totalAccountedBank - netDisbursedByHira;
+        const autoHoldingCalc = Math.max(0, netDisbursedByHira - r.settlementReceived);
+        const displayHolding = r.settlementReceived > 0 || r.holdingPending > 0 ? r.holdingPending : autoHoldingCalc;
+        const isSlipChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'SlipOnly';
+        const isHoldChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'HoldingOnly';
         const pBreak = parsePortalBreakup(r);
         const appr = parseHomeCashApproval(r);
         const items = parseItemsFromRecord(r);
@@ -2556,28 +2563,53 @@
             <span class="block text-[11px] text-slate-500">SBI ₹${pBreak.sbi} | CRGB ₹${pBreak.crgb} | DigiPay ₹${pBreak.digipay}</span>
           </td>
           <td class="p-2.5">
-            <input type="number" id="set_${idx}" value="${r.settlementReceived}" class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
+            <input type="number" id="set_${idx}" value="${r.settlementReceived}" oninput="autoCalcRowHolding(${idx}, ${netDisbursedByHira})" placeholder="कंपनी से आया" class="w-24 px-2 py-1.5 rounded-lg border-2 border-blue-400 text-xs font-extrabold bg-white" />
           </td>
           <td class="p-2.5">
-            <input type="number" id="hold_${idx}" value="${r.holdingPending}" class="w-20 px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold" />
-          </td>
-          <td class="p-2.5 text-xs">
-            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${bankDiff === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-              ${bankDiff === 0 ? 'पूरा मिला ✓' : (bankDiff < 0 ? 'कम आया: ₹' + Math.abs(bankDiff) : 'अतिरिक्त: ₹' + bankDiff)}
+            <input type="number" id="hold_${idx}" value="${displayHolding}" class="w-24 px-2 py-1.5 rounded-lg border border-amber-400 bg-amber-50 text-xs font-extrabold text-amber-950" />
+            <span id="holdHint_${idx}" class="block text-[10px] font-bold mt-0.5 ${displayHolding === 0 ? 'text-emerald-700' : 'text-amber-800'}">
+              ${displayHolding === 0 ? 'होल्डिंग क्लियर ✓' : 'होल्डिंग बाकी'}
             </span>
           </td>
-          <td class="p-2.5">
-            <select id="st_${idx}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-              <option value="Pending" ${r.reconcileStatus === 'Pending' ? 'selected' : ''}>Pending</option>
-              <option value="Matched" ${r.reconcileStatus === 'Matched' ? 'selected' : ''}>Matched</option>
-              <option value="Mismatch" ${r.reconcileStatus === 'Mismatch' ? 'selected' : ''}>Mismatch</option>
-            </select>
+          <td class="p-2.5 text-center">
+            <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="chkSlip_${idx}" onchange="syncAdminRowChecks(${idx})" ${isSlipChecked ? 'checked' : ''} class="w-4 h-4 accent-blue-600 cursor-pointer" />
+              <span class="text-[10px] font-bold text-slate-600">पर्ची</span>
+            </label>
           </td>
           <td class="p-2.5 text-center">
-            <input type="checkbox" id="lk_${idx}" ${r.locked ? 'checked' : ''} class="w-4 h-4 accent-rose-600 cursor-pointer" />
+            <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="chkHold_${idx}" onchange="syncAdminRowChecks(${idx})" ${isHoldChecked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="text-[10px] font-bold text-slate-600">होल्डिंग</span>
+            </label>
+          </td>
+          <td class="p-2.5 text-center">
+            <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="lk_${idx}" ${r.locked ? 'checked' : ''} class="w-4 h-4 accent-rose-600 cursor-pointer" />
+              <span class="text-[10px] font-bold text-rose-700">Lock</span>
+            </label>
           </td>
         </tr>`;
       }).join('');
+    }
+
+    function autoCalcRowHolding(idx, netDisbursed) {
+      const settlementVal = Number(document.getElementById('set_' + idx).value || 0);
+      const holdingVal = Math.max(0, netDisbursed - settlementVal);
+      document.getElementById('hold_' + idx).value = holdingVal;
+      const hintEl = document.getElementById('holdHint_' + idx);
+      if (hintEl) {
+        hintEl.textContent = holdingVal === 0 ? 'होल्डिंग क्लियर ✓' : 'होल्डिंग बाकी';
+        hintEl.className = `block text-[10px] font-bold mt-0.5 ${holdingVal === 0 ? 'text-emerald-700' : 'text-amber-800'}`;
+      }
+    }
+
+    function syncAdminRowChecks(idx) {
+      const slipDone = document.getElementById('chkSlip_' + idx).checked;
+      const holdDone = document.getElementById('chkHold_' + idx).checked;
+      if (slipDone && holdDone) {
+        document.getElementById('lk_' + idx).checked = true;
+      }
     }
 
     async function quickApproveFromAdmin(idx) {
@@ -2597,16 +2629,23 @@
     }
 
     async function saveReconcileRow(idx) {
+      const slipDone = document.getElementById('chkSlip_' + idx).checked;
+      const holdDone = document.getElementById('chkHold_' + idx).checked;
+      let statusVal = 'Pending';
+      if (slipDone && holdDone) statusVal = 'Matched';
+      else if (slipDone) statusVal = 'SlipOnly';
+      else if (holdDone) statusVal = 'HoldingOnly';
+
       dailyRecords[idx].settlementReceived = Number(document.getElementById('set_' + idx).value || 0);
       dailyRecords[idx].holdingPending = Number(document.getElementById('hold_' + idx).value || 0);
-      dailyRecords[idx].reconcileStatus = document.getElementById('st_' + idx).value;
+      dailyRecords[idx].reconcileStatus = statusVal;
       dailyRecords[idx].locked = document.getElementById('lk_' + idx).checked;
-
-      showToast('होल्डिंग व मिलान सेव हो रहा है...');
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record: dailyRecords[idx] });
 
       renderAdminDashboard();
       renderFatherDashboard();
+
+      showToast('✅ मिलान, होल्डिंग और लॉक सेव हो गया!');
+      postToGoogleSheet({ action: 'SAVE_DAILY', record: dailyRecords[idx] });
     }
 
     async function deleteEntryRow(idx) {
