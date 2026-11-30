@@ -479,8 +479,23 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <!-- LOW COMMISSION SAVE GUARD BANNER (यदि 1% निकासी कमीशन कम लिखा हो) -->
+            <div id="saveCommGuardBox" class="hidden w-full bg-rose-50 border-2 border-rose-400 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-rose-950">
+                <strong>⚠️ ध्यान दें:</strong> कुल निकासी पर 1% कमीशन <strong id="guardExpectedComm">₹0</strong> बनता है, लेकिन अभी <strong id="guardEnteredComm">₹0</strong> ही लिखा है!
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="autoFillWithdrawalCommission(); hideSaveCommGuard();" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs">
+                  ✓ कमीशन सुधार कर जोड़ें
+                </button>
+                <button type="button" onclick="saveDailyEntry(true)" class="bg-rose-700 hover:bg-rose-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">
+                  फिर भी सेव करें
+                </button>
+              </div>
+            </div>
+
             <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
-              <button id="saveEntryBtn" onclick="saveDailyEntry()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-7 py-3.5 rounded-xl shadow-md transition text-base">
+              <button id="saveEntryBtn" onclick="saveDailyEntry(false)" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-7 py-3.5 rounded-xl shadow-md transition text-base">
                 💾 आज का पूरा हिसाब सेव करें
               </button>
               <button type="button" onclick="sendClosingSummaryWhatsApp()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-3.5 rounded-xl shadow transition text-sm">
@@ -804,17 +819,16 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-100 text-slate-700">
-                  <th class="p-3">तारीख / आय-खर्च / PhonePe</th>
-                  <th class="p-3">निकासी कमीशन अलर्ट (1%)</th>
-                  <th class="p-3">घर कैश (लाया / जमा)</th>
-                  <th class="p-3">गल्ला मिलान</th>
-                  <th class="p-3">हीरा ने नकद बांटा</th>
-                  <th class="p-3">सेटलमेंट आया (₹)</th>
-                  <th class="p-3">होल्डिंग रुका (₹)</th>
-                  <th class="p-3">बैंक मिलान</th>
-                  <th class="p-3">रसीद</th>
-                  <th class="p-3 text-center">Lock</th>
-                  <th class="p-3">सेव / डिलीट</th>
+                  <th class="p-2.5">तारीख / एक्शन</th>
+                  <th class="p-2.5">निकासी कमीशन (1%)</th>
+                  <th class="p-2.5">घर कैश (लाया/जमा)</th>
+                  <th class="p-2.5">गल्ला मिलान</th>
+                  <th class="p-2.5">नकद बांटा</th>
+                  <th class="p-2.5">सेटलमेंट (₹)</th>
+                  <th class="p-2.5">होल्डिंग (₹)</th>
+                  <th class="p-2.5">बैंक मिलान</th>
+                  <th class="p-2.5">रसीद</th>
+                  <th class="p-2.5 text-center">Lock</th>
                 </tr>
               </thead>
               <tbody id="adminEntriesBody" class="divide-y divide-slate-200"></tbody>
@@ -847,7 +861,29 @@
   <script>
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxH0ieVzeOGNkrqCpK-clNr8tS93uvzy8r4kS4Gfw_YKeLMfUVirS9mDYkEe3AtXR5w/exec';
 
-    const todayStr = new Date().toISOString().slice(0, 10);
+    function getLocalTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function normalizeSheetDate(rawVal) {
+      const s = String(rawVal || '').trim();
+      if (!s) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return s.slice(0, 10);
+    }
+
+    const todayStr = getLocalTodayStr();
     const currentMonthStr = todayStr.slice(0, 7);
 
     let currentUser = null;
@@ -1102,35 +1138,44 @@
         }
 
         if (data.daily && data.daily.length > 1) {
-          const rawList = data.daily.slice(1).map(r => ({
-            id: String(r[0] || ''),
-            date: String(r[1] || '').slice(0, 10),
-            branch: String(r[2] || ''),
-            operator: String(r[3] || ''),
-            openingCash: Number(r[4] || 0),
-            cashBrought: Number(r[5] || 0),
-            withdrawal: Number(r[6] || 0),
-            deposit: Number(r[7] || 0),
-            cashReturned: Number(r[8] || 0),
-            otherIncome: Number(r[9] || 0),
-            expenseCategory: String(r[10] || 'दुकान खर्च'),
-            expenseAmount: Number(r[11] || 0),
-            expenseNote: String(r[12] || ''),
-            actualClosingCash: Number(r[13] || 0),
-            cashKeptTomorrow: Number(r[14] || 0),
-            expectedCash: Number(r[15] || 0),
-            cashDiff: Number(r[16] || 0),
-            settlementReceived: Number(r[17] || 0),
-            holdingPending: Number(r[18] || 0),
-            reconcileStatus: String(r[19] || 'Pending'),
-            locked: String(r[20] || '').toUpperCase() === 'YES'
-          })).reverse();
+          const deletedIds = new Set();
+          const parsedRows = data.daily.slice(1).map(r => {
+            const rowObj = {
+              id: String(r[0] || ''),
+              date: normalizeSheetDate(r[1]),
+              branch: String(r[2] || ''),
+              operator: String(r[3] || ''),
+              openingCash: Number(r[4] || 0),
+              cashBrought: Number(r[5] || 0),
+              withdrawal: Number(r[6] || 0),
+              deposit: Number(r[7] || 0),
+              cashReturned: Number(r[8] || 0),
+              otherIncome: Number(r[9] || 0),
+              expenseCategory: String(r[10] || 'दुकान खर्च'),
+              expenseAmount: Number(r[11] || 0),
+              expenseNote: String(r[12] || ''),
+              actualClosingCash: Number(r[13] || 0),
+              cashKeptTomorrow: Number(r[14] || 0),
+              expectedCash: Number(r[15] || 0),
+              cashDiff: Number(r[16] || 0),
+              settlementReceived: Number(r[17] || 0),
+              holdingPending: Number(r[18] || 0),
+              reconcileStatus: String(r[19] || 'Pending'),
+              locked: String(r[20] || '').toUpperCase() === 'YES'
+            };
+            if (rowObj.expenseNote.includes('|DELETED:YES')) {
+              if (rowObj.id) deletedIds.add(rowObj.id);
+              deletedIds.add(`${rowObj.date}_${rowObj.branch}`);
+            }
+            return rowObj;
+          }).reverse();
 
-          // एक ही तारीख व शाखा की डुप्लीकेट एंट्रियों को छांटकर केवल नवीनतम 1 एंट्री रखें
+          // एक ही तारीख व शाखा की डुप्लीकेट और डिलीट की गई एंट्रियों को हटाकर केवल नवीनतम 1 एंट्री रखें
           const dedupedMap = new Map();
-          rawList.forEach(item => {
-            if (!item.date || item.expenseNote.includes('|DELETED:YES')) return;
+          parsedRows.forEach(item => {
+            if (!item.date) return;
             const key = `${item.date}_${item.branch}`;
+            if (item.expenseNote.includes('|DELETED:YES') || deletedIds.has(item.id) || deletedIds.has(key)) return;
             if (!dedupedMap.has(key)) {
               dedupedMap.set(key, item);
             }
@@ -1317,12 +1362,14 @@
         adminTab: 'tabBtnAdmin',
         logsTab: 'tabBtnLogs'
       };
-      Object.keys(map).forEach(k => {
-        const btn = document.getElementById(map[k]);
-        btn.className = k === tabId
-          ? 'px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition'
-          : 'px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      Object.values(map).forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.className = btn.className.replace('bg-blue-600 text-white', 'bg-slate-100 text-slate-700');
       });
+      const activeBtn = document.getElementById(map[tabId]);
+      if (activeBtn) {
+        activeBtn.className = activeBtn.className.replace('bg-slate-100 text-slate-700', 'bg-blue-600 text-white');
+      }
 
       if (tabId === 'udhariTab') renderUdhariTab();
       if (tabId === 'fatherTab') renderFatherDashboard();
@@ -1334,7 +1381,6 @@
       const dt = document.getElementById('entryDate').value;
       const br = document.getElementById('entryBranch').value;
       const rec = dailyRecords.find(r => r.date === dt && r.branch === br);
-
       const lockBadge = document.getElementById('lockStatusBadge');
       const saveBtn = document.getElementById('saveEntryBtn');
 
@@ -1402,6 +1448,96 @@
       }
       updateOperatorSalarySlip();
       recalcPreview();
+    }
+
+    async function saveDailyEntry(forceSave = false) {
+      const dt = document.getElementById('entryDate').value;
+      const br = document.getElementById('entryBranch').value;
+      const existingIdx = dailyRecords.findIndex(r => r.date === dt && r.branch === br);
+
+      if (existingIdx >= 0 && dailyRecords[existingIdx].locked && currentUser.role !== 'ADMIN') {
+        showToast('यह एंट्री ओनर द्वारा लॉक की जा चुकी है।', true);
+        return;
+      }
+
+      const totalW = Number(document.getElementById('withdrawal').value || 0);
+      const expectedWithComm = Math.round(totalW * 0.01);
+      const enteredWithComm = getEnteredWithdrawalCommission(currentLineItems);
+      const guardBox = document.getElementById('saveCommGuardBox');
+
+      if (!forceSave && totalW > 0 && enteredWithComm < expectedWithComm && guardBox) {
+        document.getElementById('guardExpectedComm').textContent = '₹' + expectedWithComm.toLocaleString('en-IN');
+        document.getElementById('guardEnteredComm').textContent = '₹' + enteredWithComm.toLocaleString('en-IN');
+        guardBox.classList.remove('hidden');
+        showToast('निकासी कमीशन कम लिखा है—ऊपर लाल बॉक्स में जांचें', true);
+        return;
+      }
+      hideSaveCommGuard();
+
+      const saveBtn = document.getElementById('saveEntryBtn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '⏳ सेव हो रहा है...';
+      }
+
+      const { expected, diff } = recalcPreview();
+      const record = {
+        id: existingIdx >= 0 ? dailyRecords[existingIdx].id : `RC-${dt}-${br}`,
+        date: dt,
+        branch: br,
+        operator: currentUser.name,
+        openingCash: Number(document.getElementById('openingCash').value || 0),
+        cashBrought: Number(document.getElementById('cashBrought').value || 0),
+        withdrawal: Number(document.getElementById('withdrawal').value || 0),
+        deposit: Number(document.getElementById('deposit').value || 0),
+        cashReturned: Number(document.getElementById('cashReturned').value || 0),
+        otherIncome: Number(document.getElementById('otherIncome').value || 0),
+        expenseCategory: document.getElementById('expenseCategory').value,
+        expenseAmount: Number(document.getElementById('expenseAmount').value || 0),
+        expenseNote: document.getElementById('expenseNote').value,
+        actualClosingCash: Number(document.getElementById('actualClosingCash').value || 0),
+        cashKeptTomorrow: Number(document.getElementById('cashKeptTomorrow').value || 0),
+        expectedCash: expected,
+        cashDiff: diff,
+        settlementReceived: existingIdx >= 0 ? dailyRecords[existingIdx].settlementReceived : 0,
+        holdingPending: existingIdx >= 0 ? dailyRecords[existingIdx].holdingPending : 0,
+        reconcileStatus: existingIdx >= 0 ? dailyRecords[existingIdx].reconcileStatus : 'Pending',
+        locked: existingIdx >= 0 ? dailyRecords[existingIdx].locked : false
+      };
+
+      if (existingIdx >= 0) {
+        const old = dailyRecords[existingIdx];
+        if (old.cashBrought !== record.cashBrought || old.cashReturned !== record.cashReturned) {
+          record.expenseNote = updateApprovalTagInNote(record.expenseNote, { approved: false, approvedBy: '' });
+        }
+        auditLogs.unshift({
+          time: new Date().toLocaleString('en-IN'),
+          dateBranch: `${dt} • ${br}`,
+          by: currentUser.name,
+          detail: `एंट्री अपडेट (1 ही रिकॉर्ड में सुधार): आय ₹${old.otherIncome} → ₹${record.otherIncome}, खर्च ₹${old.expenseAmount} → ₹${record.expenseAmount}, कैश अंतर ₹${record.cashDiff}`
+        });
+        dailyRecords[existingIdx] = record;
+      } else {
+        dailyRecords.unshift(record);
+      }
+
+      dailyRecords = dailyRecords.filter((item, index) =>
+        !(item.date === dt && item.branch === br && index !== dailyRecords.findIndex(x => x.date === dt && x.branch === br))
+      );
+
+      showToast('Google Sheet में सेव हो रहा है...');
+      await postToGoogleSheet({ action: 'SAVE_DAILY', record });
+
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '💾 आज का पूरा हिसाब सेव करें';
+      }
+
+      rebuildUdhariFromRecords();
+      updateOperatorSalarySlip();
+      renderFatherDashboard();
+      renderAdminDashboard();
+      renderLogs();
     }
 
     function parseAttendanceFromRecord(rec) {
@@ -1898,6 +2034,11 @@
       renderLogs();
     }
 
+    function hideSaveCommGuard() {
+      const guardBox = document.getElementById('saveCommGuardBox');
+      if (guardBox) guardBox.classList.add('hidden');
+    }
+
     function rebuildUdhariFromRecords() {
       const autoPramod = [];
       const autoBrothers = [];
@@ -2311,60 +2452,60 @@
 
         return `
         <tr class="${isCommShort ? 'bg-rose-50/70 hover:bg-rose-50' : 'hover:bg-slate-50'}">
-          <td class="p-3">
+          <td class="p-2.5 space-y-1.5">
             <strong class="block text-slate-900">${r.date}</strong>
             <div class="text-[11px] text-blue-700 font-semibold">आय: ₹${r.otherIncome} | खर्च: ₹${r.expenseAmount}</div>
-            ${phonePeTotal > 0 ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">📱 PhonePe प्राप्त: ₹${phonePeTotal}</span>` : ''}
+            ${phonePeTotal > 0 ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">📱 PhonePe: ₹${phonePeTotal}</span>` : ''}
+            <div class="flex items-center gap-1.5 pt-1">
+              <button onclick="saveReconcileRow(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs">
+                💾 सेव
+              </button>
+              <button onclick="deleteEntryRow(${idx})" title="इस एंट्री को शीट से हटाएं" class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs">
+                🗑️ डिलीट
+              </button>
+            </div>
           </td>
-          <td class="p-3 text-xs">
+          <td class="p-2.5 text-xs">
             <div>बनना था (1%): <strong>₹${expectedWithComm}</strong></div>
             <div>लिखा गया: <strong class="${isCommShort ? 'text-rose-700' : 'text-emerald-700'}">₹${enteredWithComm}</strong></div>
             ${isCommShort
               ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">⚠️ ₹${expectedWithComm - enteredWithComm} कम लिखा!</span>`
               : `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">पूरा सही ✓</span>`}
           </td>
-          <td class="p-3 text-xs space-y-1">
+          <td class="p-2.5 text-xs space-y-1">
             <div>लाया: <strong>₹${r.cashBrought}</strong> | जमा: <strong>₹${r.cashReturned}</strong></div>
             ${appr.approved
               ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">मंजूर (${appr.approvedBy}) ✓</span>`
               : `<button onclick="quickApproveFromAdmin(${idx})" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 hover:bg-amber-600 text-white">Pending • Approve करें</button>`}
           </td>
-          <td class="p-3 text-xs">
+          <td class="p-2.5 text-xs">
             <div>Exp: ₹${r.expectedCash} | Act: ₹${r.actualClosingCash}</div>
             <strong class="${r.cashDiff === 0 ? 'text-emerald-600' : 'text-rose-600'}">Diff: ₹${r.cashDiff}</strong>
           </td>
-          <td class="p-3 text-xs">
+          <td class="p-2.5 text-xs">
             <strong class="block text-sm text-slate-900">₹${netDisbursedByHira.toLocaleString('en-IN')}</strong>
             <span class="block text-[11px] text-slate-500">SBI ₹${pBreak.sbi} | CRGB ₹${pBreak.crgb} | DigiPay ₹${pBreak.digipay}</span>
           </td>
-          <td class="p-3">
-            <input type="number" id="set_${idx}" value="${r.settlementReceived}" class="w-24 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
+          <td class="p-2.5">
+            <input type="number" id="set_${idx}" value="${r.settlementReceived}" class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
           </td>
-          <td class="p-3">
-            <input type="number" id="hold_${idx}" value="${r.holdingPending}" class="w-24 px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold" />
+          <td class="p-2.5">
+            <input type="number" id="hold_${idx}" value="${r.holdingPending}" class="w-20 px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold" />
           </td>
-          <td class="p-3 text-xs">
+          <td class="p-2.5 text-xs">
             <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${bankDiff === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
               ${bankDiff === 0 ? 'पूरा मिला ✓' : (bankDiff < 0 ? 'कम आया: ₹' + Math.abs(bankDiff) : 'अतिरिक्त: ₹' + bankDiff)}
             </span>
           </td>
-          <td class="p-3">
+          <td class="p-2.5">
             <select id="st_${idx}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
               <option value="Pending" ${r.reconcileStatus === 'Pending' ? 'selected' : ''}>Pending</option>
               <option value="Matched" ${r.reconcileStatus === 'Matched' ? 'selected' : ''}>Matched</option>
               <option value="Mismatch" ${r.reconcileStatus === 'Mismatch' ? 'selected' : ''}>Mismatch</option>
             </select>
           </td>
-          <td class="p-3 text-center">
+          <td class="p-2.5 text-center">
             <input type="checkbox" id="lk_${idx}" ${r.locked ? 'checked' : ''} class="w-4 h-4 accent-rose-600 cursor-pointer" />
-          </td>
-          <td class="p-3 flex items-center gap-1.5">
-            <button onclick="saveReconcileRow(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">
-              सेव
-            </button>
-            <button onclick="deleteEntryRow(${idx})" title="गलत या डुप्लीकेट एंट्री हटाएं" class="bg-rose-600 hover:bg-rose-700 text-white px-2 py-1.5 rounded-lg text-xs font-bold">
-              🗑️
-            </button>
           </td>
         </tr>`;
       }).join('');
@@ -2403,7 +2544,7 @@
       const target = dailyRecords[idx];
       if (!target) return;
 
-      // Google Sheet में इसे DELETED चिह्नित करके भेजें ताकि रिफ्रेश करने पर भी वापस न आए
+      // Google Sheet में इसे DELETED चिह्नित करके भेजें और DELETE_DAILY भी ट्रिगर करें
       const deletedCopy = {
         ...target,
         expenseNote: String(target.expenseNote || '') + '|DELETED:YES'
@@ -2417,13 +2558,15 @@
       });
 
       dailyRecords.splice(idx, 1);
-      showToast(`${target.date} की एंट्री हटा दी गई ✓`);
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record: deletedCopy });
-
       rebuildUdhariFromRecords();
       renderAdminDashboard();
       renderFatherDashboard();
       renderLogs();
+
+      showToast(`${target.date} की एंट्री Google Sheet से हटाई जा रही है...`);
+      await postToGoogleSheet({ action: 'SAVE_DAILY', record: deletedCopy });
+      await postToGoogleSheet({ action: 'DELETE_DAILY', id: target.id, date: target.date, branch: target.branch });
+      showToast(`${target.date} की एंट्री पूरी तरह डिलीट हो गई ✓`);
     }
 
     async function saveMonthlyData() {
