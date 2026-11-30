@@ -103,7 +103,7 @@
 
           <!-- Owner (Avinash/Rupesh) Guide -->
           <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
-            <div class="font-extrabold text-slate-900 text-sm">3. ओनर (आपका) काम:</div>
+            <div class="font-extrabold text-slate-900 text-sm">3. ओनर (रूपेश भैया) का काम:</div>
             <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
               <li>शाम को या अगले दिन <strong>"होल्डिंग व रसीद मिलान"</strong> खोलें।</li>
               <li>हीरा ने जितना कैश बांटा है, उतना आपके खाते में <strong>सेटलमेंट + होल्डिंग</strong> मिलाकर आया या नहीं, यह एक नज़र में दिख जाएगा।</li>
@@ -210,9 +210,10 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <select id="cashSourcePerson" onchange="toggleCustomSourceInput()" class="sm:col-span-5 px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                  <option value="घर से (रूपेश भैया ने दिया)">घर से (रूपेश भैया ने दिया)</option>
                   <option value="अविनाश भैया (दोपहर में दिया)">अविनाश भैया ने दिया</option>
                   <option value="घर से (पिता जी ने दिया)">घर से (पिता जी)</option>
-                  <option value="घर से (माता जी / घर से)">घर से (माता जी)</option>
+                  <option value="घर से (माता जी ने दिया)">घर से (माता जी)</option>
                   <option value="प्रमोद भैया से उधारी लिया">प्रमोद भैया से उधारी</option>
                   <option value="अन्य व्यक्ति से उधारी लिया">अन्य किसी से उधारी लिया (नाम लिखें)</option>
                 </select>
@@ -461,10 +462,22 @@
                 💾 आज का पूरा हिसाब सेव करें
               </button>
               <button type="button" onclick="sendClosingSummaryWhatsApp()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-3.5 rounded-xl shadow transition text-sm">
-                📲 मालिक को आज की रिपोर्ट भेजें (WhatsApp)
+                📲 हिसाब भेजें (WhatsApp ग्रुप)
+              </button>
+              <button type="button" onclick="printDailySlip()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-5 py-3.5 rounded-xl shadow transition text-sm">
+                🖨️ आज की पर्ची देखें / प्रिंट करें
               </button>
             </div>
             <span class="text-xs text-slate-500">सेव करते ही डेटा सीधे Google Sheet में सुरक्षित हो जाएगा।</span>
+          </div>
+
+          <!-- COMPLETE DAILY PAPER SLIP PREVIEW (जैसा हीरा रोज़ कागज़ पर बनाकर भेजता था) -->
+          <div id="dailyPaperSlipPreview" class="bg-amber-50/70 border-2 border-dashed border-amber-400 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm font-mono text-slate-900">
+            <div class="flex flex-wrap items-center justify-between border-b border-amber-300 pb-2">
+              <strong class="font-sans text-sm sm:text-base font-extrabold text-slate-950">📄 आज की पूरी पर्ची रिपोर्ट (मिलान के लिए)</strong>
+              <span id="slipDateLabel" class="font-sans text-xs font-bold text-slate-600">दिनांक: -</span>
+            </div>
+            <div id="slipFullContent" class="whitespace-pre-line leading-relaxed text-xs sm:text-sm"></div>
           </div>
         </div>
       </div>
@@ -948,6 +961,22 @@
     }
 
     function sendClosingSummaryWhatsApp() {
+      const msg = buildDailyPaperSlipText();
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = msg;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast('आज की पूरी पर्ची कॉपी हो गई है — अब WhatsApp ग्रुप में Paste कर दें ✓');
+      } catch (e) {}
+
+      window.open('https://chat.whatsapp.com/F5GowmAJJhj4JnSXbfOp9T?s=cl&p=a&iam=2', '_blank');
+    }
+
+    function buildDailyPaperSlipText() {
       const dt = document.getElementById('entryDate').value || todayStr;
       const opening = Number(document.getElementById('openingCash').value || 0);
       const brought = Number(document.getElementById('cashBrought').value || 0);
@@ -957,28 +986,67 @@
       const totalW = Number(document.getElementById('withdrawal').value || 0);
       const dep = Number(document.getElementById('deposit').value || 0);
       const inc = Number(document.getElementById('otherIncome').value || 0);
-      const exp = Number(document.getElementById('expenseAmount').value || 0);
       const ret = Number(document.getElementById('cashReturned').value || 0);
       const act = Number(document.getElementById('actualClosingCash').value || 0);
-      const { expected, diff } = recalcPreview();
+      const kept = Number(document.getElementById('cashKeptTomorrow').value || 0);
+      const { expected, diff } = calcPreviewValues();
 
-      const msg = [
-        `*रूपेश कंप्यूटर्स — दोकड़ा शाखा*`,
-        `*दैनिक क्लोजिंग रिपोर्ट (${dt})*`,
-        `------------------------`,
-        `• सुबह ओपनिंग कैश: ₹${opening}`,
-        `• बाहर/घर से आया कैश: ₹${brought}`,
-        `• कुल निकासी: ₹${totalW} (SBI ₹${sbi} | CRGB ₹${crgb} | DigiPay ₹${digi})`,
-        `• पोर्टल जमा: ₹${dep}`,
-        `• काउंटर आय: ₹${inc} | खर्च: ₹${exp}`,
-        `• रात को घर जमा किया: ₹${ret}`,
-        `------------------------`,
-        `• गल्ले में होना चाहिए: ₹${expected}`,
-        `• गल्ले में असली कैश: ₹${act}`,
-        `*कैश मिलान: ${diff === 0 ? 'बराबर ✓' : 'अंतर ₹' + diff}*`
-      ].join('\n');
+      const sourceLines = currentCashSources.length > 0
+        ? currentCashSources.map(s => `   + ₹${s.amount} (${s.person}${s.note ? ' - ' + s.note : ''})`).join('\n')
+        : (brought > 0 ? `   + ₹${brought} (कैश लाया)` : '   (कोई अतिरिक्त कैश नहीं लाया)');
 
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      const workItems = currentLineItems.filter(it => it.received > 0);
+      const expItems = currentLineItems.filter(it => it.cost > 0);
+
+      const workLines = workItems.length > 0
+        ? workItems.map(it => `   + ₹${it.received} (${it.title}${it.cost > 0 ? ' | खर्च ₹' + it.cost : ''})`).join('\n')
+        : '   (कोई काउंटर काम नहीं)';
+
+      const expLines = expItems.length > 0
+        ? expItems.map(it => `   - ₹${it.cost} (${it.title} - ${it.type})`).join('\n')
+        : '   (कोई दुकान खर्च नहीं)';
+
+      const afterWith = (opening + brought + dep) - totalW;
+
+      return [
+        `*रूपेश कंप्यूटर्स — दोकड़ा शाखा (${dt})*`,
+        `==============================`,
+        `CRGB निकासी = ₹${crgb}`,
+        `SBI निकासी  = ₹${sbi}`,
+        `DigiPay निकासी = ₹${digi}`,
+        `*कुल निकासी = ₹${totalW}*`,
+        `==============================`,
+        `=> ₹${opening} (पिछला) + ₹${brought} (लाया) + ₹${dep} (जमा) = ₹${opening + brought + dep} (कुल नकद)`,
+        `${sourceLines}`,
+        `= ₹${opening + brought + dep} (कुल नकद) - ₹${totalW} (कुल निकासी)`,
+        `= *₹${afterWith} (शेष बचा)*`,
+        `------------------------------`,
+        `*दुकान के काम (कुल ₹${inc}):*`,
+        `${workLines}`,
+        `------------------------------`,
+        `*खर्च / उधार दिया:*`,
+        `${expLines}`,
+        ret > 0 ? `   - ₹${ret} (रात को घर जमा किया)` : '',
+        `==============================`,
+        `*अंतिम शेष (बचना चाहिए) = ₹${expected}*`,
+        `*गल्ले में असली कैश = ₹${act}*`,
+        kept > 0 ? `कल सुबह के लिए रखा = ₹${kept}` : '',
+        `*मिलान स्थिति: ${diff === 0 ? 'बराबर ✓' : 'अंतर ₹' + diff}*`
+      ].filter(Boolean).join('\n');
+    }
+
+    function printDailySlip() {
+      const dt = document.getElementById('entryDate').value || todayStr;
+      const text = buildDailyPaperSlipText();
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <html><head><title>दैनिक पर्ची - ${dt}</title></head>
+        <body style="font-family:monospace;padding:24px;font-size:15px;line-height:1.6">
+          <pre style="white-space:pre-wrap;">${text}</pre>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+      win.document.close();
     }
 
     function toggleGuideBox() {
@@ -1322,10 +1390,14 @@
         else if (status === 'H') daysCount += 0.5;
         dayRecords.push({ date: r.date, status });
 
-        if (r.expenseCategory === 'Operator Advance') advance += r.expenseAmount;
-        parseItemsFromRecord(r).forEach(it => {
-          if (it.type === 'Operator Advance' && r.expenseCategory !== 'Operator Advance') advance += it.cost;
-        });
+        const items = parseItemsFromRecord(r);
+        if (items.length > 0) {
+          items.forEach(it => {
+            if (it.type === 'Operator Advance') advance += it.cost;
+          });
+        } else if (r.expenseCategory === 'Operator Advance') {
+          advance += r.expenseAmount;
+        }
       });
 
       const earnedSalary = Math.round(daysCount * dailyRate);
@@ -1578,7 +1650,7 @@
       syncNoteMetadata();
     }
 
-    function recalcPreview() {
+    function calcPreviewValues() {
       const opening = Number(document.getElementById('openingCash').value || 0);
       const brought = Number(document.getElementById('cashBrought').value || 0);
       const withdrawal = Number(document.getElementById('withdrawal').value || 0);
@@ -1597,6 +1669,11 @@
       const allOut = shopExp + returned;
       const expected = afterWith + otherInc - allOut;
       const diff = actual - expected;
+      return { opening, brought, withdrawal, deposit, returned, otherInc, actual, shopExp, grossCash, afterWith, allOut, expected, diff };
+    }
+
+    function recalcPreview() {
+      const { opening, brought, withdrawal, deposit, otherInc, shopExp, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
 
       // Update Paper Slip Live Breakdown
       document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
@@ -1612,6 +1689,13 @@
       document.getElementById('pSlipShopInc').textContent = otherInc.toLocaleString('en-IN');
       document.getElementById('pSlipAllOut').textContent = allOut.toLocaleString('en-IN');
       document.getElementById('pSlipFinal').textContent = expected.toLocaleString('en-IN');
+
+      const slipDateEl = document.getElementById('slipDateLabel');
+      const slipContentEl = document.getElementById('slipFullContent');
+      if (slipDateEl && slipContentEl) {
+        slipDateEl.textContent = 'दिनांक: ' + (document.getElementById('entryDate').value || todayStr);
+        slipContentEl.textContent = buildDailyPaperSlipText();
+      }
 
       document.getElementById('previewExpected').textContent = '₹' + expected.toLocaleString('en-IN');
       const diffEl = document.getElementById('previewDiff');
@@ -1914,7 +1998,14 @@
 
       filtered.forEach((r, i) => {
         counterInc += r.otherIncome;
-        if (r.expenseCategory !== 'Operator Advance') shopExp += r.expenseAmount;
+        const items = parseItemsFromRecord(r);
+        if (items.length > 0) {
+          items.forEach(it => {
+            if (it.type !== 'Operator Advance') shopExp += it.cost;
+          });
+        } else if (r.expenseCategory !== 'Operator Advance') {
+          shopExp += r.expenseAmount;
+        }
         if (i === 0) latestHolding = r.holdingPending;
       });
 
@@ -1978,7 +2069,13 @@
 
       const tbody = document.getElementById('fatherDailyTable');
       tbody.innerHTML = st.filtered.map(r => {
-        const exp = r.expenseCategory === 'Operator Advance' ? 0 : r.expenseAmount;
+        const items = parseItemsFromRecord(r);
+        let exp = 0;
+        if (items.length > 0) {
+          items.forEach(it => { if (it.type !== 'Operator Advance') exp += it.cost; });
+        } else if (r.expenseCategory !== 'Operator Advance') {
+          exp = r.expenseAmount;
+        }
         const save = r.otherIncome - exp;
         const att = parseAttendanceFromRecord(r);
         const attText = att === 'P' ? 'उपस्थित (₹280)' : (att === 'H' ? 'आधा दिन (₹140)' : 'छुट्टी (₹0)');
