@@ -1135,6 +1135,7 @@
       const sourceLines = currentCashSources.length > 0
         ? currentCashSources.map(s => `   + ₹${s.amount} (${s.person}${s.note ? ' - ' + s.note : ''})`).join('\n')
         : (brought > 0 ? `   + ₹${brought} (कैश लाया)` : '   (कोई अतिरिक्त कैश नहीं लाया)');
+      const workItems = currentLineItems.filter(it => it.received > 0);
       const expItems = currentLineItems.filter(it => it.cost > 0 && it.received === 0);
       const portalFeeItems = currentLineItems.filter(it => it.cost > 0 && it.received > 0);
       let phonePeTotal = 0;
@@ -2045,83 +2046,6 @@
         diffEl.className = 'text-base font-extrabold text-amber-600';
       }
       return { expected, diff };
-    }
-
-    async function saveDailyEntry() {
-      const dt = document.getElementById('entryDate').value;
-      const br = document.getElementById('entryBranch').value;
-      const existingIdx = dailyRecords.findIndex(r => r.date === dt && r.branch === br);
-
-      if (existingIdx >= 0 && dailyRecords[existingIdx].locked && currentUser.role !== 'ADMIN') {
-        showToast('यह एंट्री ओनर द्वारा लॉक की जा चुकी है।', true);
-        return;
-      }
-
-      const saveBtn = document.getElementById('saveEntryBtn');
-      if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.textContent = '⏳ सेव हो रहा है...';
-      }
-
-      const { expected, diff } = recalcPreview();
-      const record = {
-        id: existingIdx >= 0 ? dailyRecords[existingIdx].id : `RC-${dt}-${br}`,
-        date: dt,
-        branch: br,
-        operator: currentUser.name,
-        openingCash: Number(document.getElementById('openingCash').value || 0),
-        cashBrought: Number(document.getElementById('cashBrought').value || 0),
-        withdrawal: Number(document.getElementById('withdrawal').value || 0),
-        deposit: Number(document.getElementById('deposit').value || 0),
-        cashReturned: Number(document.getElementById('cashReturned').value || 0),
-        otherIncome: Number(document.getElementById('otherIncome').value || 0),
-        expenseCategory: document.getElementById('expenseCategory').value,
-        expenseAmount: Number(document.getElementById('expenseAmount').value || 0),
-        expenseNote: document.getElementById('expenseNote').value,
-        actualClosingCash: Number(document.getElementById('actualClosingCash').value || 0),
-        cashKeptTomorrow: Number(document.getElementById('cashKeptTomorrow').value || 0),
-        expectedCash: expected,
-        cashDiff: diff,
-        settlementReceived: existingIdx >= 0 ? dailyRecords[existingIdx].settlementReceived : 0,
-        holdingPending: existingIdx >= 0 ? dailyRecords[existingIdx].holdingPending : 0,
-        reconcileStatus: existingIdx >= 0 ? dailyRecords[existingIdx].reconcileStatus : 'Pending',
-        locked: existingIdx >= 0 ? dailyRecords[existingIdx].locked : false
-      };
-
-      if (existingIdx >= 0) {
-        const old = dailyRecords[existingIdx];
-        if (old.cashBrought !== record.cashBrought || old.cashReturned !== record.cashReturned) {
-          record.expenseNote = updateApprovalTagInNote(record.expenseNote, { approved: false, approvedBy: '' });
-        }
-        auditLogs.unshift({
-          time: new Date().toLocaleString('en-IN'),
-          dateBranch: `${dt} • ${br}`,
-          by: currentUser.name,
-          detail: `एंट्री अपडेट (1 ही रिकॉर्ड में सुधार): आय ₹${old.otherIncome} → ₹${record.otherIncome}, खर्च ₹${old.expenseAmount} → ₹${record.expenseAmount}, कैश अंतर ₹${record.cashDiff}`
-        });
-        dailyRecords[existingIdx] = record;
-      } else {
-        dailyRecords.unshift(record);
-      }
-
-      // यदि किसी कारणवश उसी तारीख का कोई और पुराना डुप्लीकेट बचा हो तो हटा दें
-      dailyRecords = dailyRecords.filter((item, index) =>
-        !(item.date === dt && item.branch === br && index !== dailyRecords.findIndex(x => x.date === dt && x.branch === br))
-      );
-
-      showToast('Google Sheet में सेव हो रहा है...');
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record });
-
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = '💾 आज का पूरा हिसाब सेव करें';
-      }
-
-      rebuildUdhariFromRecords();
-      updateOperatorSalarySlip();
-      renderFatherDashboard();
-      renderAdminDashboard();
-      renderLogs();
     }
 
     function hideSaveCommGuard() {
