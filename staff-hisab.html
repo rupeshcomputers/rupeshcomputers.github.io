@@ -71,14 +71,67 @@
     <!-- 2. AUTHENTICATED APP SECTION -->
     <section id="appSection" class="hidden space-y-5">
 
-      <!-- EASY INSTRUCTIONS / GUIDE BOX (सबके लिए आसान हिंदी निर्देश) -->
-      <div id="guideBox" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm space-y-4">
+      <!-- EASY INSTRUCTIONS / GUIDE BOX (बटन दबाने पर खुलने वाला सरल निर्देश) -->
+      <div id="guideBox" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex items-center justify-between border-b border-amber-200 pb-2.5">
           <h2 class="text-base sm:text-lg font-extrabold text-amber-950">📋 किसको क्या और कब करना है? (पूरा सरल निर्देश)</h2>
           <button onclick="toggleGuideBox()" class="text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 px-3 py-1 rounded-lg">
             बंद करें ✕
           </button>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <!-- Heera Lal Guide -->
+          <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-blue-700 text-sm">1. हीरा लाल (ऑपरेटर) का काम:</div>
+            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+              <li><strong>सुबह:</strong> कल का बचा कैश अपने आप <strong>सुबह ओपनिंग कैश</strong> में आ जाएगा, बस गल्ले से मिला लें।</li>
+              <li><strong>दिन भर:</strong> शॉर्टकट दबाकर फोटो, आय/निवास, आधार, जाति या खर्च जोड़ते जाएं।</li>
+              <li><strong>शाम को:</strong> SBI, CRGB, DigiPay निकासी व <strong>निकासी कमीशन</strong> भरें, नोट गिनकर <strong>सेव करें</strong> और <strong>WhatsApp ग्रुप</strong> में भेज दें।</li>
+            </ul>
+          </div>
+
+          <!-- Father Guide -->
+          <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-emerald-700 text-sm">2. पिता जी का काम (लाभ-हानि व घर कैश):</div>
+            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+              <li>लॉगिन करते ही सीधे <strong>दुकान का शुद्ध लाभ-हानि</strong> दिखेगा।</li>
+              <li>हीरा ने घर से लाया या रात को जमा किया कैश लिखा हो, तो उसे जांचकर <strong>Approve (मंजूर)</strong> कर दें।</li>
+            </ul>
+          </div>
+
+          <!-- Owner Guide -->
+          <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-slate-900 text-sm">3. रूपेश भैया (ओनर) का काम:</div>
+            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+              <li><strong>होल्डिंग व सेटलमेंट:</strong> हीरा ने जितना नकद बांटा, उतना आपके खाते में <strong>सेटलमेंट + होल्डिंग</strong> मिलाकर मिला लें।</li>
+              <li><strong>सैलरी व रसीद:</strong> महीने के अंत में <strong>✓ सैलरी कन्फर्म करें</strong> और रसीद मिलने पर <strong>Matched + Lock (☑)</strong> सेव करें।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMPLE NAVIGATION TABS (ROLE-SEPARATED & CLEAR) -->
+      <div id="roleNavBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button id="tabBtnEntry" onclick="switchTab('entryTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
+            📝 हीरा का दैनिक हिसाब
+          </button>
+          <button id="tabBtnUdhari" onclick="switchTab('udhariTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            📒 उधारी खाता
+          </button>
+          <button id="tabBtnAdmin" onclick="switchTab('adminTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🛡️ ओनर कंट्रोल (होल्डिंग, रसीद व सैलरी)
+          </button>
+          <button id="tabBtnFather" onclick="switchTab('fatherTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            📊 दुकान लाभ-हानि व घर कैश मंजूरी
+          </button>
+          <button id="tabBtnLogs" onclick="switchTab('logsTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🕒 बदलाव हिस्ट्री
+          </button>
+        </div>
+        <span id="roleHelperPill" class="text-xs font-bold text-slate-500 px-2"></span>
+      </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
           <!-- Heera Lal Guide -->
@@ -713,6 +766,21 @@
             </div>
           </div>
 
+          <!-- FATHER DAILY PROFIT/SAVING VISUAL BAR CHART -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">📈 रोज़ की शुद्ध बचत का ग्राफ (Daily Saving Graph)</h3>
+                <p class="text-xs text-slate-500">प्रत्येक तारीख की शुद्ध आय (आय - खर्च) का विज़ुअल चार्ट</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-bold">
+                <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> लाभ (Profit)</span>
+                <span class="inline-flex items-center gap-1.5 text-rose-700"><span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> हानि (Loss)</span>
+              </div>
+            </div>
+            <div id="fatherDailyChartBox" class="flex items-end gap-2.5 overflow-x-auto pt-6 pb-2 px-2 min-h-[190px] bg-white rounded-xl border border-slate-200"></div>
+          </div>
+
           <!-- MAKER-CHECKER: HOME CASH APPROVAL SECTION FOR FATHER & OWNER -->
           <div class="bg-amber-50/70 rounded-2xl border-2 border-amber-300 p-4 sm:p-5 mb-6 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -789,6 +857,12 @@
               <span class="text-[11px] text-amber-800 font-semibold">BC होल्डिंग पेंडिंग</span>
               <strong id="kHold" class="block text-lg font-extrabold text-amber-900 mt-0.5">₹0</strong>
             </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[11px] text-emerald-800 font-semibold">शुद्ध मासिक लाभ</span>
+              <strong id="kNet" class="block text-lg font-extrabold text-emerald-900 mt-0.5">₹0</strong>
+            </div>
+          </div>
+
           <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-800">मासिक SBI Kiosk कमीशन व किराया-बिजली (दोकड़ा शाखा)</h3>
@@ -1338,15 +1412,18 @@
       if (currentUser.role === 'OPERATOR') {
         btnEntry.classList.remove('hidden');
         btnUdhari.classList.remove('hidden');
+        document.getElementById('roleHelperPill').textContent = 'ऑपरेटर मोड • सिर्फ़ दैनिक हिसाब व उधारी';
         renderQuickShortcuts();
         updateOperatorSalarySlip();
         switchTab('entryTab');
         loadExistingEntryForDate();
       } else if (currentUser.role === 'FATHER') {
         btnFather.classList.remove('hidden');
+        document.getElementById('roleHelperPill').textContent = 'पिता जी मोड • शुद्ध लाभ-हानि व कैश मंजूरी';
         switchTab('fatherTab');
       } else if (currentUser.role === 'ADMIN') {
         [btnAdmin, btnFather, btnLogs].forEach(b => b.classList.remove('hidden'));
+        document.getElementById('roleHelperPill').textContent = 'ओनर मोड • बैंक मिलान, होल्डिंग व सैलरी नियंत्रण';
         switchTab('adminTab');
       }
     }
@@ -2332,6 +2409,42 @@
       document.getElementById('fTotalExp').textContent = '₹' + st.totalExp.toLocaleString('en-IN');
       document.getElementById('fStaffSal').textContent = '₹' + st.salary.toLocaleString('en-IN');
       document.getElementById('fSalNote').textContent = `${st.daysCount} दिन × ₹${st.dailyRate} | एडवांस ₹${st.advance} | शेष देय ₹${st.netPayableSalary}`;
+
+      // Render Daily Saving Bar Graph for Father
+      const chartBox = document.getElementById('fatherDailyChartBox');
+      if (chartBox) {
+        const sortedForChart = [...st.filtered].sort((a, b) => a.date.localeCompare(b.date));
+        if (sortedForChart.length === 0) {
+          chartBox.innerHTML = '<div class="w-full text-center text-xs text-slate-400 py-10">इस महीने का ग्राफ दिखाने के लिए अभी कोई एंट्री नहीं है</div>';
+        } else {
+          const chartPoints = sortedForChart.map(r => {
+            const items = parseItemsFromRecord(r);
+            let exp = 0;
+            if (items.length > 0) {
+              items.forEach(it => { if (it.type !== 'Operator Advance') exp += it.cost; });
+            } else if (r.expenseCategory !== 'Operator Advance') {
+              exp = r.expenseAmount;
+            }
+            return { date: r.date, save: r.otherIncome - exp };
+          });
+          const maxAbs = Math.max(100, ...chartPoints.map(p => Math.abs(p.save)));
+          chartBox.innerHTML = chartPoints.map(p => {
+            const heightPct = Math.max(12, Math.round((Math.abs(p.save) / maxAbs) * 100));
+            const isPos = p.save >= 0;
+            return `
+              <div class="flex flex-col items-center min-w-[46px] flex-1">
+                <span class="text-[11px] font-extrabold mb-1 ${isPos ? 'text-emerald-700' : 'text-rose-700'}">
+                  ${isPos ? '₹' + p.save : '-₹' + Math.abs(p.save)}
+                </span>
+                <div class="w-7 sm:w-9 h-28 flex items-end justify-center bg-slate-100 rounded-lg p-0.5">
+                  <div style="height: ${heightPct}%" class="w-full rounded-md transition-all ${isPos ? 'bg-emerald-500' : 'bg-rose-500'}"></div>
+                </div>
+                <span class="text-[11px] font-bold text-slate-600 mt-1.5">${p.date.slice(8, 10)}/${p.date.slice(5, 7)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
       const tbody = document.getElementById('fatherDailyTable');
       tbody.innerHTML = st.filtered.map(r => {
