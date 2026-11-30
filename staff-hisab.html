@@ -291,7 +291,7 @@
               <input type="number" id="newItemReceived" value="0" min="0" class="w-full px-3 py-2 rounded-lg border border-blue-300 text-xs sm:text-sm font-bold bg-white" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-bold text-rose-700 mb-1">खर्च / दिया (₹)</label>
+              <label class="block text-[11px] font-bold text-rose-700 mb-1">खर्च / वॉलेट कटौती (₹)</label>
               <input type="number" id="newItemCost" value="0" min="0" class="w-full px-3 py-2 rounded-lg border border-rose-300 text-xs sm:text-sm font-bold bg-white" />
             </div>
             <div class="sm:col-span-1">
@@ -343,7 +343,7 @@
           </div>
 
           <!-- Portal Withdrawals & Deposits -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <div>
               <label class="block text-xs font-bold text-rose-700 mb-1">1. SBI निकासी (₹)</label>
               <input type="number" id="sbiWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-bold bg-white" />
@@ -357,13 +357,18 @@
               <input type="number" id="digipayWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-bold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-emerald-700 mb-1">कुल पोर्टल जमा (₹)</label>
+              <label class="block text-xs font-extrabold text-blue-800 mb-1">4. निकासी कमीशन लिया (₹)</label>
+              <input type="number" id="manualWithdrawalComm" value="0" oninput="syncNoteMetadata(); recalcPreview();" placeholder="जैसे: 800" class="w-full px-3 py-2 rounded-xl border-2 border-blue-400 text-sm font-extrabold bg-white text-blue-900" />
+              <span class="block text-[10px] text-blue-700 font-semibold mt-0.5">ग्राहकों से निकासी पर लिया</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-emerald-700 mb-1">5. कुल पोर्टल जमा (₹)</label>
               <input type="number" id="deposit" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">रात को घर वापस जमा किए (₹)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">6. रात घर वापस जमा (₹)</label>
               <input type="number" id="cashReturned" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
-              <span class="block text-[10px] text-amber-700 font-semibold mt-0.5">पिता जी / ओनर द्वारा Approve होगा</span>
+              <span class="block text-[10px] text-amber-700 font-semibold mt-0.5">पिता जी / ओनर Approve</span>
             </div>
             <input type="hidden" id="withdrawal" value="0" />
           </div>
@@ -371,15 +376,15 @@
           <!-- WITHDRAWAL COMMISSION CALCULATOR (₹10 PER ₹1000 = 1% AUTO CHECK) -->
           <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm space-y-0.5">
-              <div class="font-extrabold text-blue-950">💰 निकासी कमीशन हिसाब (₹1,000 पर ₹10 के हिसाब से):</div>
+              <div class="font-extrabold text-blue-950">💰 निकासी कमीशन मिलान (₹1,000 पर ₹10 के हिसाब से):</div>
               <div class="text-slate-700">
-                कुल निकासी पर बनना चाहिए: <strong id="expectedWithComm" class="text-blue-800 text-sm">₹0</strong> •
-                हीरा ने काम में लिखा है: <strong id="enteredWithComm" class="text-emerald-700 text-sm">₹0</strong>
+                1% के हिसाब से बनना चाहिए: <strong id="expectedWithComm" class="text-blue-800 text-sm">₹0</strong> •
+                हीरा ने लिखा है: <strong id="enteredWithComm" class="text-emerald-700 text-sm">₹0</strong>
                 <span id="withCommWarningBadge" class="hidden ml-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white">कम लिखा है!</span>
               </div>
             </div>
             <button type="button" onclick="autoFillWithdrawalCommission()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm transition">
-              + निकासी कमीशन जोड़ें / अपडेट करें
+              पूरा 1% कमीशन भरें
             </button>
           </div>
 
@@ -406,7 +411,7 @@
               <strong>+ ₹<span id="pSlipShopInc">0</span></strong>
             </div>
             <div class="flex justify-between text-rose-300">
-              <span>5. दुकान खर्च व उधार दिया / घर जमा घटाया</span>
+              <span>5. गल्ले से नकद खर्च व उधार दिया / घर जमा घटाया (पोर्टल फीस ₹<span id="pSlipPortalFee">0</span> कैश से नहीं घटा)</span>
               <strong>− ₹<span id="pSlipAllOut">0</span></strong>
             </div>
             <div class="flex justify-between border-t-2 border-amber-400 pt-2 text-base font-extrabold text-amber-300">
@@ -784,30 +789,30 @@
               <span class="text-[11px] text-amber-800 font-semibold">BC होल्डिंग पेंडिंग</span>
               <strong id="kHold" class="block text-lg font-extrabold text-amber-900 mt-0.5">₹0</strong>
             </div>
-            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="text-[11px] text-emerald-800 font-semibold">शुद्ध मासिक लाभ</span>
-              <strong id="kNet" class="block text-lg font-extrabold text-emerald-900 mt-0.5">₹0</strong>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-800">मासिक SBI Kiosk कमीशन व किराया-बिजली (दोकड़ा शाखा)</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="ownerSalaryStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
+                  ऑटो सैलरी (₹280/दिन): ₹0 • कन्फर्म बाकी
+                </span>
+                <button type="button" id="confirmSalaryBtn" onclick="confirmMonthlySalary()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-xs">
+                  ✓ सैलरी कन्फर्म करें
+                </button>
+              </div>
             </div>
-          </div>
-
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6">
-            <h3 class="text-sm font-bold text-slate-800 mb-3">मासिक SBI Kiosk कमीशन, प्रतिदिन सैलरी दर व किराया-बिजली</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">शाखा</label>
                 <input type="text" id="mBranch" value="दोकड़ा" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 text-sm font-bold" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">SBI Kiosk कमीशन (₹)</label>
-                <input type="number" id="mComm" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">हीरा प्रतिदिन दर (₹/दिन)</label>
-                <input type="number" id="mSalary" value="280" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold" />
+                <input type="number" id="mComm" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">किराया / बिजली / नेट (₹)</label>
-                <input type="number" id="mFixedExp" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+                <input type="number" id="mFixedExp" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold" />
               </div>
               <button onclick="saveMonthlyData()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
                 मासिक डेटा सेव करें
@@ -1044,6 +1049,7 @@
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digi = Number(document.getElementById('digipayWithdrawal').value || 0);
+      const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
       const totalW = Number(document.getElementById('withdrawal').value || 0);
       const dep = Number(document.getElementById('deposit').value || 0);
       const inc = Number(document.getElementById('otherIncome').value || 0);
@@ -1055,19 +1061,19 @@
       const sourceLines = currentCashSources.length > 0
         ? currentCashSources.map(s => `   + ₹${s.amount} (${s.person}${s.note ? ' - ' + s.note : ''})`).join('\n')
         : (brought > 0 ? `   + ₹${brought} (कैश लाया)` : '   (कोई अतिरिक्त कैश नहीं लाया)');
-
-      const workItems = currentLineItems.filter(it => it.received > 0);
-      const expItems = currentLineItems.filter(it => it.cost > 0);
+      const expItems = currentLineItems.filter(it => it.cost > 0 && it.received === 0);
+      const portalFeeItems = currentLineItems.filter(it => it.cost > 0 && it.received > 0);
       let phonePeTotal = 0;
       workItems.forEach(it => { if (it.isPhonePe) phonePeTotal += it.received; });
 
       const workLines = workItems.length > 0
-        ? workItems.map(it => `   + ₹${it.received} (${it.title}${it.isPhonePe ? ' [PhonePe]' : ''}${it.cost > 0 ? ' | खर्च ₹' + it.cost : ''})`).join('\n')
+        ? workItems.map(it => `   + ₹${it.received} (${it.title}${it.isPhonePe ? ' [PhonePe]' : ''}${it.cost > 0 ? ' | पोर्टल/फीस ₹' + it.cost + ' (शुद्ध ₹' + (it.received - it.cost) + ')' : ''})`).join('\n')
         : '   (कोई काउंटर काम नहीं)';
 
       const expLines = expItems.length > 0
         ? expItems.map(it => `   - ₹${it.cost} (${it.title} - ${it.type})`).join('\n')
-        : '   (कोई दुकान खर्च नहीं)';
+        : '   (कोई गल्ला नकद खर्च नहीं)';
+      const portalFeeTotal = portalFeeItems.reduce((s, it) => s + Number(it.cost || 0), 0);
 
       const afterWith = (opening + brought + dep) - totalW;
 
@@ -1078,17 +1084,19 @@
         `SBI निकासी  = ₹${sbi}`,
         `DigiPay निकासी = ₹${digi}`,
         `*कुल निकासी = ₹${totalW}*`,
+        manualWComm > 0 ? `*निकासी कमीशन लिया = ₹${manualWComm}*` : '',
         `==============================`,
         `=> ₹${opening} (पिछला) + ₹${brought} (लाया) + ₹${dep} (जमा) = ₹${opening + brought + dep} (कुल नकद)`,
         `${sourceLines}`,
         `= ₹${opening + brought + dep} (कुल नकद) - ₹${totalW} (कुल निकासी)`,
         `= *₹${afterWith} (शेष बचा)*`,
         `------------------------------`,
-        `*दुकान के काम (कुल ₹${inc} | नकद ₹${inc - phonePeTotal} | PhonePe ₹${phonePeTotal}):*`,
+        `*दुकान के काम (कुल ₹${inc + manualWComm} | नकद ₹${inc + manualWComm - phonePeTotal} | PhonePe ₹${phonePeTotal}):*`,
+        manualWComm > 0 ? `   + ₹${manualWComm} (निकासी कमीशन)` : '',
         `${workLines}`,
-        `------------------------------`,
-        `*खर्च / उधार दिया:*`,
+        `*खर्च / उधार दिया (गल्ले से नकद गया):*`,
         `${expLines}`,
+        portalFeeTotal > 0 ? `   (नोट: पोर्टल/फीस कटौती ₹${portalFeeTotal} गल्ले के नकद से नहीं घटी, केवल शुद्ध लाभ में घटी है)` : '',
         ret > 0 ? `   - ₹${ret} (रात को घर जमा किया)` : '',
         `==============================`,
         phonePeTotal > 0 ? `*कुल PhonePe प्राप्त (खाते में) = ₹${phonePeTotal}*` : '',
@@ -1192,7 +1200,7 @@
               monthlySettings[mKey] = {
                 commission: Number(r[2] || 0),
                 fixedExp: Number(r[3] || 0) + Number(r[4] || 0),
-                salary: Number(r[5] || 9000)
+                salary: Number(r[5] || 280)
               };
             }
           });
@@ -1402,6 +1410,7 @@
         document.getElementById('sbiWithdrawal').value = portalBreakup.sbi;
         document.getElementById('crgbWithdrawal').value = portalBreakup.crgb;
         document.getElementById('digipayWithdrawal').value = portalBreakup.digipay;
+        document.getElementById('manualWithdrawalComm').value = portalBreakup.wComm || 0;
         document.getElementById('totalWithdrawalBadge').textContent = '₹' + rec.withdrawal.toLocaleString('en-IN');
 
         currentLineItems = parseItemsFromRecord(rec);
@@ -1421,7 +1430,7 @@
           saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         }
       } else {
-        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow']
+        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'manualWithdrawalComm', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow']
           .forEach(id => document.getElementById(id).value = 0);
         document.getElementById('entryAttendance').value = 'P';
 
@@ -1480,6 +1489,9 @@
         saveBtn.textContent = '⏳ सेव हो रहा है...';
       }
 
+      const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
+      const totalCounterInc = Number(document.getElementById('otherIncome').value || 0) + manualWComm;
+
       const { expected, diff } = recalcPreview();
       const record = {
         id: existingIdx >= 0 ? dailyRecords[existingIdx].id : `RC-${dt}-${br}`,
@@ -1491,7 +1503,7 @@
         withdrawal: Number(document.getElementById('withdrawal').value || 0),
         deposit: Number(document.getElementById('deposit').value || 0),
         cashReturned: Number(document.getElementById('cashReturned').value || 0),
-        otherIncome: Number(document.getElementById('otherIncome').value || 0),
+        otherIncome: totalCounterInc,
         expenseCategory: document.getElementById('expenseCategory').value,
         expenseAmount: Number(document.getElementById('expenseAmount').value || 0),
         expenseNote: document.getElementById('expenseNote').value,
@@ -1549,8 +1561,7 @@
     }
 
     function getMonthAttendanceSalary(monthKey) {
-      const mSet = monthlySettings[monthKey] || {};
-      const dailyRate = (mSet.salary && mSet.salary > 0 && mSet.salary < 1500) ? mSet.salary : 280;
+      const dailyRate = 280;
       const monthRecs = dailyRecords
         .filter(r => r.date.startsWith(monthKey))
         .sort((a, b) => a.date.localeCompare(b.date));
@@ -1586,7 +1597,7 @@
           return JSON.parse(rec.expenseNote.split('PORTALS:')[1].split('|')[0]);
         } catch (e) {}
       }
-      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0 };
+      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0, wComm: 0 };
     }
 
     function parseItemsFromRecord(rec) {
@@ -1595,9 +1606,11 @@
           return JSON.parse(rec.expenseNote.split('ITEMS:')[1].split('|SOURCES:')[0]);
         } catch (e) {}
       }
+      const pBreak = parsePortalBreakup(rec);
+      const pureCounterInc = Math.max(0, rec.otherIncome - Number(pBreak.wComm || 0));
       const list = [];
-      if (rec.otherIncome > 0) {
-        list.push({ title: 'काउंटर आय', type: 'काम (Counter)', received: rec.otherIncome, cost: 0 });
+      if (pureCounterInc > 0) {
+        list.push({ title: 'काउंटर आय', type: 'काम (Counter)', received: pureCounterInc, cost: 0 });
       }
       if (rec.expenseAmount > 0 && !rec.expenseNote.includes('PORTALS:')) {
         list.push({
@@ -1762,7 +1775,8 @@
     }
 
     function getEnteredWithdrawalCommission(items) {
-      let comm = 0;
+      const manualBoxEl = document.getElementById('manualWithdrawalComm');
+      let comm = manualBoxEl ? Number(manualBoxEl.value || 0) : 0;
       (items || []).forEach(it => {
         if (it.title && (it.title.includes('निकासी कमीशन') || it.title.includes('AEPS कमीशन') || it.title.includes('निकासी चार्ज'))) {
           comm += Number(it.received || 0);
@@ -1778,32 +1792,19 @@
         return;
       }
       const expectedComm = Math.round(totalW * 0.01); // ₹1000 पर ₹10 = 1%
-      const existingIdx = currentLineItems.findIndex(it =>
-        it.title && (it.title.includes('निकासी कमीशन') || it.title.includes('AEPS कमीशन') || it.title.includes('निकासी चार्ज'))
-      );
-
-      if (existingIdx >= 0) {
-        currentLineItems[existingIdx].received = expectedComm;
-        currentLineItems[existingIdx].title = `निकासी कमीशन (1% on ₹${totalW})`;
-      } else {
-        currentLineItems.unshift({
-          title: `निकासी कमीशन (1% on ₹${totalW})`,
-          type: 'काम (Counter)',
-          received: expectedComm,
-          cost: 0
-        });
-      }
-      renderLineItems();
+      document.getElementById('manualWithdrawalComm').value = expectedComm;
+      syncNoteMetadata();
       recalcPreview();
-      showToast(`निकासी कमीशन ₹${expectedComm} जुड़ गया ✓`);
+      showToast(`निकासी कमीशन ₹${expectedComm} भर दिया गया ✓`);
     }
 
     function syncNoteMetadata() {
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digipay = Number(document.getElementById('digipayWithdrawal').value || 0);
+      const wComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
       const att = document.getElementById('entryAttendance').value || 'P';
-      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay })}|ATT:${att}`;
+      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay, wComm })}|ATT:${att}`;
       const itemsMeta = currentLineItems.length > 0 ? `|ITEMS:${JSON.stringify(currentLineItems)}` : '';
       const sourcesMeta = currentCashSources.length > 0 ? `|SOURCES:${JSON.stringify(currentCashSources)}` : '';
       const rawNote = document.getElementById('expenseNote').value || '';
@@ -1877,27 +1878,37 @@
       const withdrawal = Number(document.getElementById('withdrawal').value || 0);
       const deposit = Number(document.getElementById('deposit').value || 0);
       const returned = Number(document.getElementById('cashReturned').value || 0);
-      const otherInc = Number(document.getElementById('otherIncome').value || 0);
+      const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
+      const otherInc = Number(document.getElementById('otherIncome').value || 0) + manualWComm;
       const actual = Number(document.getElementById('actualClosingCash').value || 0);
 
-      let shopExp = 0;
+      let cashDrawerExp = 0;
+      let portalFeeCost = 0;
       let phonePeInc = 0;
       currentLineItems.forEach(item => {
-        if (item.type !== 'Operator Advance') shopExp += item.cost;
         if (item.isPhonePe) phonePeInc += item.received;
+        if (item.type !== 'Operator Advance') {
+          if (item.received > 0) {
+            // काम के साथ जुड़ा खर्च (जैसे आय/निवास ₹100 में ₹10 पोर्टल कटौती) गल्ले के कैश से नहीं घटता
+            portalFeeCost += item.cost;
+          } else {
+            // शुद्ध दुकान खर्च / उधार दिया जो गल्ले के नकद से निकला
+            cashDrawerExp += item.cost;
+          }
+        }
       });
 
       const cashShopInc = Math.max(0, otherInc - phonePeInc);
       const grossCash = opening + brought + deposit;
       const afterWith = grossCash - withdrawal;
-      const allOut = shopExp + returned;
+      const allOut = cashDrawerExp + returned;
       const expected = afterWith + cashShopInc - allOut;
       const diff = actual - expected;
-      return { opening, brought, withdrawal, deposit, returned, otherInc, cashShopInc, phonePeInc, actual, shopExp, grossCash, afterWith, allOut, expected, diff };
+      return { opening, brought, withdrawal, deposit, returned, otherInc, cashShopInc, phonePeInc, actual, cashDrawerExp, portalFeeCost, grossCash, afterWith, allOut, expected, diff };
     }
 
     function recalcPreview() {
-      const { opening, brought, withdrawal, deposit, cashShopInc, phonePeInc, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
+      const { opening, brought, withdrawal, deposit, cashShopInc, phonePeInc, portalFeeCost, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
 
       // Update Paper Slip Live Breakdown
       document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
@@ -1913,6 +1924,8 @@
       document.getElementById('pSlipShopCashInc').textContent = cashShopInc.toLocaleString('en-IN');
       document.getElementById('pSlipPhonePeInc').textContent = phonePeInc.toLocaleString('en-IN');
       document.getElementById('pSlipShopInc').textContent = cashShopInc.toLocaleString('en-IN');
+      const pFeeEl = document.getElementById('pSlipPortalFee');
+      if (pFeeEl) pFeeEl.textContent = portalFeeCost.toLocaleString('en-IN');
       document.getElementById('pSlipAllOut').textContent = allOut.toLocaleString('en-IN');
       document.getElementById('pSlipFinal').textContent = expected.toLocaleString('en-IN');
 
@@ -2394,14 +2407,19 @@
       const oldBrought = r.cashBrought;
       const oldRet = r.cashReturned;
 
-      let shopExp = 0;
+      let cashDrawerExp = 0;
+      let phonePeInc = 0;
       parseItemsFromRecord(r).forEach(it => {
-        if (it.type !== 'Operator Advance') shopExp += it.cost;
+        if (it.isPhonePe) phonePeInc += Number(it.received || 0);
+        if (it.type !== 'Operator Advance' && Number(it.received || 0) === 0) {
+          cashDrawerExp += Number(it.cost || 0);
+        }
       });
 
+      const cashShopInc = Math.max(0, r.otherIncome - phonePeInc);
       r.cashBrought = newBrought;
       r.cashReturned = newRet;
-      r.expectedCash = (r.openingCash + newBrought + r.deposit + r.otherIncome) - (r.withdrawal + shopExp + newRet);
+      r.expectedCash = (r.openingCash + newBrought + r.deposit + cashShopInc) - (r.withdrawal + cashDrawerExp + newRet);
       r.cashDiff = r.actualClosingCash - r.expectedCash;
       r.expenseNote = updateApprovalTagInNote(r.expenseNote, { approved: true, approvedBy: currentUser.name });
 
@@ -2423,11 +2441,25 @@
     function renderAdminDashboard() {
       const m = document.getElementById('monthFilter').value || currentMonthStr;
       const st = calculateMonthStats(m);
-      const mSet = monthlySettings[m] || { commission: 0, salary: 280, fixedExp: 0 };
+      const mSet = monthlySettings[m] || { commission: 0, salary: 0, fixedExp: 0 };
 
       document.getElementById('mComm').value = mSet.commission;
-      document.getElementById('mSalary').value = st.dailyRate;
       document.getElementById('mFixedExp').value = mSet.fixedExp;
+
+      const salBadge = document.getElementById('ownerSalaryStatusBadge');
+      const salBtn = document.getElementById('confirmSalaryBtn');
+      const isSalConfirmed = mSet.salary > 0 && mSet.salary === st.netPayableSalary;
+      if (salBadge && salBtn) {
+        if (isSalConfirmed) {
+          salBadge.textContent = `सैलरी कन्फर्म है: ₹${st.netPayableSalary} (${st.daysCount} दिन) ✓`;
+          salBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+          salBtn.textContent = '✓ कन्फर्म हो चुकी है';
+        } else {
+          salBadge.textContent = `ऑटो सैलरी (${st.daysCount} दिन × ₹280 - Adv ₹${st.advance}): ₹${st.netPayableSalary} • कन्फर्म बाकी`;
+          salBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
+          salBtn.textContent = '✓ सैलरी कन्फर्म करें';
+        }
+      }
 
       document.getElementById('kCounter').textContent = '₹' + st.counterInc.toLocaleString('en-IN');
       document.getElementById('kComm').textContent = '₹' + st.commission.toLocaleString('en-IN');
@@ -2447,7 +2479,7 @@
         let phonePeTotal = 0;
         items.forEach(it => { if (it.isPhonePe) phonePeTotal += Number(it.received || 0); });
         const expectedWithComm = Math.round(r.withdrawal * 0.01);
-        const enteredWithComm = getEnteredWithdrawalCommission(items);
+        const enteredWithComm = Number(pBreak.wComm || 0) + getEnteredWithdrawalCommission(items);
         const isCommShort = r.withdrawal > 0 && enteredWithComm < expectedWithComm;
 
         return `
@@ -2544,10 +2576,9 @@
       const target = dailyRecords[idx];
       if (!target) return;
 
-      // Google Sheet में इसे DELETED चिह्नित करके भेजें और DELETE_DAILY भी ट्रिगर करें
-      const deletedCopy = {
+      const deletedRecord = {
         ...target,
-        expenseNote: String(target.expenseNote || '') + '|DELETED:YES'
+        expenseNote: `${target.expenseNote || ''}|DELETED:YES`
       };
 
       auditLogs.unshift({
@@ -2558,23 +2589,46 @@
       });
 
       dailyRecords.splice(idx, 1);
-      rebuildUdhariFromRecords();
       renderAdminDashboard();
       renderFatherDashboard();
       renderLogs();
 
-      showToast(`${target.date} की एंट्री Google Sheet से हटाई जा रही है...`);
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record: deletedCopy });
+      showToast('Google Sheet से एंट्री हटाई जा रही है...');
       await postToGoogleSheet({ action: 'DELETE_DAILY', id: target.id, date: target.date, branch: target.branch });
-      showToast(`${target.date} की एंट्री पूरी तरह डिलीट हो गई ✓`);
+      await postToGoogleSheet({ action: 'SAVE_DAILY', record: deletedRecord });
+      showToast('एंट्री पूरी तरह डिलीट हो गई ✓');
+    }
+
+    async function confirmMonthlySalary() {
+      const m = document.getElementById('monthFilter').value || currentMonthStr;
+      const br = document.getElementById('mBranch').value;
+      const st = calculateMonthStats(m);
+      const prev = monthlySettings[m] || { commission: 0, fixedExp: 0 };
+
+      monthlySettings[m] = {
+        commission: Number(document.getElementById('mComm').value || prev.commission || 0),
+        fixedExp: Number(document.getElementById('mFixedExp').value || prev.fixedExp || 0),
+        salary: st.netPayableSalary
+      };
+
+      showToast(`हीरा की मासिक सैलरी ₹${st.netPayableSalary} कन्फर्म हो रही है...`);
+      await postToGoogleSheet({
+        action: 'SAVE_MONTHLY',
+        monthly: { monthKey: m, branch: br, commission: monthlySettings[m].commission, fixedExp: monthlySettings[m].fixedExp, salary: monthlySettings[m].salary }
+      });
+
+      renderAdminDashboard();
+      renderFatherDashboard();
+      showToast(`सैलरी ₹${st.netPayableSalary} कन्फर्म होकर शीट में सेव हो गई ✓`);
     }
 
     async function saveMonthlyData() {
       const m = document.getElementById('monthFilter').value || currentMonthStr;
       const br = document.getElementById('mBranch').value;
+      const st = calculateMonthStats(m);
       monthlySettings[m] = {
         commission: Number(document.getElementById('mComm').value || 0),
-        salary: Number(document.getElementById('mSalary').value || 0),
+        salary: st.netPayableSalary,
         fixedExp: Number(document.getElementById('mFixedExp').value || 0)
       };
 
