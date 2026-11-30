@@ -71,7 +71,7 @@
     <!-- 2. AUTHENTICATED APP SECTION -->
     <section id="appSection" class="hidden space-y-5">
 
-      <!-- EASY INSTRUCTIONS / GUIDE BOX (बटन दबाने पर खुलने वाला सरल निर्देश) -->
+      <!-- EASY INSTRUCTIONS / GUIDE BOX -->
       <div id="guideBox" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex items-center justify-between border-b border-amber-200 pb-2.5">
           <h2 class="text-base sm:text-lg font-extrabold text-amber-950">📋 किसको क्या और कब करना है? (पूरा सरल निर्देश)</h2>
@@ -81,7 +81,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-          <!-- Heera Lal Guide -->
           <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
             <div class="font-extrabold text-blue-700 text-sm">1. हीरा लाल (ऑपरेटर) का काम:</div>
             <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
@@ -91,37 +90,35 @@
             </ul>
           </div>
 
-          <!-- Father Guide -->
           <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
             <div class="font-extrabold text-emerald-700 text-sm">2. पिता जी का काम (लाभ-हानि व घर कैश):</div>
             <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-              <li>लॉगिन करते ही सीधे <strong>दुकान का शुद्ध लाभ-हानि</strong> दिखेगा।</li>
+              <li>लॉगिन करते ही सीधे <strong>दुकान का शुद्ध लाभ-हानि व ग्राफ</strong> दिखेगा।</li>
               <li>हीरा ने घर से लाया या रात को जमा किया कैश लिखा हो, तो उसे जांचकर <strong>Approve (मंजूर)</strong> कर दें।</li>
             </ul>
           </div>
 
-          <!-- Owner Guide -->
           <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
-            <div class="font-extrabold text-slate-900 text-sm">3. रूपेश भैया (ओनर) का काम:</div>
+            <div class="font-extrabold text-slate-900 text-sm">3. अविनाश भैया (ओनर) का काम:</div>
             <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-              <li><strong>होल्डिंग व सेटलमेंट:</strong> हीरा ने जितना नकद बांटा, उतना आपके खाते में <strong>सेटलमेंट + होल्डिंग</strong> मिलाकर मिला लें।</li>
-              <li><strong>सैलरी व रसीद:</strong> महीने के अंत में <strong>✓ सैलरी कन्फर्म करें</strong> और रसीद मिलने पर <strong>Matched + Lock (☑)</strong> सेव करें।</li>
+              <li><strong>होल्डिंग व सेटलमेंट:</strong> हीरा ने जितना नकद बांटा, उतना आपके खाते में <strong>सेटलमेंट + होल्डिंग</strong> मिलाकर मिला लें (दिन में 1 से 4 बार भी जोड़ सकते हैं)।</li>
+              <li><strong>सैलरी व रसीद:</strong> महीने के अंत में <strong>✓ सैलरी कन्फर्म करें</strong> और रसीद मिलने पर <strong>पर्ची + होल्डिंग + Lock (☑)</strong> सेव करें।</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- SIMPLE NAVIGATION TABS (ROLE-SEPARATED & CLEAR) -->
+      <!-- SIMPLE NAVIGATION TABS (SINGLE CLEAN BAR) -->
       <div id="roleNavBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap gap-2">
           <button id="tabBtnEntry" onclick="switchTab('entryTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
             📝 हीरा का दैनिक हिसाब
           </button>
           <button id="tabBtnUdhari" onclick="switchTab('udhariTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            📒 उधारी खाता
+            📒 उधारी खाता (प्रमोद भैया व भाई लोग)
           </button>
           <button id="tabBtnAdmin" onclick="switchTab('adminTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            🛡️ ओनर कंट्रोल (होल्डिंग, रसीद व सैलरी)
+            🛡️ ओनर कंट्रोल (आय, उधारी, होल्डिंग व सैलरी)
           </button>
           <button id="tabBtnFather" onclick="switchTab('fatherTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
             📊 दुकान लाभ-हानि व घर कैश मंजूरी
@@ -133,59 +130,7 @@
         <span id="roleHelperPill" class="text-xs font-bold text-slate-500 px-2"></span>
       </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-          <!-- Heera Lal Guide -->
-          <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
-            <div class="font-extrabold text-blue-700 text-sm">1. हीरा लाल (ऑपरेटर) का काम:</div>
-            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-              <li><strong>सुबह दुकान खोलते ही:</strong> अपना PIN डालकर खोलें। कल का बचा कैश अपने आप <strong>सुबह ओपनिंग कैश</strong> में आ जाएगा, बस गल्ले से मिला लें।</li>
-              <li><strong>दिन भर (कोई रफ कॉपी नहीं):</strong> जब भी कोई ग्राहक आए (जैसे PAN कार्ड ₹250 लिया, ₹100 कटा) या घर/अविनाश भैया/प्रमोद भैया से कैश आए—तुरंत <strong>"दिन भर का काम"</strong> में जोड़ते जाएं।</li>
-              <li><strong>शाम को दुकान बंद करते समय:</strong> SBI, CRGB और DigiPay की निकासी भरें, गल्ले के असली नोट गिनकर लिखें और <strong>"आज का हिसाब सेव करें"</strong> दबा दें।</li>
-            </ul>
-          </div>
-
-          <!-- Father Guide -->
-          <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
-            <div class="font-extrabold text-emerald-700 text-sm">2. पिता जी का काम (लाभ-हानि व घर का कैश मंजूरी):</div>
-            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-              <li>अपना PIN डालते ही सीधे <strong>"लाभ-हानि डैशबोर्ड"</strong> खुल जाएगा।</li>
-              <li>इसमें <strong>आज की शुद्ध बचत</strong>, <strong>मासिक शुद्ध लाभ</strong> और <strong>घर से लाए/जमा किए कैश की मंजूरी (Maker-Checker)</strong> दिखेगी।</li>
-              <li>यदि हीरा ने घर से लाया या रात को जमा किया कैश गलत लिखा हो, तो पिता जी वहीं रकम सुधार कर <strong>Approve (मंजूर)</strong> कर सकते हैं।</li>
-            </ul>
-          </div>
-
-          <!-- Owner (Avinash/Rupesh) Guide -->
-          <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2">
-            <div class="font-extrabold text-slate-900 text-sm">3. ओनर (रूपेश भैया) का काम:</div>
-            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-              <li>शाम को या अगले दिन <strong>"होल्डिंग व रसीद मिलान"</strong> खोलें।</li>
-              <li>हीरा ने जितना कैश बांटा है, उतना आपके खाते में <strong>सेटलमेंट + होल्डिंग</strong> मिलाकर आया या नहीं, यह एक नज़र में दिख जाएगा।</li>
-              <li>रसीद सही मिलने पर <strong>Matched</strong> चुनें और <strong>Lock (☑)</strong> लगाकर सेव कर दें, ताकि हीरा बाद में उसे बदल न सके।</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- SIMPLE NAVIGATION TABS (ROLE-SEPARATED) -->
-      <div id="roleNavBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
-        <button id="tabBtnEntry" onclick="switchTab('entryTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
-          📝 हीरा का दैनिक हिसाब (पर्ची जैसा सरल फॉर्म)
-        </button>
-        <button id="tabBtnUdhari" onclick="switchTab('udhariTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          📒 उधारी खाता (प्रमोद भैया व भाई लोग)
-        </button>
-        <button id="tabBtnFather" onclick="switchTab('fatherTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          📊 पिता जी डैशबोर्ड (लाभ-हानि व घर कैश मंजूरी)
-        </button>
-        <button id="tabBtnAdmin" onclick="switchTab('adminTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          🛡️ ओनर डैशबोर्ड (रसीद व होल्डिंग मिलान)
-        </button>
-        <button id="tabBtnLogs" onclick="switchTab('logsTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          🕒 बदलाव लॉग
-        </button>
-      </div>
-
-      <!-- TAB 1: OPERATOR DAILY ENTRY (EXACT PAPER SLIP STYLE STEP-BY-STEP FLOW) -->
+      <!-- TAB 1: OPERATOR DAILY ENTRY -->
       <div id="entryTab" class="hidden space-y-5">
 
         <!-- Date & Top Summary Bar -->
@@ -236,7 +181,7 @@
           </div>
         </div>
 
-        <!-- STEP 1: MORNING WORK (सुबह दुकान खोलने का काम) -->
+        <!-- STEP 1: MORNING WORK -->
         <div class="bg-white rounded-2xl shadow-sm border-l-4 border-amber-500 border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -256,18 +201,22 @@
             </div>
 
             <div class="bg-indigo-50/50 p-3.5 rounded-xl border border-indigo-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-indigo-950">2. कैश लाया / किसी से उधारी लाया (₹)</label>
-                <strong id="cashBroughtDisplay" class="text-sm font-extrabold text-indigo-700">कुल: ₹0</strong>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <label class="text-xs font-bold text-indigo-950">2. घर से कैश लाए / उधारी लाए (₹)</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="quickFillCashBrought(50000)" class="px-2 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shadow-xs">+ ₹50,000</button>
+                  <button type="button" onclick="quickFillCashBrought(100000)" class="px-2 py-0.5 rounded-md bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-300 text-[11px] font-extrabold">+ ₹1,00,000</button>
+                  <strong id="cashBroughtDisplay" class="text-sm font-extrabold text-indigo-700">कुल: ₹0</strong>
+                </div>
                 <input type="hidden" id="cashBrought" value="0" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <select id="cashSourcePerson" onchange="toggleCustomSourceInput()" class="sm:col-span-5 px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
-                  <option value="घर से (रूपेश भैया ने दिया)">घर से (रूपेश भैया ने दिया)</option>
+                  <option value="घर से (अविनाश भैया ने दिया)">घर से (अविनाश भैया ने दिया)</option>
                   <option value="अविनाश भैया (दोपहर में दिया)">अविनाश भैया ने दिया</option>
                   <option value="घर से (पिता जी ने दिया)">घर से (पिता जी)</option>
                   <option value="घर से (माता जी ने दिया)">घर से (माता जी)</option>
-                  <option value="प्रमोद भैया से उधारी लिया">प्रमोद भैया से उधारी</option>
+                  <option value="प्रमोद भैया से उधारी लिया">प्रमोद भैया से उधारी (कम पड़ने पर)</option>
                   <option value="अन्य व्यक्ति से उधारी लिया">अन्य किसी से उधारी लिया (नाम लिखें)</option>
                 </select>
                 <input type="text" id="cashSourceNote" placeholder="व्यक्ति का नाम / नोट" class="sm:col-span-3 px-2 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
@@ -280,14 +229,13 @@
             </div>
           </div>
 
-          <!-- PAPER SLIP STEP A SUMMARY: पिछला + लाया = कुल नकद -->
           <div class="bg-slate-900 text-white rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
             <span><strong>पर्ची हिसाब (स्टेप 1):</strong> पिछला (<span id="slipOpening">₹0</span>) + लाया/उधारी (<span id="slipBrought">₹0</span>)</span>
             <span class="text-amber-300 font-extrabold text-base">= कुल नकद: <span id="slipTotalCash">₹0</span></span>
           </div>
         </div>
 
-        <!-- STEP 2: ALL DAY WORK & EXPENSES (दिन भर का काम व खर्च) -->
+        <!-- STEP 2: ALL DAY WORK & EXPENSES -->
         <div class="bg-white rounded-2xl shadow-sm border-l-4 border-blue-600 border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -301,7 +249,7 @@
             </div>
           </div>
 
-          <!-- QUICK SERVICE SHORTCUTS (CUSTOMIZABLE BY OPERATOR) -->
+          <!-- QUICK SERVICE SHORTCUTS -->
           <div class="bg-blue-50/60 p-3 rounded-xl border border-blue-200 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-blue-950">⚡ 1-क्लिक शॉर्टकट बटन (दबाते ही नीचे बॉक्स में भर जाएगा, फिर "+ जोड़ें" दबाएं):</span>
@@ -383,7 +331,7 @@
           <input type="hidden" id="expenseNote" value="" />
         </div>
 
-        <!-- STEP 3: EVENING KIOSK & CASH CLOSING (शाम का पोर्टल हिसाब व गल्ला मिलान) -->
+        <!-- STEP 3: EVENING KIOSK & CASH CLOSING -->
         <div class="bg-white rounded-2xl shadow-sm border-l-4 border-emerald-600 border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -395,7 +343,6 @@
             </span>
           </div>
 
-          <!-- Portal Withdrawals & Deposits -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <div>
               <label class="block text-xs font-bold text-rose-700 mb-1">1. SBI निकासी (₹)</label>
@@ -426,7 +373,7 @@
             <input type="hidden" id="withdrawal" value="0" />
           </div>
 
-          <!-- WITHDRAWAL COMMISSION CALCULATOR (₹10 PER ₹1000 = 1% AUTO CHECK) -->
+          <!-- WITHDRAWAL COMMISSION CALCULATOR -->
           <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm space-y-0.5">
               <div class="font-extrabold text-blue-950">💰 निकासी कमीशन मिलान (₹1,000 पर ₹10 के हिसाब से):</div>
@@ -441,7 +388,7 @@
             </button>
           </div>
 
-          <!-- LIVE PAPER SLIP CALCULATION CARD (हूबहू हीरा की कागज़ की पर्ची जैसा लाइव हिसाब) -->
+          <!-- LIVE PAPER SLIP CALCULATION CARD -->
           <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-700 space-y-2 text-xs sm:text-sm font-mono">
             <div class="flex items-center justify-between border-b border-slate-700 pb-2">
               <span class="font-sans font-extrabold text-amber-300 text-sm">🧾 हीरा की पर्ची जैसा लाइव हिसाब (Live Paper-Slip Calculation)</span>
@@ -542,7 +489,6 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <!-- LOW COMMISSION SAVE GUARD BANNER (यदि 1% निकासी कमीशन कम लिखा हो) -->
             <div id="saveCommGuardBox" class="hidden w-full bg-rose-50 border-2 border-rose-400 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div class="text-xs sm:text-sm text-rose-950">
                 <strong>⚠️ ध्यान दें:</strong> कुल निकासी पर 1% कमीशन <strong id="guardExpectedComm">₹0</strong> बनता है, लेकिन अभी <strong id="guardEnteredComm">₹0</strong> ही लिखा है!
@@ -571,7 +517,7 @@
             <span class="text-xs text-slate-500">सेव करते ही डेटा सीधे Google Sheet में सुरक्षित हो जाएगा।</span>
           </div>
 
-          <!-- COMPLETE DAILY PAPER SLIP PREVIEW (जैसा हीरा रोज़ कागज़ पर बनाकर भेजता था) -->
+          <!-- COMPLETE DAILY PAPER SLIP PREVIEW -->
           <div id="dailyPaperSlipPreview" class="bg-amber-50/70 border-2 border-dashed border-amber-400 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm font-mono text-slate-900">
             <div class="flex flex-wrap items-center justify-between border-b border-amber-300 pb-2">
               <strong class="font-sans text-sm sm:text-base font-extrabold text-slate-950">📄 आज की पूरी पर्ची रिपोर्ट (मिलान के लिए)</strong>
@@ -579,10 +525,35 @@
             </div>
             <div id="slipFullContent" class="whitespace-pre-line leading-relaxed text-xs sm:text-sm"></div>
           </div>
+
+          <!-- HEERA'S SAVED ENTRIES HISTORY LIST + PENCIL EDIT BUTTON -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900">📋 हीरा की सेव की गई एंट्रियां — दिनांकवार सूची</h4>
+                <p class="text-xs text-slate-500">यहाँ से जांचें कि किस तारीख का हिसाब सेव है, और <strong>✏️ पेंसिल</strong> दबाकर सुधार करें।</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700">
+                    <th class="p-2.5">तारीख</th>
+                    <th class="p-2.5">कुल आय</th>
+                    <th class="p-2.5">कुल निकासी</th>
+                    <th class="p-2.5">अंतिम गल्ला कैश</th>
+                    <th class="p-2.5 text-center">स्थिति</th>
+                    <th class="p-2.5 text-center">सुधार (Edit)</th>
+                  </tr>
+                </thead>
+                <tbody id="heeraSavedListBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- TAB 2: UDHARI LEDGER (PRAMOD BHAIYA & BROTHERS) -->
+      <!-- TAB 2: UDHARI LEDGER -->
       <div id="udhariTab" class="hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Pramod Bhaiya Udhari -->
@@ -786,7 +757,7 @@
             <div id="fatherDailyChartBox" class="flex items-end gap-2.5 overflow-x-auto pt-6 pb-2 px-2 min-h-[190px] bg-white rounded-xl border border-slate-200"></div>
           </div>
 
-          <!-- MAKER-CHECKER: HOME CASH APPROVAL SECTION FOR FATHER & OWNER -->
+          <!-- MAKER-CHECKER: HOME CASH APPROVAL SECTION -->
           <div class="bg-amber-50/70 rounded-2xl border-2 border-amber-300 p-4 sm:p-5 mb-6 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -835,36 +806,44 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">ओनर कंट्रोल: रसीद, होल्डिंग मिलान व मासिक कमीशन</h2>
+              <h2 class="text-lg font-bold text-slate-900">ओनर कंट्रोल (अविनाश भैया): आय, उधारी, होल्डिंग व मासिक सैलरी</h2>
               <p class="text-xs text-slate-500">हीरा द्वारा बांटे गए कैश और आपके खाते में आए सेटलमेंट का मिलान करें</p>
             </div>
             <input type="month" id="monthFilter" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-6">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span class="text-[11px] text-slate-500 font-semibold">काउंटर आय</span>
-              <strong id="kCounter" class="block text-lg font-extrabold text-slate-900 mt-0.5">₹0</strong>
+              <strong id="kCounter" class="block text-base font-extrabold text-slate-900 mt-0.5">₹0</strong>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span class="text-[11px] text-slate-500 font-semibold">Kiosk कमीशन</span>
-              <strong id="kComm" class="block text-lg font-extrabold text-indigo-700 mt-0.5">₹0</strong>
+              <strong id="kComm" class="block text-base font-extrabold text-indigo-700 mt-0.5">₹0</strong>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="text-[11px] text-slate-500 font-semibold">कुल खर्च</span>
-              <strong id="kExp" class="block text-lg font-extrabold text-rose-600 mt-0.5">₹0</strong>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] text-slate-500 font-semibold">खर्च + किराया</span>
+              <strong id="kExp" class="block text-base font-extrabold text-rose-600 mt-0.5">₹0</strong>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span class="text-[11px] text-slate-500 font-semibold">देय सैलरी</span>
-              <strong id="kSal" class="block text-sm font-extrabold text-amber-700 mt-1">₹0</strong>
+              <strong id="kSal" class="block text-xs font-extrabold text-amber-700 mt-1">₹0</strong>
             </div>
-            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-              <span class="text-[11px] text-amber-800 font-semibold">BC होल्डिंग पेंडिंग</span>
-              <strong id="kHold" class="block text-lg font-extrabold text-amber-900 mt-0.5">₹0</strong>
+            <div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-400">
+              <span class="text-[11px] text-emerald-900 font-extrabold">आपकी शुद्ध आय</span>
+              <strong id="kNet" class="block text-base font-extrabold text-emerald-900 mt-0.5">₹0</strong>
             </div>
-            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="text-[11px] text-emerald-800 font-semibold">शुद्ध मासिक लाभ</span>
-              <strong id="kNet" class="block text-lg font-extrabold text-emerald-900 mt-0.5">₹0</strong>
+            <div onclick="switchTab('udhariTab')" class="cursor-pointer p-3 rounded-xl bg-orange-50 border-2 border-orange-300">
+              <span class="text-[11px] text-orange-900 font-extrabold">📒 प्रमोद भैया बाकी</span>
+              <strong id="kPramodDue" class="block text-xs font-extrabold text-orange-950 mt-1">₹0</strong>
+            </div>
+            <div onclick="switchTab('udhariTab')" class="cursor-pointer p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <span class="text-[11px] text-blue-800 font-bold">📒 भाई लोग बाकी</span>
+              <strong id="kBrothersDue" class="block text-base font-extrabold text-blue-950 mt-0.5">₹0</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-300">
+              <span class="text-[11px] text-amber-800 font-bold">BC होल्डिंग पेंडिंग</span>
+              <strong id="kHold" class="block text-base font-extrabold text-amber-900 mt-0.5">₹0</strong>
             </div>
           </div>
 
@@ -896,6 +875,44 @@
               <button onclick="saveMonthlyData()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
                 मासिक डेटा सेव करें
               </button>
+            </div>
+          </div>
+
+          <!-- MULTI-SETTLEMENT / HOLDING ENTRY BOX (1 TO 4 TIMES IN A DAY) -->
+          <div class="bg-indigo-50/60 rounded-xl p-4 border border-indigo-200 mb-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-indigo-950">🏦 कंपनी से खाते में आया पैसा (दिन में 1 से 4 बार सेटलमेंट / होल्डिंग एंट्री)</h3>
+                <p class="text-xs text-slate-600">जिस तारीख की निकासी का पैसा आया हो उसे चुनकर रकम जोड़ें—कुल सेटलमेंट में अपने आप जुड़ जाएगा।</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">तारीख चुनें</label>
+                <input type="date" id="multiSettleDate" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">माध्यम</label>
+                <select id="multiSettleBank" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                  <option value="SBI Kiosk Settlement">SBI Kiosk Settlement</option>
+                  <option value="CRGB BC Settlement">CRGB BC Settlement</option>
+                  <option value="DigiPay / AEPS">DigiPay / AEPS</option>
+                  <option value="Holding Release">Holding Release</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">आया पैसा (₹)</label>
+                <input type="number" id="multiSettleAmt" placeholder="रकम ₹" class="w-full px-2.5 py-2 rounded-lg border border-indigo-300 text-xs font-extrabold bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">नोट (1st/2nd..)</label>
+                <input type="text" id="multiSettleNote" placeholder="जैसे: 2 बजे आया" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="button" onclick="addCompanyMultiSettlement()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded-lg text-xs shadow-xs">
+                  + सेटलमेंट जोड़ें
+                </button>
+              </div>
             </div>
           </div>
 
@@ -985,12 +1002,13 @@
       { title: 'आय / निवास', type: 'काम (Counter)', received: 100, cost: 10 },
       { title: 'आधार सुधार', type: 'काम (Counter)', received: 180, cost: 75 },
       { title: 'जाति प्रमाण पत्र', type: 'काम (Counter)', received: 200, cost: 20 },
-      { title: 'PAN कार्ड', type: 'काम (Counter)', received: 250, cost: 100 }
+      { title: 'PAN कार्ड', type: 'काम (Counter)', received: 250, cost: 100 },
+      { title: 'मुर्गा खर्च', type: 'दुकान खर्च', received: 0, cost: 30 }
     ];
 
     function getShortcutsList() {
       try {
-        const saved = localStorage.getItem('rc_dokra_shortcuts_v2');
+        const saved = localStorage.getItem('rc_dokra_shortcuts_v3');
         if (saved) return JSON.parse(saved);
       } catch (e) {}
       return [...DEFAULT_SHORTCUTS];
@@ -1027,7 +1045,7 @@
       }
       const list = getShortcutsList();
       list.push({ title, type, received, cost });
-      localStorage.setItem('rc_dokra_shortcuts_v2', JSON.stringify(list));
+      localStorage.setItem('rc_dokra_shortcuts_v3', JSON.stringify(list));
       document.getElementById('scTitle').value = '';
       document.getElementById('scReceived').value = '';
       document.getElementById('scCost').value = '';
@@ -1039,7 +1057,7 @@
     function deleteCustomShortcut(idx) {
       const list = getShortcutsList();
       list.splice(idx, 1);
-      localStorage.setItem('rc_dokra_shortcuts_v2', JSON.stringify(list));
+      localStorage.setItem('rc_dokra_shortcuts_v3', JSON.stringify(list));
       renderQuickShortcuts();
     }
 
@@ -1258,7 +1276,6 @@
             return rowObj;
           }).reverse();
 
-          // एक ही तारीख व शाखा की डुप्लीकेट और डिलीट की गई एंट्रियों को हटाकर केवल नवीनतम 1 एंट्री रखें
           const dedupedMap = new Map();
           parsedRows.forEach(item => {
             if (!item.date) return;
@@ -1297,6 +1314,7 @@
 
         if (currentUser) {
           updateOperatorSalarySlip();
+          renderHeeraSavedList();
           renderUdhariTab();
           renderFatherDashboard();
           renderAdminDashboard();
@@ -1406,6 +1424,8 @@
       document.getElementById('broDate').value = todayStr;
       document.getElementById('monthFilter').value = currentMonthStr;
       document.getElementById('fatherMonthFilter').value = currentMonthStr;
+      const msDate = document.getElementById('multiSettleDate');
+      if (msDate) msDate.value = todayStr;
 
       const btnEntry = document.getElementById('tabBtnEntry');
       const btnUdhari = document.getElementById('tabBtnUdhari');
@@ -1421,6 +1441,7 @@
         document.getElementById('roleHelperPill').textContent = 'ऑपरेटर मोड • सिर्फ़ दैनिक हिसाब व उधारी';
         renderQuickShortcuts();
         updateOperatorSalarySlip();
+        renderHeeraSavedList();
         switchTab('entryTab');
         loadExistingEntryForDate();
       } else if (currentUser.role === 'FATHER') {
@@ -1428,8 +1449,8 @@
         document.getElementById('roleHelperPill').textContent = 'पिता जी मोड • शुद्ध लाभ-हानि व कैश मंजूरी';
         switchTab('fatherTab');
       } else if (currentUser.role === 'ADMIN') {
-        [btnAdmin, btnFather, btnLogs].forEach(b => b.classList.remove('hidden'));
-        document.getElementById('roleHelperPill').textContent = 'ओनर मोड • बैंक मिलान, होल्डिंग व सैलरी नियंत्रण';
+        [btnAdmin, btnFather, btnUdhari, btnLogs].forEach(b => b.classList.remove('hidden'));
+        document.getElementById('roleHelperPill').textContent = 'ओनर मोड (अविनाश भैया) • आय, उधारी, होल्डिंग व सैलरी';
         switchTab('adminTab');
       }
     }
@@ -1575,7 +1596,7 @@
       const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
       const totalCounterInc = Number(document.getElementById('otherIncome').value || 0) + manualWComm;
 
-      const { expected, diff } = recalcPreview();
+      const { expected, diff } = calcPreviewValues();
       const record = {
         id: existingIdx >= 0 ? dailyRecords[existingIdx].id : `RC-${dt}-${br}`,
         date: dt,
@@ -1627,12 +1648,56 @@
 
       rebuildUdhariFromRecords();
       updateOperatorSalarySlip();
+      renderHeeraSavedList();
       renderFatherDashboard();
       renderAdminDashboard();
       renderLogs();
 
       showToast('✅ आज का पूरा हिसाब सेव हो गया है!');
       postToGoogleSheet({ action: 'SAVE_DAILY', record });
+    }
+
+    function quickFillCashBrought(amt) {
+      const inp = document.getElementById('cashSourceAmt');
+      if (inp) {
+        inp.value = amt;
+        showToast(`₹${amt.toLocaleString('en-IN')} बॉक्स में भर गया — अब "+ जोड़ें" दबाएं`);
+      }
+    }
+
+    function renderHeeraSavedList() {
+      const tbody = document.getElementById('heeraSavedListBody');
+      if (!tbody) return;
+      const sorted = [...dailyRecords].sort((a, b) => b.date.localeCompare(a.date));
+      if (sorted.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-3 text-center text-slate-400">अभी तक कोई एंट्री सेव नहीं की गई है।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = sorted.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-extrabold text-slate-900">${r.date}</td>
+          <td class="p-2.5 font-bold text-blue-700">₹${Number(r.otherIncome || 0).toLocaleString('en-IN')}</td>
+          <td class="p-2.5 font-bold text-indigo-700">₹${Number(r.withdrawal || 0).toLocaleString('en-IN')}</td>
+          <td class="p-2.5 font-extrabold text-slate-900">₹${Number(r.actualClosingCash || 0).toLocaleString('en-IN')}</td>
+          <td class="p-2.5 text-center">
+            ${r.locked
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">🔒 लॉक</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">✅ सेव है</span>'}
+          </td>
+          <td class="p-2.5 text-center">
+            ${r.locked
+              ? '<span class="text-[11px] text-slate-400">बंद</span>'
+              : `<button type="button" onclick="editDateFromHeeraList('${r.date}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs">✏️ पेंसिल</button>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editDateFromHeeraList(dt) {
+      document.getElementById('entryDate').value = dt;
+      loadExistingEntryForDate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`${dt} का हिसाब सुधार के लिए खुल गया है ✏️`);
     }
 
     function parseAttendanceFromRecord(rec) {
@@ -1874,7 +1939,7 @@
         showToast('पहले SBI / CRGB / DigiPay की निकासी भरें', true);
         return;
       }
-      const expectedComm = Math.round(totalW * 0.01); // ₹1000 पर ₹10 = 1%
+      const expectedComm = Math.round(totalW * 0.01);
       document.getElementById('manualWithdrawalComm').value = expectedComm;
       syncNoteMetadata();
       recalcPreview();
@@ -1972,10 +2037,8 @@
         if (item.isPhonePe) phonePeInc += item.received;
         if (item.type !== 'Operator Advance') {
           if (item.received > 0) {
-            // काम के साथ जुड़ा खर्च (जैसे आय/निवास ₹100 में ₹10 पोर्टल कटौती) गल्ले के कैश से नहीं घटता
             portalFeeCost += item.cost;
           } else {
-            // शुद्ध दुकान खर्च / उधार दिया जो गल्ले के नकद से निकला
             cashDrawerExp += item.cost;
           }
         }
@@ -1993,7 +2056,6 @@
     function recalcPreview() {
       const { opening, brought, withdrawal, deposit, cashShopInc, phonePeInc, portalFeeCost, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
 
-      // Update Paper Slip Live Breakdown
       document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
       document.getElementById('slipBrought').textContent = '₹' + brought.toLocaleString('en-IN');
       document.getElementById('slipTotalCash').textContent = '₹' + (opening + brought).toLocaleString('en-IN');
@@ -2019,7 +2081,6 @@
         slipContentEl.textContent = buildDailyPaperSlipText();
       }
 
-      // निकासी कमीशन (1% = ₹10 प्रति ₹1000) की लाइव जाँच
       const expectedWithComm = Math.round(withdrawal * 0.01);
       const enteredWithComm = getEnteredWithdrawalCommission(currentLineItems);
       const expCommEl = document.getElementById('expectedWithComm');
@@ -2119,6 +2180,7 @@
       document.getElementById('pramodAmt').value = 0;
       document.getElementById('pramodNote').value = '';
       renderUdhariTab();
+      renderAdminDashboard();
       await persistManualUdhariToSheet();
       showToast('उधारी रिकॉर्ड सुरक्षित हो गया ✓');
     }
@@ -2137,6 +2199,7 @@
       document.getElementById('broAmt').value = 0;
       document.getElementById('broNote').value = '';
       renderUdhariTab();
+      renderAdminDashboard();
       await persistManualUdhariToSheet();
       showToast(`${name} के खाते में एंट्री सेव हो गई ✓`);
     }
@@ -2148,6 +2211,7 @@
         brothersLedger.splice(idx, 1);
       }
       renderUdhariTab();
+      renderAdminDashboard();
       await persistManualUdhariToSheet();
       showToast('उधारी एंट्री हटा दी गई');
     }
@@ -2261,6 +2325,10 @@
       win.document.close();
     }
 
+    function isUdhariExpenseItem(it) {
+      return it.type === 'Operator Advance' || it.type === 'प्रमोद भैया उधारी वापसी' || it.type === 'भाई को उधार दिया';
+    }
+
     function calculateMonthStats(monthKey) {
       const mSet = monthlySettings[monthKey] || { commission: 0, salary: 280, fixedExp: 0 };
       const filtered = dailyRecords.filter(r => r.date.startsWith(monthKey));
@@ -2273,7 +2341,7 @@
         const items = parseItemsFromRecord(r);
         if (items.length > 0) {
           items.forEach(it => {
-            if (it.type !== 'Operator Advance') shopExp += it.cost;
+            if (!isUdhariExpenseItem(it)) shopExp += it.cost;
           });
         } else if (r.expenseCategory !== 'Operator Advance') {
           shopExp += r.expenseAmount;
@@ -2327,7 +2395,12 @@
       let tInc = 0, tExp = 0;
       todayRecs.forEach(r => {
         tInc += r.otherIncome;
-        if (r.expenseCategory !== 'Operator Advance') tExp += r.expenseAmount;
+        const items = parseItemsFromRecord(r);
+        if (items.length > 0) {
+          items.forEach(it => { if (!isUdhariExpenseItem(it)) tExp += it.cost; });
+        } else if (r.expenseCategory !== 'Operator Advance') {
+          tExp += r.expenseAmount;
+        }
       });
       const tSave = tInc - tExp;
       document.getElementById('fatherTodaySaving').textContent = (tSave >= 0 ? '₹' : '-₹') + Math.abs(tSave).toLocaleString('en-IN');
@@ -2350,7 +2423,7 @@
             const items = parseItemsFromRecord(r);
             let exp = 0;
             if (items.length > 0) {
-              items.forEach(it => { if (it.type !== 'Operator Advance') exp += it.cost; });
+              items.forEach(it => { if (!isUdhariExpenseItem(it)) exp += it.cost; });
             } else if (r.expenseCategory !== 'Operator Advance') {
               exp = r.expenseAmount;
             }
@@ -2380,7 +2453,7 @@
         const items = parseItemsFromRecord(r);
         let exp = 0;
         if (items.length > 0) {
-          items.forEach(it => { if (it.type !== 'Operator Advance') exp += it.cost; });
+          items.forEach(it => { if (!isUdhariExpenseItem(it)) exp += it.cost; });
         } else if (r.expenseCategory !== 'Operator Advance') {
           exp = r.expenseAmount;
         }
@@ -2510,6 +2583,20 @@
       document.getElementById('kHold').textContent = '₹' + st.latestHolding.toLocaleString('en-IN');
       document.getElementById('kNet').textContent = '₹' + st.netProfit.toLocaleString('en-IN');
 
+      let pramodNetBal = 0;
+      pramodLedger.forEach(p => { pramodNetBal += (p.type === 'उधार लिया' ? p.amount : -p.amount); });
+      const kPramodEl = document.getElementById('kPramodDue');
+      if (kPramodEl) {
+        kPramodEl.textContent = pramodNetBal === 0
+          ? '₹0 (बराबर)'
+          : (pramodNetBal > 0 ? `देना बाकी ₹${pramodNetBal.toLocaleString('en-IN')}` : `लेना बाकी ₹${Math.abs(pramodNetBal).toLocaleString('en-IN')}`);
+      }
+
+      let broNetBal = 0;
+      brothersLedger.forEach(b => { broNetBal += (b.type === 'उधार दिया' ? b.amount : -b.amount); });
+      const kBroEl = document.getElementById('kBrothersDue');
+      if (kBroEl) kBroEl.textContent = '₹' + broNetBal.toLocaleString('en-IN');
+
       const tbody = document.getElementById('adminEntriesBody');
       tbody.innerHTML = dailyRecords.map((r, idx) => {
         const netDisbursedByHira = r.withdrawal - r.deposit;
@@ -2610,6 +2697,47 @@
       if (slipDone && holdDone) {
         document.getElementById('lk_' + idx).checked = true;
       }
+    }
+
+    async function addCompanyMultiSettlement() {
+      const targetDt = document.getElementById('multiSettleDate').value || todayStr;
+      const bank = document.getElementById('multiSettleBank').value;
+      const amt = Number(document.getElementById('multiSettleAmt').value || 0);
+      const note = document.getElementById('multiSettleNote').value.trim();
+
+      if (amt <= 0) {
+        showToast('कृपया कंपनी से आया सही पैसा (₹) लिखें', true);
+        return;
+      }
+
+      const idx = dailyRecords.findIndex(r => r.date === targetDt);
+      if (idx < 0) {
+        showToast(`${targetDt} की कोई दैनिक एंट्री नहीं मिली—पहले सही तारीख चुनें`, true);
+        return;
+      }
+
+      const r = dailyRecords[idx];
+      const netDisbursedByHira = r.withdrawal - r.deposit;
+      r.settlementReceived = Number(r.settlementReceived || 0) + amt;
+      r.holdingPending = Math.max(0, netDisbursedByHira - r.settlementReceived);
+      if (r.holdingPending === 0 && netDisbursedByHira > 0 && r.reconcileStatus === 'SlipOnly') {
+        r.reconcileStatus = 'Matched';
+      }
+
+      auditLogs.unshift({
+        time: new Date().toLocaleString('en-IN'),
+        dateBranch: `${r.date} • ${r.branch}`,
+        by: currentUser.name,
+        detail: `कंपनी सेटलमेंट जुड़ा (${bank}${note ? ' - ' + note : ''}): +₹${amt} (कुल आया ₹${r.settlementReceived})`
+      });
+
+      document.getElementById('multiSettleAmt').value = '';
+      document.getElementById('multiSettleNote').value = '';
+
+      renderAdminDashboard();
+      renderLogs();
+      showToast(`₹${amt.toLocaleString('en-IN')} सेटलमेंट जुड़ गया ✓`);
+      await postToGoogleSheet({ action: 'SAVE_DAILY', record: r });
     }
 
     async function quickApproveFromAdmin(idx) {
