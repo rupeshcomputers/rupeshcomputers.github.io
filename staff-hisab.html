@@ -251,7 +251,7 @@
           <!-- QUICK SERVICE SHORTCUTS (CUSTOMIZABLE BY OPERATOR) -->
           <div class="bg-blue-50/60 p-3 rounded-xl border border-blue-200 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-blue-950">⚡ 1-क्लिक शॉर्टकट बटन (दबाते ही नीचे जुड़ जाएगा):</span>
+              <span class="text-xs font-extrabold text-blue-950">⚡ 1-क्लिक शॉर्टकट बटन (दबाते ही नीचे बॉक्स में भर जाएगा, फिर "+ जोड़ें" दबाएं):</span>
               <button type="button" onclick="toggleShortcutCreator()" class="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg">
                 + नया शॉर्टकट बनाएं
               </button>
@@ -274,12 +274,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200 items-end">
             <div class="sm:col-span-4">
               <label class="block text-[11px] font-bold text-slate-700 mb-1">काम या खर्च का नाम</label>
-              <input type="text" id="newItemTitle" placeholder="जैसे: PAN कार्ड, प्रिंट, चाय, पेटीएम" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
+              <input type="text" id="newItemTitle" placeholder="जैसे: फोटो, आय/निवास, आधार सुधार" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
             </div>
             <div class="sm:col-span-3">
               <label class="block text-[11px] font-bold text-slate-700 mb-1">प्रकार चुनें</label>
               <select id="newItemType" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white font-semibold">
-                <option value="काम (Counter)">काम (PAN / फॉर्म / प्रिंट)</option>
+                <option value="काम (Counter)">काम (फोटो / आय-जाति / आधार)</option>
                 <option value="दुकान खर्च">दुकान खर्च (पेपर / पेटीएम / चाय)</option>
                 <option value="प्रमोद भैया उधारी वापसी">प्रमोद भैया उधारी वापसी</option>
                 <option value="भाई को उधार दिया">भाई को उधार दिया (नाम लिखें)</option>
@@ -299,6 +299,13 @@
                 + जोड़ें
               </button>
             </div>
+            <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-extrabold text-purple-800 bg-purple-50 px-3 py-1.5 rounded-lg border border-purple-200">
+                <input type="checkbox" id="newItemPhonePe" class="w-4 h-4 accent-purple-600" />
+                📱 पैसा PhonePe में आया है (गल्ले के कैश में नहीं जुड़ेगा)
+              </label>
+              <span class="text-xs font-bold text-purple-800">आज कुल PhonePe प्राप्त: <strong id="totalPhonePeBadge">₹0</strong></span>
+            </div>
           </div>
 
           <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -306,7 +313,7 @@
               <thead>
                 <tr class="bg-slate-100 text-slate-700">
                   <th class="p-2.5">विवरण</th>
-                  <th class="p-2.5">प्रकार</th>
+                  <th class="p-2.5">प्रकार / माध्यम</th>
                   <th class="p-2.5 text-blue-700">लिया (₹)</th>
                   <th class="p-2.5 text-rose-700">खर्च (₹)</th>
                   <th class="p-2.5 text-emerald-700">बचत (₹)</th>
@@ -361,6 +368,21 @@
             <input type="hidden" id="withdrawal" value="0" />
           </div>
 
+          <!-- WITHDRAWAL COMMISSION CALCULATOR (₹10 PER ₹1000 = 1% AUTO CHECK) -->
+          <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm space-y-0.5">
+              <div class="font-extrabold text-blue-950">💰 निकासी कमीशन हिसाब (₹1,000 पर ₹10 के हिसाब से):</div>
+              <div class="text-slate-700">
+                कुल निकासी पर बनना चाहिए: <strong id="expectedWithComm" class="text-blue-800 text-sm">₹0</strong> •
+                हीरा ने काम में लिखा है: <strong id="enteredWithComm" class="text-emerald-700 text-sm">₹0</strong>
+                <span id="withCommWarningBadge" class="hidden ml-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white">कम लिखा है!</span>
+              </div>
+            </div>
+            <button type="button" onclick="autoFillWithdrawalCommission()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm transition">
+              + निकासी कमीशन जोड़ें / अपडेट करें
+            </button>
+          </div>
+
           <!-- LIVE PAPER SLIP CALCULATION CARD (हूबहू हीरा की कागज़ की पर्ची जैसा लाइव हिसाब) -->
           <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-700 space-y-2 text-xs sm:text-sm font-mono">
             <div class="flex items-center justify-between border-b border-slate-700 pb-2">
@@ -380,7 +402,7 @@
               <strong>= ₹<span id="pSlipAfterWith">0</span></strong>
             </div>
             <div class="flex justify-between text-emerald-300">
-              <span>4. दुकान की कमाई जोड़ा (PAN / प्रिंट / फॉर्म आदि)</span>
+              <span>4. दुकान की कमाई जोड़ा (नकद काम ₹<span id="pSlipShopCashInc">0</span> | PhonePe ₹<span id="pSlipPhonePeInc">0</span> अलग)</span>
               <strong>+ ₹<span id="pSlipShopInc">0</span></strong>
             </div>
             <div class="flex justify-between text-rose-300">
@@ -782,7 +804,8 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-100 text-slate-700">
-                  <th class="p-3">तारीख / आय-खर्च</th>
+                  <th class="p-3">तारीख / आय-खर्च / PhonePe</th>
+                  <th class="p-3">निकासी कमीशन अलर्ट (1%)</th>
                   <th class="p-3">घर कैश (लाया / जमा)</th>
                   <th class="p-3">गल्ला मिलान</th>
                   <th class="p-3">हीरा ने नकद बांटा</th>
@@ -791,7 +814,7 @@
                   <th class="p-3">बैंक मिलान</th>
                   <th class="p-3">रसीद</th>
                   <th class="p-3 text-center">Lock</th>
-                  <th class="p-3">सेव</th>
+                  <th class="p-3">सेव / डिलीट</th>
                 </tr>
               </thead>
               <tbody id="adminEntriesBody" class="divide-y divide-slate-200"></tbody>
@@ -838,16 +861,16 @@
     let brothersLedger = [];
 
     const DEFAULT_SHORTCUTS = [
-      { title: 'PAN कार्ड', type: 'काम (Counter)', received: 250, cost: 100 },
-      { title: 'फोटोकॉपी / प्रिंट', type: 'काम (Counter)', received: 20, cost: 0 },
-      { title: 'आय / जाति / निवास', type: 'काम (Counter)', received: 100, cost: 30 },
-      { title: 'मनी ट्रांसफर चार्ज', type: 'काम (Counter)', received: 50, cost: 0 },
-      { title: 'दुकान चाय / नाश्ता', type: 'दुकान खर्च', received: 0, cost: 30 }
+      { title: 'फोटो', type: 'काम (Counter)', received: 50, cost: 0 },
+      { title: 'आय / निवास', type: 'काम (Counter)', received: 100, cost: 10 },
+      { title: 'आधार सुधार', type: 'काम (Counter)', received: 180, cost: 75 },
+      { title: 'जाति प्रमाण पत्र', type: 'काम (Counter)', received: 200, cost: 20 },
+      { title: 'PAN कार्ड', type: 'काम (Counter)', received: 250, cost: 100 }
     ];
 
     function getShortcutsList() {
       try {
-        const saved = localStorage.getItem('rc_dokra_shortcuts');
+        const saved = localStorage.getItem('rc_dokra_shortcuts_v2');
         if (saved) return JSON.parse(saved);
       } catch (e) {}
       return [...DEFAULT_SHORTCUTS];
@@ -860,7 +883,7 @@
       bar.innerHTML = list.map((sc, idx) => `
         <div class="inline-flex items-center bg-white border border-blue-300 rounded-lg shadow-xs overflow-hidden">
           <button type="button" onclick="applyShortcut(${idx})" class="px-2.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-blue-100 transition">
-            + ${sc.title} (₹${sc.received}${sc.cost > 0 ? ' / -₹' + sc.cost : ''})
+            ${sc.title} (₹${sc.received}${sc.cost > 0 ? ' - ₹' + sc.cost : ''})
           </button>
           <button type="button" onclick="deleteCustomShortcut(${idx})" title="शॉर्टकट हटाएं" class="px-1.5 py-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50 border-l border-blue-200">
             ✕
@@ -884,7 +907,7 @@
       }
       const list = getShortcutsList();
       list.push({ title, type, received, cost });
-      localStorage.setItem('rc_dokra_shortcuts', JSON.stringify(list));
+      localStorage.setItem('rc_dokra_shortcuts_v2', JSON.stringify(list));
       document.getElementById('scTitle').value = '';
       document.getElementById('scReceived').value = '';
       document.getElementById('scCost').value = '';
@@ -896,17 +919,19 @@
     function deleteCustomShortcut(idx) {
       const list = getShortcutsList();
       list.splice(idx, 1);
-      localStorage.setItem('rc_dokra_shortcuts', JSON.stringify(list));
+      localStorage.setItem('rc_dokra_shortcuts_v2', JSON.stringify(list));
       renderQuickShortcuts();
     }
 
     function applyShortcut(idx) {
       const sc = getShortcutsList()[idx];
       if (!sc) return;
-      currentLineItems.push({ title: sc.title, type: sc.type, received: sc.received, cost: sc.cost });
-      renderLineItems();
-      recalcPreview();
-      showToast(`${sc.title} जुड़ गया ✓`);
+      document.getElementById('newItemTitle').value = sc.title;
+      document.getElementById('newItemType').value = sc.type;
+      document.getElementById('newItemReceived').value = sc.received;
+      document.getElementById('newItemCost').value = sc.cost;
+      document.getElementById('newItemTitle').focus();
+      showToast(`"${sc.title}" बॉक्स में भर गया — अब "+ जोड़ें" दबाएं`);
     }
 
     function toggleNoteCounter() {
@@ -997,9 +1022,11 @@
 
       const workItems = currentLineItems.filter(it => it.received > 0);
       const expItems = currentLineItems.filter(it => it.cost > 0);
+      let phonePeTotal = 0;
+      workItems.forEach(it => { if (it.isPhonePe) phonePeTotal += it.received; });
 
       const workLines = workItems.length > 0
-        ? workItems.map(it => `   + ₹${it.received} (${it.title}${it.cost > 0 ? ' | खर्च ₹' + it.cost : ''})`).join('\n')
+        ? workItems.map(it => `   + ₹${it.received} (${it.title}${it.isPhonePe ? ' [PhonePe]' : ''}${it.cost > 0 ? ' | खर्च ₹' + it.cost : ''})`).join('\n')
         : '   (कोई काउंटर काम नहीं)';
 
       const expLines = expItems.length > 0
@@ -1021,14 +1048,15 @@
         `= ₹${opening + brought + dep} (कुल नकद) - ₹${totalW} (कुल निकासी)`,
         `= *₹${afterWith} (शेष बचा)*`,
         `------------------------------`,
-        `*दुकान के काम (कुल ₹${inc}):*`,
+        `*दुकान के काम (कुल ₹${inc} | नकद ₹${inc - phonePeTotal} | PhonePe ₹${phonePeTotal}):*`,
         `${workLines}`,
         `------------------------------`,
         `*खर्च / उधार दिया:*`,
         `${expLines}`,
         ret > 0 ? `   - ₹${ret} (रात को घर जमा किया)` : '',
         `==============================`,
-        `*अंतिम शेष (बचना चाहिए) = ₹${expected}*`,
+        phonePeTotal > 0 ? `*कुल PhonePe प्राप्त (खाते में) = ₹${phonePeTotal}*` : '',
+        `*अंतिम नकद शेष (गल्ले में बचना चाहिए) = ₹${expected}*`,
         `*गल्ले में असली कैश = ₹${act}*`,
         kept > 0 ? `कल सुबह के लिए रखा = ₹${kept}` : '',
         `*मिलान स्थिति: ${diff === 0 ? 'बराबर ✓' : 'अंतर ₹' + diff}*`
@@ -1074,7 +1102,7 @@
         }
 
         if (data.daily && data.daily.length > 1) {
-          dailyRecords = data.daily.slice(1).map(r => ({
+          const rawList = data.daily.slice(1).map(r => ({
             id: String(r[0] || ''),
             date: String(r[1] || '').slice(0, 10),
             branch: String(r[2] || ''),
@@ -1097,6 +1125,17 @@
             reconcileStatus: String(r[19] || 'Pending'),
             locked: String(r[20] || '').toUpperCase() === 'YES'
           })).reverse();
+
+          // एक ही तारीख व शाखा की डुप्लीकेट एंट्रियों को छांटकर केवल नवीनतम 1 एंट्री रखें
+          const dedupedMap = new Map();
+          rawList.forEach(item => {
+            if (!item.date || item.expenseNote.includes('|DELETED:YES')) return;
+            const key = `${item.date}_${item.branch}`;
+            if (!dedupedMap.has(key)) {
+              dedupedMap.set(key, item);
+            }
+          });
+          dailyRecords = Array.from(dedupedMap.values());
           rebuildUdhariFromRecords();
         }
 
@@ -1547,6 +1586,7 @@
       const type = document.getElementById('newItemType').value;
       const received = Number(document.getElementById('newItemReceived').value || 0);
       const cost = Number(document.getElementById('newItemCost').value || 0);
+      const isPhonePe = document.getElementById('newItemPhonePe').checked;
 
       if (!title) {
         showToast('कृपया काम या खर्च का नाम लिखें', true);
@@ -1557,10 +1597,11 @@
         return;
       }
 
-      currentLineItems.push({ title, type, received, cost });
+      currentLineItems.push({ title, type, received, cost, isPhonePe });
       document.getElementById('newItemTitle').value = '';
       document.getElementById('newItemReceived').value = 0;
       document.getElementById('newItemCost').value = 0;
+      document.getElementById('newItemPhonePe').checked = false;
 
       renderLineItems();
       recalcPreview();
@@ -1584,6 +1625,43 @@
       recalcPreview();
     }
 
+    function getEnteredWithdrawalCommission(items) {
+      let comm = 0;
+      (items || []).forEach(it => {
+        if (it.title && (it.title.includes('निकासी कमीशन') || it.title.includes('AEPS कमीशन') || it.title.includes('निकासी चार्ज'))) {
+          comm += Number(it.received || 0);
+        }
+      });
+      return comm;
+    }
+
+    function autoFillWithdrawalCommission() {
+      const totalW = Number(document.getElementById('withdrawal').value || 0);
+      if (totalW <= 0) {
+        showToast('पहले SBI / CRGB / DigiPay की निकासी भरें', true);
+        return;
+      }
+      const expectedComm = Math.round(totalW * 0.01); // ₹1000 पर ₹10 = 1%
+      const existingIdx = currentLineItems.findIndex(it =>
+        it.title && (it.title.includes('निकासी कमीशन') || it.title.includes('AEPS कमीशन') || it.title.includes('निकासी चार्ज'))
+      );
+
+      if (existingIdx >= 0) {
+        currentLineItems[existingIdx].received = expectedComm;
+        currentLineItems[existingIdx].title = `निकासी कमीशन (1% on ₹${totalW})`;
+      } else {
+        currentLineItems.unshift({
+          title: `निकासी कमीशन (1% on ₹${totalW})`,
+          type: 'काम (Counter)',
+          received: expectedComm,
+          cost: 0
+        });
+      }
+      renderLineItems();
+      recalcPreview();
+      showToast(`निकासी कमीशन ₹${expectedComm} जुड़ गया ✓`);
+    }
+
     function syncNoteMetadata() {
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
@@ -1602,6 +1680,7 @@
 
     function renderLineItems() {
       let totalIn = 0;
+      let totalPhonePe = 0;
       let totalShopCost = 0;
       let totalAdvance = 0;
 
@@ -1611,6 +1690,7 @@
       } else {
         tbody.innerHTML = currentLineItems.map((item, idx) => {
           totalIn += item.received;
+          if (item.isPhonePe) totalPhonePe += item.received;
           if (item.type === 'Operator Advance') {
             totalAdvance += item.cost;
           } else {
@@ -1618,9 +1698,12 @@
           }
           const net = item.received - item.cost;
           return `
-            <tr>
+            <tr class="${item.isPhonePe ? 'bg-purple-50/50' : ''}">
               <td class="p-2.5 font-semibold text-slate-800">${item.title}</td>
-              <td class="p-2.5 text-slate-500">${item.type}</td>
+              <td class="p-2.5 text-slate-500">
+                ${item.type}
+                ${item.isPhonePe ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-extrabold">📱 PhonePe</span>' : ''}
+              </td>
               <td class="p-2.5 font-bold text-blue-700">₹${item.received}</td>
               <td class="p-2.5 font-bold text-rose-600">₹${item.cost}</td>
               <td class="p-2.5 font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-700'}">₹${net}</td>
@@ -1638,6 +1721,8 @@
       document.getElementById('itemTotalIn').textContent = '₹' + totalIn;
       document.getElementById('itemTotalOut').textContent = '₹' + allCost;
       document.getElementById('itemNetProfit').textContent = (netProfit >= 0 ? '₹' : '-₹') + Math.abs(netProfit);
+      const ppBadge = document.getElementById('totalPhonePeBadge');
+      if (ppBadge) ppBadge.textContent = '₹' + totalPhonePe.toLocaleString('en-IN');
 
       document.getElementById('otherIncome').value = totalIn;
       if (totalAdvance > 0 && totalShopCost === 0) {
@@ -1660,20 +1745,23 @@
       const actual = Number(document.getElementById('actualClosingCash').value || 0);
 
       let shopExp = 0;
+      let phonePeInc = 0;
       currentLineItems.forEach(item => {
         if (item.type !== 'Operator Advance') shopExp += item.cost;
+        if (item.isPhonePe) phonePeInc += item.received;
       });
 
+      const cashShopInc = Math.max(0, otherInc - phonePeInc);
       const grossCash = opening + brought + deposit;
       const afterWith = grossCash - withdrawal;
       const allOut = shopExp + returned;
-      const expected = afterWith + otherInc - allOut;
+      const expected = afterWith + cashShopInc - allOut;
       const diff = actual - expected;
-      return { opening, brought, withdrawal, deposit, returned, otherInc, actual, shopExp, grossCash, afterWith, allOut, expected, diff };
+      return { opening, brought, withdrawal, deposit, returned, otherInc, cashShopInc, phonePeInc, actual, shopExp, grossCash, afterWith, allOut, expected, diff };
     }
 
     function recalcPreview() {
-      const { opening, brought, withdrawal, deposit, otherInc, shopExp, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
+      const { opening, brought, withdrawal, deposit, cashShopInc, phonePeInc, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
 
       // Update Paper Slip Live Breakdown
       document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
@@ -1686,7 +1774,9 @@
       document.getElementById('pSlipGrossCash').textContent = grossCash.toLocaleString('en-IN');
       document.getElementById('pSlipWith').textContent = withdrawal.toLocaleString('en-IN');
       document.getElementById('pSlipAfterWith').textContent = afterWith.toLocaleString('en-IN');
-      document.getElementById('pSlipShopInc').textContent = otherInc.toLocaleString('en-IN');
+      document.getElementById('pSlipShopCashInc').textContent = cashShopInc.toLocaleString('en-IN');
+      document.getElementById('pSlipPhonePeInc').textContent = phonePeInc.toLocaleString('en-IN');
+      document.getElementById('pSlipShopInc').textContent = cashShopInc.toLocaleString('en-IN');
       document.getElementById('pSlipAllOut').textContent = allOut.toLocaleString('en-IN');
       document.getElementById('pSlipFinal').textContent = expected.toLocaleString('en-IN');
 
@@ -1695,6 +1785,25 @@
       if (slipDateEl && slipContentEl) {
         slipDateEl.textContent = 'दिनांक: ' + (document.getElementById('entryDate').value || todayStr);
         slipContentEl.textContent = buildDailyPaperSlipText();
+      }
+
+      // निकासी कमीशन (1% = ₹10 प्रति ₹1000) की लाइव जाँच
+      const expectedWithComm = Math.round(withdrawal * 0.01);
+      const enteredWithComm = getEnteredWithdrawalCommission(currentLineItems);
+      const expCommEl = document.getElementById('expectedWithComm');
+      const entCommEl = document.getElementById('enteredWithComm');
+      const warnBadge = document.getElementById('withCommWarningBadge');
+      if (expCommEl && entCommEl && warnBadge) {
+        expCommEl.textContent = '₹' + expectedWithComm.toLocaleString('en-IN');
+        entCommEl.textContent = '₹' + enteredWithComm.toLocaleString('en-IN');
+        if (withdrawal > 0 && enteredWithComm < expectedWithComm) {
+          entCommEl.className = 'text-rose-600 font-extrabold text-sm';
+          warnBadge.textContent = `₹${(expectedWithComm - enteredWithComm).toLocaleString('en-IN')} कम लिखा है!`;
+          warnBadge.classList.remove('hidden');
+        } else {
+          entCommEl.className = 'text-emerald-700 font-extrabold text-sm';
+          warnBadge.classList.add('hidden');
+        }
       }
 
       document.getElementById('previewExpected').textContent = '₹' + expected.toLocaleString('en-IN');
@@ -1722,9 +1831,15 @@
         return;
       }
 
+      const saveBtn = document.getElementById('saveEntryBtn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '⏳ सेव हो रहा है...';
+      }
+
       const { expected, diff } = recalcPreview();
       const record = {
-        id: existingIdx >= 0 ? dailyRecords[existingIdx].id : 'RC-' + Date.now(),
+        id: existingIdx >= 0 ? dailyRecords[existingIdx].id : `RC-${dt}-${br}`,
         date: dt,
         branch: br,
         operator: currentUser.name,
@@ -1756,15 +1871,25 @@
           time: new Date().toLocaleString('en-IN'),
           dateBranch: `${dt} • ${br}`,
           by: currentUser.name,
-          detail: `एंट्री अपडेट: आय ₹${old.otherIncome} → ₹${record.otherIncome}, खर्च ₹${old.expenseAmount} → ₹${record.expenseAmount}, कैश अंतर ₹${record.cashDiff}`
+          detail: `एंट्री अपडेट (1 ही रिकॉर्ड में सुधार): आय ₹${old.otherIncome} → ₹${record.otherIncome}, खर्च ₹${old.expenseAmount} → ₹${record.expenseAmount}, कैश अंतर ₹${record.cashDiff}`
         });
         dailyRecords[existingIdx] = record;
       } else {
         dailyRecords.unshift(record);
       }
 
+      // यदि किसी कारणवश उसी तारीख का कोई और पुराना डुप्लीकेट बचा हो तो हटा दें
+      dailyRecords = dailyRecords.filter((item, index) =>
+        !(item.date === dt && item.branch === br && index !== dailyRecords.findIndex(x => x.date === dt && x.branch === br))
+      );
+
       showToast('Google Sheet में सेव हो रहा है...');
       await postToGoogleSheet({ action: 'SAVE_DAILY', record });
+
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '💾 आज का पूरा हिसाब सेव करें';
+      }
 
       rebuildUdhariFromRecords();
       updateOperatorSalarySlip();
@@ -1797,38 +1922,63 @@
 
         const items = parseItemsFromRecord(r);
         items.forEach(it => {
-          if (it.type === 'प्रमोद भैया उधारी वापसी' && it.cost > 0) {
-            autoPramod.push({ date: r.date, type: 'वापस किया', note: it.title || 'गल्ले से वापस दिया', amount: it.cost });
-          } else if (it.type === 'भाई को उधार दिया' && it.cost > 0) {
-            autoBrothers.push({ name: it.title || 'भाई', date: r.date, type: 'उधार दिया', note: 'दुकान गल्ले से दिया', amount: it.cost });
+          if (it.type === 'प्रमोद भैया उधारी वापसी') {
+            autoPramod.push({ date: r.date, type: 'वापस किया', note: it.title, amount: it.cost });
+          } else if (it.type === 'भाई को उधार दिया') {
+            autoBrothers.push({ date: r.date, name: it.title.trim(), type: 'उधार दिया', note: 'दुकान गल्ले से दिया', amount: it.cost });
           }
         });
       });
 
-      const currentManualP = pramodLedger.filter(x => x.manual);
-      const currentManualB = brothersLedger.filter(x => x.manual);
-      pramodLedger = [...(currentManualP.length > 0 ? currentManualP : latestManualPramod), ...autoPramod];
-      brothersLedger = [...(currentManualB.length > 0 ? currentManualB : latestManualBrothers), ...autoBrothers];
+      const currentManualPramod = pramodLedger.filter(x => x.manual);
+      const currentManualBrothers = brothersLedger.filter(x => x.manual);
+      const finalManualPramod = currentManualPramod.length > 0 ? currentManualPramod : latestManualPramod;
+      const finalManualBrothers = currentManualBrothers.length > 0 ? currentManualBrothers : latestManualBrothers;
+
+      pramodLedger = [...finalManualPramod, ...autoPramod];
+      brothersLedger = [...finalManualBrothers, ...autoBrothers];
+      renderUdhariTab();
     }
 
     async function persistManualUdhariToSheet() {
-      if (dailyRecords.length === 0) {
-        const stubRecord = {
-          id: 'RC-' + Date.now(),
-          date: todayStr,
-          branch: 'दोकड़ा',
-          operator: currentUser ? currentUser.name : 'HEERALAL',
-          openingCash: 0, cashBrought: 0, withdrawal: 0, deposit: 0, cashReturned: 0,
-          otherIncome: 0, expenseCategory: 'दुकान खर्च', expenseAmount: 0,
-          expenseNote: attachManualUdhariToNote('PORTALS:{"sbi":0,"crgb":0,"digipay":0}'),
-          actualClosingCash: 0, cashKeptTomorrow: 0, expectedCash: 0, cashDiff: 0,
-          settlementReceived: 0, holdingPending: 0, reconcileStatus: 'Pending', locked: false
-        };
-        dailyRecords.unshift(stubRecord);
+      if (dailyRecords.length === 0) return;
+      dailyRecords[0].expenseNote = attachManualUdhariToNote(dailyRecords[0].expenseNote);
+      await postToGoogleSheet({ action: 'SAVE_DAILY', record: dailyRecords[0] });
+    }
+
+    async function addPramodEntry() {
+      const date = document.getElementById('pramodDate').value || todayStr;
+      const type = document.getElementById('pramodType').value;
+      const amount = Number(document.getElementById('pramodAmt').value || 0);
+      const note = document.getElementById('pramodNote').value.trim() || '-';
+      if (amount <= 0) {
+        showToast('कृपया सही रकम दर्ज करें', true);
+        return;
       }
-      const latestRec = dailyRecords[0];
-      latestRec.expenseNote = attachManualUdhariToNote(latestRec.expenseNote);
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record: latestRec });
+      pramodLedger.unshift({ date, type, note, amount, manual: true });
+      document.getElementById('pramodAmt').value = 0;
+      document.getElementById('pramodNote').value = '';
+      renderUdhariTab();
+      await persistManualUdhariToSheet();
+      showToast('उधारी रिकॉर्ड सुरक्षित हो गया ✓');
+    }
+
+    async function addBrotherEntry() {
+      const name = document.getElementById('broName').value.trim();
+      const date = document.getElementById('broDate').value || todayStr;
+      const type = document.getElementById('broType').value;
+      const amount = Number(document.getElementById('broAmt').value || 0);
+      const note = document.getElementById('broNote').value.trim() || '-';
+      if (!name || amount <= 0) {
+        showToast('कृपया भाई का नाम और रकम भरें', true);
+        return;
+      }
+      brothersLedger.unshift({ date, name, type, note, amount, manual: true });
+      document.getElementById('broAmt').value = 0;
+      document.getElementById('broNote').value = '';
+      renderUdhariTab();
+      await persistManualUdhariToSheet();
+      showToast(`${name} के खाते में एंट्री सेव हो गई ✓`);
     }
 
     async function deleteManualUdhari(ledgerType, idx) {
@@ -1839,56 +1989,18 @@
       }
       renderUdhariTab();
       await persistManualUdhariToSheet();
-      showToast('उधारी एंट्री हटा दी गई ✓');
-    }
-
-    async function addPramodEntry() {
-      const date = document.getElementById('pramodDate').value || todayStr;
-      const type = document.getElementById('pramodType').value;
-      const amount = Number(document.getElementById('pramodAmt').value || 0);
-      const note = document.getElementById('pramodNote').value.trim();
-      if (amount <= 0) {
-        showToast('कृपया रकम दर्ज करें', true);
-        return;
-      }
-      const entry = { date, type, amount, note: note || type, manual: true };
-      pramodLedger.unshift(entry);
-      document.getElementById('pramodAmt').value = 0;
-      document.getElementById('pramodNote').value = '';
-      renderUdhariTab();
-      await persistManualUdhariToSheet();
-      showToast('प्रमोद भैया उधारी खाता Google Sheet में सुरक्षित हो गया ✓');
-    }
-
-    async function addBrotherEntry() {
-      const name = document.getElementById('broName').value.trim();
-      const date = document.getElementById('broDate').value || todayStr;
-      const type = document.getElementById('broType').value;
-      const amount = Number(document.getElementById('broAmt').value || 0);
-      const note = document.getElementById('broNote').value.trim();
-
-      if (!name || amount <= 0) {
-        showToast('कृपया भाई का नाम और रकम दोनों लिखें', true);
-        return;
-      }
-      const entry = { name, date, type, amount, note: note || type, manual: true };
-      brothersLedger.unshift(entry);
-      document.getElementById('broAmt').value = 0;
-      document.getElementById('broNote').value = '';
-      renderUdhariTab();
-      await persistManualUdhariToSheet();
-      showToast(`${name} का उधारी खाता Google Sheet में सुरक्षित हो गया ✓`);
+      showToast('उधारी एंट्री हटा दी गई');
     }
 
     function renderUdhariTab() {
-      let pTaken = 0, pPaid = 0;
+      let pramodBal = 0;
       pramodLedger.forEach(p => {
-        if (p.type === 'उधार लिया') pTaken += p.amount;
-        else pPaid += p.amount;
+        pramodBal += (p.type === 'उधार लिया' ? p.amount : -p.amount);
       });
-      document.getElementById('pramodNetBalance').textContent = '₹' + (pTaken - pPaid).toLocaleString('en-IN');
+      document.getElementById('pramodNetBalance').textContent = '₹' + pramodBal.toLocaleString('en-IN');
+
       document.getElementById('pramodLedgerBody').innerHTML = pramodLedger.length === 0
-        ? '<tr><td colspan="5" class="p-3 text-center text-slate-400">कोई रिकॉर्ड नहीं है</td></tr>'
+        ? '<tr><td colspan="5" class="p-3 text-center text-slate-400">कोई उधारी रिकॉर्ड नहीं है</td></tr>'
         : pramodLedger.map((p, idx) => `
           <tr>
             <td class="p-2.5">${p.date}</td>
@@ -2190,12 +2302,26 @@
         const bankDiff = totalAccountedBank - netDisbursedByHira;
         const pBreak = parsePortalBreakup(r);
         const appr = parseHomeCashApproval(r);
+        const items = parseItemsFromRecord(r);
+        let phonePeTotal = 0;
+        items.forEach(it => { if (it.isPhonePe) phonePeTotal += Number(it.received || 0); });
+        const expectedWithComm = Math.round(r.withdrawal * 0.01);
+        const enteredWithComm = getEnteredWithdrawalCommission(items);
+        const isCommShort = r.withdrawal > 0 && enteredWithComm < expectedWithComm;
 
         return `
-        <tr class="hover:bg-slate-50">
+        <tr class="${isCommShort ? 'bg-rose-50/70 hover:bg-rose-50' : 'hover:bg-slate-50'}">
           <td class="p-3">
             <strong class="block text-slate-900">${r.date}</strong>
             <div class="text-[11px] text-blue-700 font-semibold">आय: ₹${r.otherIncome} | खर्च: ₹${r.expenseAmount}</div>
+            ${phonePeTotal > 0 ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">📱 PhonePe प्राप्त: ₹${phonePeTotal}</span>` : ''}
+          </td>
+          <td class="p-3 text-xs">
+            <div>बनना था (1%): <strong>₹${expectedWithComm}</strong></div>
+            <div>लिखा गया: <strong class="${isCommShort ? 'text-rose-700' : 'text-emerald-700'}">₹${enteredWithComm}</strong></div>
+            ${isCommShort
+              ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">⚠️ ₹${expectedWithComm - enteredWithComm} कम लिखा!</span>`
+              : `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">पूरा सही ✓</span>`}
           </td>
           <td class="p-3 text-xs space-y-1">
             <div>लाया: <strong>₹${r.cashBrought}</strong> | जमा: <strong>₹${r.cashReturned}</strong></div>
@@ -2232,9 +2358,12 @@
           <td class="p-3 text-center">
             <input type="checkbox" id="lk_${idx}" ${r.locked ? 'checked' : ''} class="w-4 h-4 accent-rose-600 cursor-pointer" />
           </td>
-          <td class="p-3">
-            <button onclick="saveReconcileRow(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+          <td class="p-3 flex items-center gap-1.5">
+            <button onclick="saveReconcileRow(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">
               सेव
+            </button>
+            <button onclick="deleteEntryRow(${idx})" title="गलत या डुप्लीकेट एंट्री हटाएं" class="bg-rose-600 hover:bg-rose-700 text-white px-2 py-1.5 rounded-lg text-xs font-bold">
+              🗑️
             </button>
           </td>
         </tr>`;
@@ -2248,9 +2377,9 @@
         time: new Date().toLocaleString('en-IN'),
         dateBranch: `${r.date} • ${r.branch}`,
         by: currentUser.name,
-        detail: `ओनर द्वारा घर कैश मंजूर: लाया ₹${r.cashBrought}, रात जमा ₹${r.cashReturned}`
+        detail: `ओनर द्वारा घर कैश मंजूर (लाया ₹${r.cashBrought}, रात जमा ₹${r.cashReturned})`
       });
-      showToast('घर का कैश Approve हो गया ✓');
+      showToast('घर कैश मंजूर हो गया ✓');
       await postToGoogleSheet({ action: 'SAVE_DAILY', record: r });
       renderAdminDashboard();
       renderFatherDashboard();
@@ -2268,6 +2397,33 @@
 
       renderAdminDashboard();
       renderFatherDashboard();
+    }
+
+    async function deleteEntryRow(idx) {
+      const target = dailyRecords[idx];
+      if (!target) return;
+
+      // Google Sheet में इसे DELETED चिह्नित करके भेजें ताकि रिफ्रेश करने पर भी वापस न आए
+      const deletedCopy = {
+        ...target,
+        expenseNote: String(target.expenseNote || '') + '|DELETED:YES'
+      };
+
+      auditLogs.unshift({
+        time: new Date().toLocaleString('en-IN'),
+        dateBranch: `${target.date} • ${target.branch}`,
+        by: currentUser.name,
+        detail: `ओनर द्वारा एंट्री डिलीट की गई (आय ₹${target.otherIncome}, निकासी ₹${target.withdrawal})`
+      });
+
+      dailyRecords.splice(idx, 1);
+      showToast(`${target.date} की एंट्री हटा दी गई ✓`);
+      await postToGoogleSheet({ action: 'SAVE_DAILY', record: deletedCopy });
+
+      rebuildUdhariFromRecords();
+      renderAdminDashboard();
+      renderFatherDashboard();
+      renderLogs();
     }
 
     async function saveMonthlyData() {
