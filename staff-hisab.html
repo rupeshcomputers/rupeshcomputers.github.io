@@ -113,26 +113,26 @@
         </div>
       </div>
 
-      <!-- SIMPLE NAVIGATION TABS -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+      <!-- SIMPLE NAVIGATION TABS (ROLE-SEPARATED) -->
+      <div id="roleNavBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
         <button id="tabBtnEntry" onclick="switchTab('entryTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
-          📝 आज का हिसाब (सुबह से शाम)
+          📝 हीरा का दैनिक हिसाब (पर्ची जैसा सरल फॉर्म)
         </button>
         <button id="tabBtnUdhari" onclick="switchTab('udhariTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
           📒 उधारी खाता (प्रमोद भैया व भाई लोग)
         </button>
         <button id="tabBtnFather" onclick="switchTab('fatherTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          📊 लाभ-हानि (पिता जी व्यू)
+          📊 पिता जी डैशबोर्ड (लाभ-हानि व घर कैश मंजूरी)
         </button>
         <button id="tabBtnAdmin" onclick="switchTab('adminTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          🛡️ रसीद व होल्डिंग मिलान (Owner)
+          🛡️ ओनर डैशबोर्ड (रसीद व होल्डिंग मिलान)
         </button>
         <button id="tabBtnLogs" onclick="switchTab('logsTab')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
           🕒 बदलाव लॉग
         </button>
       </div>
 
-      <!-- TAB 1: OPERATOR DAILY ENTRY (DIVIDED INTO 3 SIMPLE TIME STEPS) -->
+      <!-- TAB 1: OPERATOR DAILY ENTRY (EXACT PAPER SLIP STYLE STEP-BY-STEP FLOW) -->
       <div id="entryTab" class="hidden space-y-5">
 
         <!-- Date & Top Summary Bar -->
@@ -197,25 +197,26 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
-              <label class="block text-xs font-bold text-slate-800 mb-1">सुबह गल्ले में ओपनिंग कैश (₹)</label>
+              <label class="block text-xs font-bold text-slate-800 mb-1">1. पिछला कैश / सुबह गल्ले में ओपनिंग कैश (₹)</label>
               <input type="number" id="openingCash" value="0" oninput="recalcPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 text-base font-extrabold bg-white" />
               <p class="text-[11px] text-slate-500 mt-1">पिछली तारीख का बचा कैश अपने आप आता है</p>
             </div>
 
             <div class="bg-indigo-50/50 p-3.5 rounded-xl border border-indigo-200 space-y-2">
               <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-indigo-950">घर / अविनाश भैया / प्रमोद भैया से कैश आया (₹)</label>
+                <label class="text-xs font-bold text-indigo-950">2. कैश लाया / किसी से उधारी लाया (₹)</label>
                 <strong id="cashBroughtDisplay" class="text-sm font-extrabold text-indigo-700">कुल: ₹0</strong>
                 <input type="hidden" id="cashBrought" value="0" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <select id="cashSourcePerson" class="sm:col-span-5 px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                <select id="cashSourcePerson" onchange="toggleCustomSourceInput()" class="sm:col-span-5 px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
                   <option value="अविनाश भैया (दोपहर में दिया)">अविनाश भैया ने दिया</option>
                   <option value="घर से (पिता जी ने दिया)">घर से (पिता जी)</option>
                   <option value="घर से (माता जी / घर से)">घर से (माता जी)</option>
                   <option value="प्रमोद भैया से उधारी लिया">प्रमोद भैया से उधारी</option>
+                  <option value="अन्य व्यक्ति से उधारी लिया">अन्य किसी से उधारी लिया (नाम लिखें)</option>
                 </select>
-                <input type="text" id="cashSourceNote" placeholder="नोट (वैकल्पिक)" class="sm:col-span-3 px-2 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+                <input type="text" id="cashSourceNote" placeholder="व्यक्ति का नाम / नोट" class="sm:col-span-3 px-2 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
                 <input type="number" id="cashSourceAmt" value="0" placeholder="रकम" class="sm:col-span-2 px-2 py-2 rounded-lg border border-indigo-300 text-xs font-bold bg-white" />
                 <button type="button" onclick="addCashSource()" class="sm:col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg text-xs">
                   + जोड़ें
@@ -223,6 +224,12 @@
               </div>
               <div id="cashSourcesList" class="text-xs space-y-1"></div>
             </div>
+          </div>
+
+          <!-- PAPER SLIP STEP A SUMMARY: पिछला + लाया = कुल नकद -->
+          <div class="bg-slate-900 text-white rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <span><strong>पर्ची हिसाब (स्टेप 1):</strong> पिछला (<span id="slipOpening">₹0</span>) + लाया/उधारी (<span id="slipBrought">₹0</span>)</span>
+            <span class="text-amber-300 font-extrabold text-base">= कुल नकद: <span id="slipTotalCash">₹0</span></span>
           </div>
         </div>
 
@@ -353,6 +360,38 @@
             <input type="hidden" id="withdrawal" value="0" />
           </div>
 
+          <!-- LIVE PAPER SLIP CALCULATION CARD (हूबहू हीरा की कागज़ की पर्ची जैसा लाइव हिसाब) -->
+          <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-700 space-y-2 text-xs sm:text-sm font-mono">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+              <span class="font-sans font-extrabold text-amber-300 text-sm">🧾 हीरा की पर्ची जैसा लाइव हिसाब (Live Paper-Slip Calculation)</span>
+              <span class="font-sans text-[11px] text-slate-400">अपने आप जुड़ता-घटता है</span>
+            </div>
+            <div class="flex justify-between">
+              <span>1. कुल नकद (पिछला ₹<span id="pSlipOpen">0</span> + लाया ₹<span id="pSlipBrought">0</span> + जमा ₹<span id="pSlipDep">0</span>)</span>
+              <strong class="text-white">= ₹<span id="pSlipGrossCash">0</span></strong>
+            </div>
+            <div class="flex justify-between text-rose-300">
+              <span>2. कुल निकासी घटाया (SBI + CRGB + DigiPay)</span>
+              <strong>− ₹<span id="pSlipWith">0</span></strong>
+            </div>
+            <div class="flex justify-between border-t border-slate-700 pt-1.5 text-amber-200">
+              <span>3. निकासी के बाद शेष बचा</span>
+              <strong>= ₹<span id="pSlipAfterWith">0</span></strong>
+            </div>
+            <div class="flex justify-between text-emerald-300">
+              <span>4. दुकान की कमाई जोड़ा (PAN / प्रिंट / फॉर्म आदि)</span>
+              <strong>+ ₹<span id="pSlipShopInc">0</span></strong>
+            </div>
+            <div class="flex justify-between text-rose-300">
+              <span>5. दुकान खर्च व उधार दिया / घर जमा घटाया</span>
+              <strong>− ₹<span id="pSlipAllOut">0</span></strong>
+            </div>
+            <div class="flex justify-between border-t-2 border-amber-400 pt-2 text-base font-extrabold text-amber-300">
+              <span class="font-sans">6. अंतिम शेष (गल्ले में बचना चाहिए)</span>
+              <span>= ₹<span id="pSlipFinal">0</span></span>
+            </div>
+          </div>
+
           <!-- Final Drawer Count -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 items-end">
             <div>
@@ -437,7 +476,7 @@
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h3 class="text-base font-extrabold text-slate-900">1. प्रमोद भैया उधारी खाता (हमें वापस करना है)</h3>
+                <h3 class="text-base font-extrabold text-slate-900">1. बाहर से ली गई उधारी (प्रमोद भैया व अन्य व्यक्ति)</h3>
                 <p class="text-xs text-slate-500">लिया गया उधार और वापस की गई रकम</p>
               </div>
               <div class="text-right">
@@ -1147,8 +1186,7 @@
         btnFather.classList.remove('hidden');
         switchTab('fatherTab');
       } else if (currentUser.role === 'ADMIN') {
-        [btnFather, btnAdmin, btnEntry, btnUdhari, btnLogs].forEach(b => b.classList.remove('hidden'));
-        renderQuickShortcuts();
+        [btnAdmin, btnFather, btnLogs].forEach(b => b.classList.remove('hidden'));
         switchTab('adminTab');
       }
     }
@@ -1355,18 +1393,31 @@
       return { pramod: [], brothers: [] };
     }
 
-    function attachManualUdhariToNote(note) {
-      const base = (note || '').split('|UDHARI:')[0];
+    function attachManualUdhariToNote(baseNote) {
+      const cleanBase = String(baseNote || '').split('|UDHARI:')[0];
       const manualP = pramodLedger.filter(x => x.manual);
       const manualB = brothersLedger.filter(x => x.manual);
-      if (manualP.length === 0 && manualB.length === 0) return base;
-      return `${base}|UDHARI:${JSON.stringify({ pramod: manualP, brothers: manualB })}`;
+      if (manualP.length === 0 && manualB.length === 0) return cleanBase;
+      return `${cleanBase}|UDHARI:${JSON.stringify({ pramod: manualP, brothers: manualB })}`;
     }
 
-    function updateApprovalTagInNote(note, approvalObj) {
-      const udhariPart = (note || '').includes('|UDHARI:') ? '|UDHARI:' + note.split('|UDHARI:')[1] : '';
-      const baseNote = (note || '').split('|APPROVAL:')[0];
-      return `${baseNote}|APPROVAL:${JSON.stringify(approvalObj)}${udhariPart}`;
+    function updateApprovalTagInNote(noteStr, approvalObj) {
+      const clean = String(noteStr || '');
+      const udhariPart = clean.includes('|UDHARI:') ? '|UDHARI:' + clean.split('|UDHARI:')[1] : '';
+      const beforeUdhari = clean.split('|UDHARI:')[0];
+      const baseWithoutApproval = beforeUdhari.includes('|APPROVAL:') ? beforeUdhari.split('|APPROVAL:')[0] : beforeUdhari;
+      return `${baseWithoutApproval}|APPROVAL:${JSON.stringify(approvalObj)}${udhariPart}`;
+    }
+
+    function toggleCustomSourceInput() {
+      const sel = document.getElementById('cashSourcePerson').value;
+      const noteInput = document.getElementById('cashSourceNote');
+      if (sel.includes('अन्य व्यक्ति')) {
+        noteInput.placeholder = 'जिससे उधारी लिया उसका नाम लिखें *';
+        noteInput.focus();
+      } else {
+        noteInput.placeholder = 'व्यक्ति का नाम / नोट';
+      }
     }
 
     function addCashSource() {
@@ -1377,7 +1428,12 @@
         showToast('कृपया लाई गई रकम (₹) दर्ज करें', true);
         return;
       }
-      currentCashSources.push({ person, note, amount });
+      if (person.includes('अन्य व्यक्ति') && !note) {
+        showToast('कृपया जिससे उधारी लिया उसका नाम लिखें', true);
+        return;
+      }
+      const displayPerson = person.includes('अन्य व्यक्ति') ? `${note} से उधारी लिया` : person;
+      currentCashSources.push({ person: displayPerson, note: person.includes('अन्य व्यक्ति') ? '' : note, amount });
       document.getElementById('cashSourceNote').value = '';
       document.getElementById('cashSourceAmt').value = 0;
       renderCashSources();
@@ -1536,8 +1592,26 @@
         if (item.type !== 'Operator Advance') shopExp += item.cost;
       });
 
-      const expected = (opening + brought + deposit + otherInc) - (withdrawal + shopExp + returned);
+      const grossCash = opening + brought + deposit;
+      const afterWith = grossCash - withdrawal;
+      const allOut = shopExp + returned;
+      const expected = afterWith + otherInc - allOut;
       const diff = actual - expected;
+
+      // Update Paper Slip Live Breakdown
+      document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
+      document.getElementById('slipBrought').textContent = '₹' + brought.toLocaleString('en-IN');
+      document.getElementById('slipTotalCash').textContent = '₹' + (opening + brought).toLocaleString('en-IN');
+
+      document.getElementById('pSlipOpen').textContent = opening.toLocaleString('en-IN');
+      document.getElementById('pSlipBrought').textContent = brought.toLocaleString('en-IN');
+      document.getElementById('pSlipDep').textContent = deposit.toLocaleString('en-IN');
+      document.getElementById('pSlipGrossCash').textContent = grossCash.toLocaleString('en-IN');
+      document.getElementById('pSlipWith').textContent = withdrawal.toLocaleString('en-IN');
+      document.getElementById('pSlipAfterWith').textContent = afterWith.toLocaleString('en-IN');
+      document.getElementById('pSlipShopInc').textContent = otherInc.toLocaleString('en-IN');
+      document.getElementById('pSlipAllOut').textContent = allOut.toLocaleString('en-IN');
+      document.getElementById('pSlipFinal').textContent = expected.toLocaleString('en-IN');
 
       document.getElementById('previewExpected').textContent = '₹' + expected.toLocaleString('en-IN');
       const diffEl = document.getElementById('previewDiff');
@@ -1632,8 +1706,8 @@
 
         const srcs = parseSourcesFromRecord(r);
         srcs.forEach(s => {
-          if (s.person.includes('प्रमोद भैया')) {
-            autoPramod.push({ date: r.date, type: 'उधार लिया', note: s.note || 'दुकान कैश हेतु लिया', amount: s.amount });
+          if (s.person.includes('उधारी')) {
+            autoPramod.push({ date: r.date, type: 'उधार लिया', note: `${s.person}${s.note ? ' (' + s.note + ')' : ''}`, amount: s.amount });
           }
         });
 
