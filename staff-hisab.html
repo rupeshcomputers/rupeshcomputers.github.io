@@ -814,7 +814,13 @@
               <h2 class="text-lg font-bold text-slate-900">ओनर कंट्रोल (अविनाश भैया): आय, उधारी, होल्डिंग व मासिक सैलरी</h2>
               <p class="text-xs text-slate-500">हीरा द्वारा बांटे गए कैश और आपके खाते में आए सेटलमेंट का मिलान करें</p>
             </div>
-            <input type="month" id="monthFilter" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-xl border-2 border-amber-400">
+                <label for="openingHoldingInput" class="text-xs font-extrabold text-amber-950">कल की ओपनिंग होल्डिंग (₹):</label>
+                <input type="number" id="openingHoldingInput" value="0" onchange="saveOpeningHolding()" placeholder="10000" class="w-28 px-2.5 py-1 rounded-lg border border-amber-500 text-sm font-black text-amber-950 bg-white" />
+              </div>
+              <input type="month" id="monthFilter" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-6">
@@ -888,11 +894,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-extrabold text-indigo-950">🏦 कंपनी से खाते में आया पैसा (दिन में 1 से 4 बार सेटलमेंट / होल्डिंग एंट्री)</h3>
-                <p class="text-xs text-slate-600">पिछली बकाया होल्डिंग (1 तारीख से पहले की) भरें और जिस तारीख की निकासी का पैसा आया हो उसे जोड़ें।</p>
-              </div>
-              <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-amber-300">
-                <label class="text-xs font-extrabold text-amber-950">पिछली बकाया होल्डिंग (₹):</label>
-                <input type="number" id="openingHoldingInput" value="0" onchange="saveOpeningHolding()" class="w-24 px-2 py-1 rounded-lg border border-amber-400 text-xs font-black text-amber-950 bg-amber-50" />
+                <p class="text-xs text-slate-600">एक ही दिन में जितनी बार कंपनी से पैसा आए (जैसे 33,400 + 300 + 100), तारीख चुनकर जोड़ते जाएं—कुल सेटलमेंट में जुड़ता जाएगा।</p>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
@@ -1307,7 +1309,8 @@
             if (mKey) {
               monthlySettings[mKey] = {
                 commission: Number(r[2] || 0),
-                fixedExp: Number(r[3] || 0) + Number(r[4] || 0),
+                fixedExp: Number(r[3] || 0),
+                openingHolding: Number(r[4] || 0),
                 salary: Number(r[5] || 280)
               };
             }
@@ -2574,7 +2577,7 @@
     function renderAdminDashboard() {
       const m = document.getElementById('monthFilter').value || currentMonthStr;
       const st = calculateMonthStats(m);
-      const mSet = monthlySettings[m] || { commission: 0, salary: 0, fixedExp: 0 };
+      const mSet = monthlySettings[m] || { commission: 0, salary: 0, fixedExp: 0, openingHolding: 0 };
 
       document.getElementById('mComm').value = mSet.commission;
       document.getElementById('mFixedExp').value = mSet.fixedExp;
@@ -2619,20 +2622,24 @@
       const openHoldInp = document.getElementById('openingHoldingInput');
       if (openHoldInp) openHoldInp.value = openHoldVal;
 
-      let totalPeriodDisbursed = 0;
-      let totalPeriodSettled = 0;
-      dailyRecords.forEach(r => {
-        totalPeriodDisbursed += Math.max(0, r.withdrawal - r.deposit);
-        totalPeriodSettled += Number(r.settlementReceived || 0);
+      // तारीख के बढ़ते क्रम में कुल चलित (Cumulative) होल्डिंग: ओपनिंग होल्डिंग + बांटा - कंपनी से आया
+      const ascRecords = [...dailyRecords].sort((a, b) => a.date.localeCompare(b.date));
+      let runningHolding = openHoldVal;
+      const cumulativeHoldMap = {};
+      ascRecords.forEach(r => {
+        const netDisb = Math.max(0, r.withdrawal - r.deposit);
+        runningHolding = Math.max(0, runningHolding + netDisb - Number(r.settlementReceived || 0));
+        cumulativeHoldMap[r.id || `${r.date}_${r.branch}`] = runningHolding;
       });
-      const grandHoldingPending = Math.max(0, openHoldVal + totalPeriodDisbursed - totalPeriodSettled);
-      document.getElementById('kHold').textContent = '₹' + grandHoldingPending.toLocaleString('en-IN');
+      document.getElementById('kHold').textContent = '₹' + runningHolding.toLocaleString('en-IN');
 
       const tbody = document.getElementById('adminEntriesBody');
       tbody.innerHTML = dailyRecords.map((r, idx) => {
         const netDisbursedByHira = r.withdrawal - r.deposit;
-        const autoHoldingCalc = Math.max(0, netDisbursedByHira - r.settlementReceived);
-        const displayHolding = r.settlementReceived > 0 || r.holdingPending > 0 ? r.holdingPending : autoHoldingCalc;
+        const rowKey = r.id || `${r.date}_${r.branch}`;
+        const displayHolding = cumulativeHoldMap[rowKey] !== undefined
+          ? cumulativeHoldMap[rowKey]
+          : Math.max(0, openHoldVal + netDisbursedByHira - r.settlementReceived);
         const isSlipChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'SlipOnly';
         const isHoldChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'HoldingOnly';
         const pBreak = parsePortalBreakup(r);
@@ -2687,25 +2694,29 @@
           <td class="p-2.5">
             <input type="number" id="hold_${idx}" value="${displayHolding}" class="w-24 px-2 py-1.5 rounded-lg border border-amber-400 bg-amber-50 text-xs font-extrabold text-amber-950" />
             <span id="holdHint_${idx}" class="block text-[10px] font-bold mt-0.5 ${displayHolding === 0 ? 'text-emerald-700' : 'text-amber-800'}">
-              ${displayHolding === 0 ? 'होल्डिंग क्लियर ✓' : 'होल्डिंग बाकी'}
+              ${displayHolding === 0 ? 'होल्डिंग क्लियर ✓' : 'कुल होल्डिंग बाकी'}
             </span>
           </td>
           <td class="p-2.5 text-center">
             <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
-              <input type="checkbox" id="chkSlip_${idx}" onchange="syncAdminRowChecks(${idx})" ${isSlipChecked ? 'checked' : ''} class="w-4 h-4 accent-blue-600 cursor-pointer" />
-              <span class="text-[10px] font-bold text-slate-600">पर्ची</span>
+              <input type="checkbox" id="chkSlip_${idx}" onchange="onSlipVerifyChange(${idx})" ${isSlipChecked ? 'checked' : ''} class="w-4 h-4 accent-blue-600 cursor-pointer" />
+              <span class="text-[10px] font-extrabold ${isSlipChecked ? 'text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full' : 'text-slate-600'}">
+                ${isSlipChecked ? '✅ वेरीफाइड' : 'पर्ची'}
+              </span>
             </label>
           </td>
           <td class="p-2.5 text-center">
             <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
-              <input type="checkbox" id="chkHold_${idx}" onchange="syncAdminRowChecks(${idx})" ${isHoldChecked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-              <span class="text-[10px] font-bold text-slate-600">होल्डिंग</span>
+              <input type="checkbox" id="chkHold_${idx}" onchange="onHoldingVerifyChange(${idx})" ${isHoldChecked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="text-[10px] font-extrabold ${isHoldChecked ? 'text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full' : 'text-slate-600'}">
+                ${isHoldChecked ? '✅ कन्फर्म' : 'होल्डिंग'}
+              </span>
             </label>
           </td>
           <td class="p-2.5 text-center">
             <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
-              <input type="checkbox" id="lk_${idx}" ${r.locked ? 'checked' : ''} class="w-4 h-4 accent-rose-600 cursor-pointer" />
-              <span class="text-[10px] font-bold text-rose-700">Lock</span>
+              <input type="checkbox" id="lk_${idx}" onchange="saveReconcileRow(${idx})" ${r.locked ? 'checked' : ''} class="w-4 h-4 accent-rose-600 cursor-pointer" />
+              <span class="text-[10px] font-bold text-rose-700">${r.locked ? '🔒 लॉक' : 'Lock'}</span>
             </label>
           </td>
         </tr>`;
@@ -2713,25 +2724,40 @@
     }
 
     function autoCalcRowHolding(idx, netDisbursed) {
+      const openHold = getOpeningHolding();
       const settlementVal = Number(document.getElementById('set_' + idx).value || 0);
-      const holdingVal = Math.max(0, netDisbursed - settlementVal);
+      const holdingVal = Math.max(0, openHold + netDisbursed - settlementVal);
       document.getElementById('hold_' + idx).value = holdingVal;
       const hintEl = document.getElementById('holdHint_' + idx);
       if (hintEl) {
-        hintEl.textContent = holdingVal === 0 ? 'होल्डिंग क्लियर ✓' : 'होल्डिंग बाकी';
+        hintEl.textContent = holdingVal === 0 ? 'होल्डिंग क्लियर ✓' : 'कुल होल्डिंग बाकी';
         hintEl.className = `block text-[10px] font-bold mt-0.5 ${holdingVal === 0 ? 'text-emerald-700' : 'text-amber-800'}`;
       }
     }
 
-    function syncAdminRowChecks(idx) {
+    async function onSlipVerifyChange(idx) {
+      const slipDone = document.getElementById('chkSlip_' + idx).checked;
+      if (slipDone) {
+        document.getElementById('lk_' + idx).checked = true;
+      }
+      await saveReconcileRow(idx);
+      if (slipDone) showToast('✅ पर्ची वेरीफाई व लॉक कन्फर्म हो गई — अब बार-बार मिलाने की ज़रूरत नहीं!');
+    }
+
+    async function onHoldingVerifyChange(idx) {
       const slipDone = document.getElementById('chkSlip_' + idx).checked;
       const holdDone = document.getElementById('chkHold_' + idx).checked;
       if (slipDone && holdDone) {
         document.getElementById('lk_' + idx).checked = true;
       }
+      await saveReconcileRow(idx);
+      if (holdDone) showToast('✅ होल्डिंग कन्फर्म होकर सेव हो गई!');
     }
 
     function getOpeningHolding() {
+      const m = (document.getElementById('monthFilter') && document.getElementById('monthFilter').value) || currentMonthStr;
+      const mSet = monthlySettings[m];
+      if (mSet && mSet.openingHolding > 0) return Number(mSet.openingHolding);
       try {
         return Number(localStorage.getItem('rc_dokra_opening_holding') || 0);
       } catch (e) {
@@ -2739,11 +2765,22 @@
       }
     }
 
-    function saveOpeningHolding() {
+    async function saveOpeningHolding() {
+      const m = document.getElementById('monthFilter').value || currentMonthStr;
+      const br = document.getElementById('mBranch').value || 'दोकड़ा';
       const val = Number(document.getElementById('openingHoldingInput').value || 0);
       localStorage.setItem('rc_dokra_opening_holding', String(val));
+
+      const st = calculateMonthStats(m);
+      const prev = monthlySettings[m] || { commission: 0, fixedExp: 0, salary: st.netPayableSalary };
+      monthlySettings[m] = { ...prev, openingHolding: val };
+
       renderAdminDashboard();
-      showToast(`पिछली बकाया होल्डिंग ₹${val.toLocaleString('en-IN')} सेव हो गई ✓`);
+      showToast(`कल की ओपनिंग होल्डिंग ₹${val.toLocaleString('en-IN')} सेव हो गई ✓`);
+      await postToGoogleSheet({
+        action: 'SAVE_MONTHLY',
+        monthly: { monthKey: m, branch: br, commission: monthlySettings[m].commission, fixedExp: monthlySettings[m].fixedExp, openingHolding: val, salary: monthlySettings[m].salary || st.netPayableSalary }
+      });
     }
 
     async function addCompanyMultiSettlement() {
@@ -2854,18 +2891,19 @@
       const m = document.getElementById('monthFilter').value || currentMonthStr;
       const br = document.getElementById('mBranch').value;
       const st = calculateMonthStats(m);
-      const prev = monthlySettings[m] || { commission: 0, fixedExp: 0 };
+      const prev = monthlySettings[m] || { commission: 0, fixedExp: 0, openingHolding: getOpeningHolding() };
 
       monthlySettings[m] = {
         commission: Number(document.getElementById('mComm').value || prev.commission || 0),
         fixedExp: Number(document.getElementById('mFixedExp').value || prev.fixedExp || 0),
+        openingHolding: getOpeningHolding(),
         salary: st.netPayableSalary
       };
 
       showToast(`हीरा की मासिक सैलरी ₹${st.netPayableSalary} कन्फर्म हो रही है...`);
       await postToGoogleSheet({
         action: 'SAVE_MONTHLY',
-        monthly: { monthKey: m, branch: br, commission: monthlySettings[m].commission, fixedExp: monthlySettings[m].fixedExp, salary: monthlySettings[m].salary }
+        monthly: { monthKey: m, branch: br, commission: monthlySettings[m].commission, fixedExp: monthlySettings[m].fixedExp, openingHolding: monthlySettings[m].openingHolding, salary: monthlySettings[m].salary }
       });
 
       renderAdminDashboard();
@@ -2880,13 +2918,14 @@
       monthlySettings[m] = {
         commission: Number(document.getElementById('mComm').value || 0),
         salary: st.netPayableSalary,
-        fixedExp: Number(document.getElementById('mFixedExp').value || 0)
+        fixedExp: Number(document.getElementById('mFixedExp').value || 0),
+        openingHolding: getOpeningHolding()
       };
 
       showToast('मासिक डेटा सेव हो रहा है...');
       await postToGoogleSheet({
         action: 'SAVE_MONTHLY',
-        monthly: { monthKey: m, branch: br, commission: monthlySettings[m].commission, fixedExp: monthlySettings[m].fixedExp, salary: monthlySettings[m].salary }
+        monthly: { monthKey: m, branch: br, commission: monthlySettings[m].commission, fixedExp: monthlySettings[m].fixedExp, openingHolding: monthlySettings[m].openingHolding, salary: monthlySettings[m].salary }
       });
 
       renderAdminDashboard();
