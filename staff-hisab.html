@@ -212,10 +212,10 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <select id="cashSourcePerson" onchange="toggleCustomSourceInput()" class="sm:col-span-5 px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                  <option value="घर से (रूपेश भैया ने दिया)">घर से (रूपेश भैया ने दिया)</option>
                   <option value="घर से (अविनाश भैया ने दिया)">घर से (अविनाश भैया ने दिया)</option>
-                  <option value="अविनाश भैया (दोपहर में दिया)">अविनाश भैया ने दिया</option>
-                  <option value="घर से (पिता जी ने दिया)">घर से (पिता जी)</option>
-                  <option value="घर से (माता जी ने दिया)">घर से (माता जी)</option>
+                  <option value="घर से (पिता जी ने दिया)">घर से (पिता जी ने दिया)</option>
+                  <option value="घर से (माता जी ने दिया)">घर से (माता जी ने दिया)</option>
                   <option value="प्रमोद भैया से उधारी लिया">प्रमोद भैया से उधारी (कम पड़ने पर)</option>
                   <option value="अन्य व्यक्ति से उधारी लिया">अन्य किसी से उधारी लिया (नाम लिखें)</option>
                 </select>
@@ -883,7 +883,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-extrabold text-indigo-950">🏦 कंपनी से खाते में आया पैसा (दिन में 1 से 4 बार सेटलमेंट / होल्डिंग एंट्री)</h3>
-                <p class="text-xs text-slate-600">जिस तारीख की निकासी का पैसा आया हो उसे चुनकर रकम जोड़ें—कुल सेटलमेंट में अपने आप जुड़ जाएगा।</p>
+                <p class="text-xs text-slate-600">पिछली बकाया होल्डिंग (1 तारीख से पहले की) भरें और जिस तारीख को पैसा आया हो उसे जोड़ें।</p>
+              </div>
+              <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-amber-300">
+                <label class="text-xs font-extrabold text-amber-950">पिछली बकाया होल्डिंग (₹):</label>
+                <input type="number" id="openingHoldingInput" value="0" onchange="saveOpeningHolding()" class="w-24 px-2 py-1 rounded-lg border border-amber-400 text-xs font-black text-amber-950 bg-amber-50" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
@@ -2606,6 +2610,19 @@
       const kBroEl = document.getElementById('kBrothersDue');
       if (kBroEl) kBroEl.textContent = '₹' + broNetBal.toLocaleString('en-IN');
 
+      const openHoldVal = getOpeningHolding();
+      const openHoldInp = document.getElementById('openingHoldingInput');
+      if (openHoldInp) openHoldInp.value = openHoldVal;
+
+      let totalPeriodDisbursed = 0;
+      let totalPeriodSettled = 0;
+      dailyRecords.forEach(r => {
+        totalPeriodDisbursed += Math.max(0, r.withdrawal - r.deposit);
+        totalPeriodSettled += Number(r.settlementReceived || 0);
+      });
+      const grandHoldingPending = Math.max(0, openHoldVal + totalPeriodDisbursed - totalPeriodSettled);
+      document.getElementById('kHold').textContent = '₹' + grandHoldingPending.toLocaleString('en-IN');
+
       const tbody = document.getElementById('adminEntriesBody');
       tbody.innerHTML = dailyRecords.map((r, idx) => {
         const netDisbursedByHira = r.withdrawal - r.deposit;
@@ -2707,6 +2724,21 @@
       if (slipDone && holdDone) {
         document.getElementById('lk_' + idx).checked = true;
       }
+    }
+
+    function getOpeningHolding() {
+      try {
+        return Number(localStorage.getItem('rc_dokra_opening_holding') || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveOpeningHolding() {
+      const val = Number(document.getElementById('openingHoldingInput').value || 0);
+      localStorage.setItem('rc_dokra_opening_holding', String(val));
+      renderAdminDashboard();
+      showToast(`पिछली बकाया होल्डिंग ₹${val.toLocaleString('en-IN')} सेव हो गई ✓`);
     }
 
     async function addCompanyMultiSettlement() {
