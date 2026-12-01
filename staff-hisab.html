@@ -337,7 +337,12 @@
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">चरण 3 • शाम को दुकान बंद करते समय</span>
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900">बैंक पोर्टल निकासी-जमा व गल्ले का अंतिम कैश मिलान</h3>
-          <!-- Portal Withdrawals & Deposits -->
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">
+              कुल पोर्टल निकासी: <span id="totalWithdrawalBadge">₹0</span>
+            </span>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <div>
               <label class="block text-xs font-bold text-rose-700 mb-1">1. SBI निकासी (₹)</label>
@@ -883,7 +888,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-extrabold text-indigo-950">🏦 कंपनी से खाते में आया पैसा (दिन में 1 से 4 बार सेटलमेंट / होल्डिंग एंट्री)</h3>
-                <p class="text-xs text-slate-600">पिछली बकाया होल्डिंग (1 तारीख से पहले की) भरें और जिस तारीख को पैसा आया हो उसे जोड़ें।</p>
+                <p class="text-xs text-slate-600">पिछली बकाया होल्डिंग (1 तारीख से पहले की) भरें और जिस तारीख की निकासी का पैसा आया हो उसे जोड़ें।</p>
               </div>
               <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-amber-300">
                 <label class="text-xs font-extrabold text-amber-950">पिछली बकाया होल्डिंग (₹):</label>
@@ -1186,8 +1191,8 @@
         `CRGB निकासी = ₹${crgb}`,
         `SBI निकासी  = ₹${sbi}`,
         `DigiPay निकासी = ₹${digi}`,
-        `*कुल पोर्टल निकासी = ₹${totalW}*`,
-        ownFtCash > 0 ? `*SBI फंड ट्रांसफर (अपने खाते में → कैश दिया) = ₹${ownFtCash}* (होल्डिंग में नहीं जुड़ेगा)` : '',
+        `*कुल निकासी = ₹${totalW}*`,
+        ownFtCash > 0 ? `*SBI फंड ट्रांसफर (अपने खाते में → कैश दिया) = ₹${ownFtCash}* (होल्डिंग से बाहर)` : '',
         manualWComm > 0 ? `*निकासी कमीशन लिया = ₹${manualWComm}*` : '',
         `==============================`,
         `=> ₹${opening} (पिछला) + ₹${brought} (लाया) + ₹${dep} (जमा) = ₹${opening + brought + dep} (कुल नकद)`,
@@ -1196,7 +1201,7 @@
         `= *₹${afterWith} (शेष बचा)*`,
         `------------------------------`,
         `*दुकान के काम (कुल ₹${inc + manualWComm} | नकद ₹${inc + manualWComm - phonePeTotal} | PhonePe ₹${phonePeTotal}):*`,
-        manualWComm > 0 ? `   + ₹${manualWComm} (निकासी कमीशन)` : '',
+        `${workLines}`,
         `*खर्च / उधार दिया / कैश भुगतान (गल्ले से नकद गया):*`,
         ownFtCash > 0 ? `   - ₹${ownFtCash} (SBI फंड ट्रांसफर अपने खाते में — ग्राहक को कैश दिया)` : '',
         `${expLines}`,
