@@ -728,16 +728,22 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="text-xs font-semibold text-slate-500">1. कुल काउंटर आय</span>
+            <div onclick="toggleFatherMonthlyDetail('INCOME')" title="क्लिक करके पूरे महीने की आय का विवरण देखें" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500">1. कुल काउंटर आय</span>
+                <span class="text-[11px] font-bold text-blue-700">विवरण देखें ▼</span>
+              </div>
               <strong id="fCounterInc" class="block text-2xl font-extrabold text-blue-700 mt-1">₹0</strong>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-xs font-semibold text-slate-500">2. SBI Kiosk कमीशन</span>
               <strong id="fKioskComm" class="block text-2xl font-extrabold text-indigo-700 mt-1">₹0</strong>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="text-xs font-semibold text-slate-500">3. कुल दुकान व मासिक खर्च</span>
+            <div onclick="toggleFatherMonthlyDetail('EXPENSE')" title="क्लिक करके पूरे महीने के खर्च का विवरण देखें" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200 hover:border-rose-300 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500">3. कुल दुकान व मासिक खर्च</span>
+                <span class="text-[11px] font-bold text-rose-700">विवरण देखें ▼</span>
+              </div>
               <strong id="fTotalExp" class="block text-2xl font-extrabold text-rose-600 mt-1">₹0</strong>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
@@ -745,6 +751,17 @@
               <strong id="fStaffSal" class="block text-2xl font-extrabold text-amber-700 mt-1">₹0</strong>
               <span id="fSalNote" class="text-[11px] text-slate-500"></span>
             </div>
+          </div>
+
+          <!-- FATHER MONTHLY INCOME / EXPENSE EXPANDABLE DETAIL BOX -->
+          <div id="fatherMonthlyDetailBox" class="hidden rounded-2xl border-2 border-slate-300 bg-slate-50 p-4 sm:p-5 mb-6 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 id="fatherMonthlyDetailTitle" class="text-sm sm:text-base font-extrabold text-slate-900">पूरे महीने का विवरण</h3>
+              <button type="button" onclick="document.getElementById('fatherMonthlyDetailBox').classList.add('hidden')" class="text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1 rounded-lg">
+                बंद करें ✕
+              </button>
+            </div>
+            <div id="fatherMonthlyDetailList" class="overflow-x-auto rounded-xl border border-slate-200 bg-white"></div>
           </div>
 
           <!-- FATHER DAILY PROFIT/SAVING VISUAL BAR CHART -->
@@ -787,7 +804,7 @@
             </div>
           </div>
 
-          <h3 class="text-base font-bold text-slate-800 mb-3">तारीखवार दैनिक आय और खर्च</h3>
+          <h3 class="text-base font-bold text-slate-800 mb-3">तारीखवार दैनिक आय और खर्च (किसी भी दिन पर क्लिक करके पूरा हिसाब देखें)</h3>
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
@@ -797,7 +814,7 @@
                   <th class="p-3">काउंटर आय (₹)</th>
                   <th class="p-3">दुकान खर्च (₹)</th>
                   <th class="p-3">दैनिक बचत (₹)</th>
-                  <th class="p-3">कैश मिलान</th>
+                  <th class="p-3">पूरा विवरण</th>
                 </tr>
               </thead>
               <tbody id="fatherDailyTable" class="divide-y divide-slate-200"></tbody>
@@ -2464,34 +2481,164 @@
       }
 
       const tbody = document.getElementById('fatherDailyTable');
-      tbody.innerHTML = st.filtered.map(r => {
+      tbody.innerHTML = st.filtered.map((r, rIdx) => {
         const items = parseItemsFromRecord(r);
+        const pBreak = parsePortalBreakup(r);
+        const manualWComm = Number(pBreak.wComm || 0);
         let exp = 0;
-        if (items.length > 0) {
-          items.forEach(it => { if (!isUdhariExpenseItem(it)) exp += it.cost; });
-        } else if (r.expenseCategory !== 'Operator Advance') {
-          exp = r.expenseAmount;
+        const incRows = [];
+        const expRows = [];
+
+        if (manualWComm > 0) {
+          incRows.push({ title: 'निकासी कमीशन (AEPS/Kiosk)', amt: manualWComm, tag: 'नकद' });
         }
+
+        if (items.length > 0) {
+          items.forEach(it => {
+            if (it.received > 0) {
+              incRows.push({ title: it.title, amt: it.received, tag: it.isPhonePe ? '📱 PhonePe' : 'नकद' });
+            }
+            if (!isUdhariExpenseItem(it) && it.cost > 0) {
+              exp += it.cost;
+              expRows.push({ title: it.title, amt: it.cost, tag: it.received > 0 ? 'पोर्टल फीस' : 'दुकान खर्च' });
+            }
+          });
+        } else {
+          if (r.otherIncome > manualWComm) {
+            incRows.push({ title: 'काउंटर आय', amt: r.otherIncome - manualWComm, tag: 'नकद' });
+          }
+          if (r.expenseCategory !== 'Operator Advance' && r.expenseAmount > 0) {
+            exp = r.expenseAmount;
+            expRows.push({ title: r.expenseNote || 'दुकान खर्च', amt: r.expenseAmount, tag: 'दुकान खर्च' });
+          }
+        }
+
         const save = r.otherIncome - exp;
         const att = parseAttendanceFromRecord(r);
         const attText = att === 'P' ? 'उपस्थित (₹280)' : (att === 'H' ? 'आधा दिन (₹140)' : 'छुट्टी (₹0)');
+        const detailRowId = `fDayDetail_${rIdx}`;
+
         return `
-          <tr class="hover:bg-slate-50">
+          <tr onclick="toggleFatherDayRow('${detailRowId}')" class="cursor-pointer hover:bg-blue-50/50 transition">
             <td class="p-3 font-semibold">${r.date} <span class="block text-[11px] text-indigo-700">${attText}</span></td>
             <td class="p-3">${r.branch}</td>
-            <td class="p-3 font-bold text-blue-700">₹${r.otherIncome}</td>
-            <td class="p-3 text-rose-600">₹${exp}</td>
-            <td class="p-3 font-extrabold ${save >= 0 ? 'text-emerald-700' : 'text-rose-700'}">₹${save}</td>
+            <td class="p-3 font-bold text-blue-700">₹${r.otherIncome.toLocaleString('en-IN')}</td>
+            <td class="p-3 font-bold text-rose-600">₹${exp.toLocaleString('en-IN')}</td>
+            <td class="p-3 font-extrabold ${save >= 0 ? 'text-emerald-700' : 'text-rose-700'}">₹${save.toLocaleString('en-IN')}</td>
             <td class="p-3">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${r.cashDiff === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                ${r.cashDiff === 0 ? 'बराबर ✓' : 'अंतर ₹' + r.cashDiff}
-              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${r.cashDiff === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${r.cashDiff === 0 ? 'बराबर ✓' : 'अंतर ₹' + r.cashDiff}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800 border border-slate-300">
+                  हिसाब खोलें ▼
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr id="${detailRowId}" class="hidden bg-slate-50/90">
+            <td colspan="6" class="p-3 sm:p-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="bg-white rounded-xl border border-blue-200 p-3 space-y-1.5">
+                  <div class="font-extrabold text-blue-800 border-b border-blue-100 pb-1">➕ इस दिन की सारी आय (कुल ₹${r.otherIncome.toLocaleString('en-IN')})</div>
+                  ${incRows.length === 0
+                    ? '<div class="text-slate-400">कोई आय दर्ज नहीं</div>'
+                    : incRows.map(ir => `<div class="flex justify-between"><span>${ir.title} <span class="text-[10px] text-slate-500">(${ir.tag})</span></span><strong class="text-blue-700">+ ₹${ir.amt.toLocaleString('en-IN')}</strong></div>`).join('')}
+                </div>
+                <div class="bg-white rounded-xl border border-rose-200 p-3 space-y-1.5">
+                  <div class="font-extrabold text-rose-800 border-b border-rose-100 pb-1">➖ इस दिन का सारा व्यय / खर्च (कुल ₹${exp.toLocaleString('en-IN')})</div>
+                  ${expRows.length === 0
+                    ? '<div class="text-slate-400">कोई खर्च दर्ज नहीं</div>'
+                    : expRows.map(er => `<div class="flex justify-between"><span>${er.title} <span class="text-[10px] text-slate-500">(${er.tag})</span></span><strong class="text-rose-600">- ₹${er.amt.toLocaleString('en-IN')}</strong></div>`).join('')}
+                </div>
+              </div>
             </td>
           </tr>
         `;
       }).join('');
 
       renderHomeCashApprovalTable();
+    }
+
+    function toggleFatherDayRow(rowId) {
+      const el = document.getElementById(rowId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleFatherMonthlyDetail(mode) {
+      const box = document.getElementById('fatherMonthlyDetailBox');
+      const titleEl = document.getElementById('fatherMonthlyDetailTitle');
+      const listEl = document.getElementById('fatherMonthlyDetailList');
+      if (!box || !titleEl || !listEl) return;
+
+      const m = document.getElementById('fatherMonthFilter').value || currentMonthStr;
+      const st = calculateMonthStats(m);
+      const rows = [];
+
+      st.filtered.forEach(r => {
+        const items = parseItemsFromRecord(r);
+        const pBreak = parsePortalBreakup(r);
+        const manualWComm = Number(pBreak.wComm || 0);
+
+        if (mode === 'INCOME') {
+          if (manualWComm > 0) {
+            rows.push({ date: r.date, title: 'निकासी कमीशन (AEPS/Kiosk)', tag: 'नकद', amt: manualWComm });
+          }
+          if (items.length > 0) {
+            items.forEach(it => {
+              if (it.received > 0) {
+                rows.push({ date: r.date, title: it.title, tag: it.isPhonePe ? '📱 PhonePe' : 'नकद', amt: it.received });
+              }
+            });
+          } else if (r.otherIncome > manualWComm) {
+            rows.push({ date: r.date, title: 'काउंटर आय', tag: 'नकद', amt: r.otherIncome - manualWComm });
+          }
+        } else {
+          if (items.length > 0) {
+            items.forEach(it => {
+              if (!isUdhariExpenseItem(it) && it.cost > 0) {
+                rows.push({ date: r.date, title: it.title, tag: it.received > 0 ? 'पोर्टल फीस' : 'दुकान खर्च', amt: it.cost });
+              }
+            });
+          } else if (r.expenseCategory !== 'Operator Advance' && r.expenseAmount > 0) {
+            rows.push({ date: r.date, title: r.expenseNote || 'दुकान खर्च', tag: 'दुकान खर्च', amt: r.expenseAmount });
+          }
+        }
+      });
+
+      if (mode === 'EXPENSE' && st.fixedExp > 0) {
+        rows.push({ date: m, title: 'मासिक किराया / बिजली / नेट', tag: 'स्थायी खर्च', amt: st.fixedExp });
+      }
+
+      titleEl.textContent = mode === 'INCOME'
+        ? `➕ इस महीने की सारी काउंटर आय का पूरा हिसाब (कुल ₹${st.counterInc.toLocaleString('en-IN')})`
+        : `➖ इस महीने के सारे दुकान व मासिक व्यय का पूरा हिसाब (कुल ₹${st.totalExp.toLocaleString('en-IN')})`;
+
+      listEl.innerHTML = rows.length === 0
+        ? '<div class="p-4 text-center text-xs text-slate-400">इस महीने कोई विवरण दर्ज नहीं है।</div>'
+        : `<table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2.5">तारीख</th>
+                <th class="p-2.5">विवरण</th>
+                <th class="p-2.5">प्रकार</th>
+                <th class="p-2.5 text-right">रकम (₹)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${rows.map(rw => `
+                <tr>
+                  <td class="p-2.5 font-semibold">${rw.date}</td>
+                  <td class="p-2.5 font-bold text-slate-900">${rw.title}</td>
+                  <td class="p-2.5 text-slate-600">${rw.tag}</td>
+                  <td class="p-2.5 text-right font-extrabold ${mode === 'INCOME' ? 'text-blue-700' : 'text-rose-600'}">₹${rw.amt.toLocaleString('en-IN')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>`;
+
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function renderHomeCashApprovalTable() {
