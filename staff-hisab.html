@@ -2635,16 +2635,18 @@
 
       const tbody = document.getElementById('adminEntriesBody');
       tbody.innerHTML = dailyRecords.map((r, idx) => {
-        const netDisbursedByHira = r.withdrawal - r.deposit;
+        const pBreak = parsePortalBreakup(r);
+        // होल्डिंग केवल SBI Kiosk निकासी पर बनती है (CRGB ग्रामीण बैंक और DigiPay तुरंत दिखते हैं, होल्डिंग में नहीं जुड़ेंगे)
+        const sbiOnlyWithdrawal = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
+        const netDisbursedByHira = Math.max(0, sbiOnlyWithdrawal - r.deposit);
         const rowKey = r.id || `${r.date}_${r.branch}`;
         const prevHold = prevDayHoldMap[rowKey] || 0;
         const autoDayClosingHold = Math.max(0, prevHold + netDisbursedByHira - r.settlementReceived);
         const displayHolding = (r.settlementReceived > 0 || r.holdingPending > 0 || prevHold > 0)
-          ? (r.holdingPending > 0 ? r.holdingPending : autoDayClosingHold)
+          ? autoDayClosingHold
           : autoDayClosingHold;
         const isSlipChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'SlipOnly';
         const isHoldChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'HoldingOnly';
-        const pBreak = parsePortalBreakup(r);
         const appr = parseHomeCashApproval(r);
         const items = parseItemsFromRecord(r);
         let phonePeTotal = 0;
@@ -2797,7 +2799,9 @@
       }
 
       const r = dailyRecords[idx];
-      const netDisbursedByHira = r.withdrawal - r.deposit;
+      const pBreak = parsePortalBreakup(r);
+      const sbiOnlyWithdrawal = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
+      const netDisbursedByHira = Math.max(0, sbiOnlyWithdrawal - r.deposit);
       const prevHoldEl = document.getElementById('prevHold_' + idx);
       const prevHoldVal = prevHoldEl ? Number(prevHoldEl.value || 0) : (getDayOpeningHolding(r.date, r.branch) || 0);
 
