@@ -337,13 +337,8 @@
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">चरण 3 • शाम को दुकान बंद करते समय</span>
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900">बैंक पोर्टल निकासी-जमा व गल्ले का अंतिम कैश मिलान</h3>
-            </div>
-            <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">
-              कुल पोर्टल निकासी: <span id="totalWithdrawalBadge">₹0</span>
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <!-- Portal Withdrawals & Deposits -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <div>
               <label class="block text-xs font-bold text-rose-700 mb-1">1. SBI निकासी (₹)</label>
               <input type="number" id="sbiWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-bold bg-white" />
@@ -357,16 +352,21 @@
               <input type="number" id="digipayWithdrawal" value="0" oninput="syncPortalWithdrawals()" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm font-bold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-blue-800 mb-1">4. निकासी कमीशन लिया (₹)</label>
+              <label class="block text-xs font-extrabold text-teal-800 mb-1">4. SBI फंड ट्रांसफर (अपने खाते में → कैश दिया ₹)</label>
+              <input type="number" id="ownFundTransferCash" value="0" oninput="syncNoteMetadata(); recalcPreview();" placeholder="0" class="w-full px-3 py-2 rounded-xl border-2 border-teal-400 text-sm font-extrabold bg-white text-teal-900" />
+              <span class="block text-[10px] text-teal-700 font-semibold mt-0.5">गल्ला घटेगा, होल्डिंग नहीं</span>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-blue-800 mb-1">5. निकासी कमीशन लिया (₹)</label>
               <input type="number" id="manualWithdrawalComm" value="0" oninput="syncNoteMetadata(); recalcPreview();" placeholder="जैसे: 800" class="w-full px-3 py-2 rounded-xl border-2 border-blue-400 text-sm font-extrabold bg-white text-blue-900" />
               <span class="block text-[10px] text-blue-700 font-semibold mt-0.5">ग्राहकों से निकासी पर लिया</span>
             </div>
             <div>
-              <label class="block text-xs font-bold text-emerald-700 mb-1">5. कुल पोर्टल जमा (₹)</label>
+              <label class="block text-xs font-bold text-emerald-700 mb-1">6. कुल पोर्टल जमा (₹)</label>
               <input type="number" id="deposit" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">6. रात घर वापस जमा (₹)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">7. रात घर वापस जमा (₹)</label>
               <input type="number" id="cashReturned" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
               <span class="block text-[10px] text-amber-700 font-semibold mt-0.5">पिता जी / ओनर Approve</span>
             </div>
@@ -411,7 +411,7 @@
               <strong>+ ₹<span id="pSlipShopInc">0</span></strong>
             </div>
             <div class="flex justify-between text-rose-300">
-              <span>5. गल्ले से नकद खर्च व उधार दिया / घर जमा घटाया (पोर्टल फीस ₹<span id="pSlipPortalFee">0</span> कैश से नहीं घटा)</span>
+              <span>5. गल्ले से नकद खर्च, फंड ट्रांसफर कैश (₹<span id="pSlipOwnFtCash">0</span>) व घर जमा घटाया (पोर्टल फीस ₹<span id="pSlipPortalFee">0</span> कैश से नहीं घटा)</span>
               <strong>− ₹<span id="pSlipAllOut">0</span></strong>
             </div>
             <div class="flex justify-between border-t-2 border-amber-400 pt-2 text-base font-extrabold text-amber-300">
@@ -1146,6 +1146,7 @@
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digi = Number(document.getElementById('digipayWithdrawal').value || 0);
+      const ownFtCash = Number(document.getElementById('ownFundTransferCash').value || 0);
       const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
       const totalW = Number(document.getElementById('withdrawal').value || 0);
       const dep = Number(document.getElementById('deposit').value || 0);
@@ -1181,7 +1182,8 @@
         `CRGB निकासी = ₹${crgb}`,
         `SBI निकासी  = ₹${sbi}`,
         `DigiPay निकासी = ₹${digi}`,
-        `*कुल निकासी = ₹${totalW}*`,
+        `*कुल पोर्टल निकासी = ₹${totalW}*`,
+        ownFtCash > 0 ? `*SBI फंड ट्रांसफर (अपने खाते में → कैश दिया) = ₹${ownFtCash}* (होल्डिंग में नहीं जुड़ेगा)` : '',
         manualWComm > 0 ? `*निकासी कमीशन लिया = ₹${manualWComm}*` : '',
         `==============================`,
         `=> ₹${opening} (पिछला) + ₹${brought} (लाया) + ₹${dep} (जमा) = ₹${opening + brought + dep} (कुल नकद)`,
@@ -1191,8 +1193,8 @@
         `------------------------------`,
         `*दुकान के काम (कुल ₹${inc + manualWComm} | नकद ₹${inc + manualWComm - phonePeTotal} | PhonePe ₹${phonePeTotal}):*`,
         manualWComm > 0 ? `   + ₹${manualWComm} (निकासी कमीशन)` : '',
-        `${workLines}`,
-        `*खर्च / उधार दिया (गल्ले से नकद गया):*`,
+        `*खर्च / उधार दिया / कैश भुगतान (गल्ले से नकद गया):*`,
+        ownFtCash > 0 ? `   - ₹${ownFtCash} (SBI फंड ट्रांसफर अपने खाते में — ग्राहक को कैश दिया)` : '',
         `${expLines}`,
         portalFeeTotal > 0 ? `   (नोट: पोर्टल/फीस कटौती ₹${portalFeeTotal} गल्ले के नकद से नहीं घटी, केवल शुद्ध लाभ में घटी है)` : '',
         ret > 0 ? `   - ₹${ret} (रात को घर जमा किया)` : '',
@@ -1514,6 +1516,7 @@
         document.getElementById('sbiWithdrawal').value = portalBreakup.sbi;
         document.getElementById('crgbWithdrawal').value = portalBreakup.crgb;
         document.getElementById('digipayWithdrawal').value = portalBreakup.digipay;
+        document.getElementById('ownFundTransferCash').value = portalBreakup.ownFt || 0;
         document.getElementById('manualWithdrawalComm').value = portalBreakup.wComm || 0;
         document.getElementById('totalWithdrawalBadge').textContent = '₹' + rec.withdrawal.toLocaleString('en-IN');
 
@@ -1534,7 +1537,7 @@
           saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         }
       } else {
-        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'manualWithdrawalComm', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow']
+        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'ownFundTransferCash', 'manualWithdrawalComm', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow']
           .forEach(id => document.getElementById(id).value = 0);
         document.getElementById('entryAttendance').value = 'P';
 
@@ -1745,7 +1748,7 @@
           return JSON.parse(rec.expenseNote.split('PORTALS:')[1].split('|')[0]);
         } catch (e) {}
       }
-      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0, wComm: 0 };
+      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0, ownFt: 0, wComm: 0 };
     }
 
     function parseItemsFromRecord(rec) {
@@ -1950,9 +1953,10 @@
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digipay = Number(document.getElementById('digipayWithdrawal').value || 0);
+      const ownFt = Number(document.getElementById('ownFundTransferCash').value || 0);
       const wComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
       const att = document.getElementById('entryAttendance').value || 'P';
-      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay, wComm })}|ATT:${att}`;
+      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay, ownFt, wComm })}|ATT:${att}`;
       const itemsMeta = currentLineItems.length > 0 ? `|ITEMS:${JSON.stringify(currentLineItems)}` : '';
       const sourcesMeta = currentCashSources.length > 0 ? `|SOURCES:${JSON.stringify(currentCashSources)}` : '';
       const rawNote = document.getElementById('expenseNote').value || '';
@@ -2024,6 +2028,7 @@
       const opening = Number(document.getElementById('openingCash').value || 0);
       const brought = Number(document.getElementById('cashBrought').value || 0);
       const withdrawal = Number(document.getElementById('withdrawal').value || 0);
+      const ownFtCash = Number(document.getElementById('ownFundTransferCash').value || 0);
       const deposit = Number(document.getElementById('deposit').value || 0);
       const returned = Number(document.getElementById('cashReturned').value || 0);
       const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
@@ -2047,14 +2052,14 @@
       const cashShopInc = Math.max(0, otherInc - phonePeInc);
       const grossCash = opening + brought + deposit;
       const afterWith = grossCash - withdrawal;
-      const allOut = cashDrawerExp + returned;
+      const allOut = cashDrawerExp + returned + ownFtCash;
       const expected = afterWith + cashShopInc - allOut;
       const diff = actual - expected;
-      return { opening, brought, withdrawal, deposit, returned, otherInc, cashShopInc, phonePeInc, actual, cashDrawerExp, portalFeeCost, grossCash, afterWith, allOut, expected, diff };
+      return { opening, brought, withdrawal, ownFtCash, deposit, returned, otherInc, cashShopInc, phonePeInc, actual, cashDrawerExp, portalFeeCost, grossCash, afterWith, allOut, expected, diff };
     }
 
     function recalcPreview() {
-      const { opening, brought, withdrawal, deposit, cashShopInc, phonePeInc, portalFeeCost, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
+      const { opening, brought, withdrawal, ownFtCash, deposit, cashShopInc, phonePeInc, portalFeeCost, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
 
       document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
       document.getElementById('slipBrought').textContent = '₹' + brought.toLocaleString('en-IN');
@@ -2069,6 +2074,8 @@
       document.getElementById('pSlipShopCashInc').textContent = cashShopInc.toLocaleString('en-IN');
       document.getElementById('pSlipPhonePeInc').textContent = phonePeInc.toLocaleString('en-IN');
       document.getElementById('pSlipShopInc').textContent = cashShopInc.toLocaleString('en-IN');
+      const pOwnFtEl = document.getElementById('pSlipOwnFtCash');
+      if (pOwnFtEl) pOwnFtEl.textContent = ownFtCash.toLocaleString('en-IN');
       const pFeeEl = document.getElementById('pSlipPortalFee');
       if (pFeeEl) pFeeEl.textContent = portalFeeCost.toLocaleString('en-IN');
       document.getElementById('pSlipAllOut').textContent = allOut.toLocaleString('en-IN');
@@ -2521,6 +2528,8 @@
       const newRet = Number(document.getElementById('hc_ret_' + idx).value || 0);
       const oldBrought = r.cashBrought;
       const oldRet = r.cashReturned;
+      const pBreak = parsePortalBreakup(r);
+      const ownFtCash = Number(pBreak.ownFt || 0);
 
       let cashDrawerExp = 0;
       let phonePeInc = 0;
@@ -2534,7 +2543,7 @@
       const cashShopInc = Math.max(0, r.otherIncome - phonePeInc);
       r.cashBrought = newBrought;
       r.cashReturned = newRet;
-      r.expectedCash = (r.openingCash + newBrought + r.deposit + cashShopInc) - (r.withdrawal + cashDrawerExp + newRet);
+      r.expectedCash = (r.openingCash + newBrought + r.deposit + cashShopInc) - (r.withdrawal + cashDrawerExp + newRet + ownFtCash);
       r.cashDiff = r.actualClosingCash - r.expectedCash;
       r.expenseNote = updateApprovalTagInNote(r.expenseNote, { approved: true, approvedBy: currentUser.name });
 
@@ -2648,6 +2657,7 @@
           <td class="p-2.5 text-xs">
             <strong class="block text-sm text-slate-900">₹${netDisbursedByHira.toLocaleString('en-IN')}</strong>
             <span class="block text-[11px] text-slate-500">SBI ₹${pBreak.sbi} | CRGB ₹${pBreak.crgb} | DigiPay ₹${pBreak.digipay}</span>
+            ${Number(pBreak.ownFt || 0) > 0 ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-[10px] font-bold text-teal-800">SBI FT (अपने खाते में → कैश दिया): ₹${Number(pBreak.ownFt).toLocaleString('en-IN')} (होल्डिंग से बाहर)</span>` : ''}
           </td>
           <td class="p-2.5">
             <input type="number" id="set_${idx}" value="${r.settlementReceived}" oninput="autoCalcRowHolding(${idx}, ${netDisbursedByHira})" placeholder="कंपनी से आया" class="w-24 px-2 py-1.5 rounded-lg border-2 border-blue-400 text-xs font-extrabold bg-white" />
