@@ -943,6 +943,34 @@
               </button>
             </div>
 
+            <!-- 📋 DIRECT COPY-PASTE STATEMENT BOX (NEW EASY OPTION) -->
+            <div class="bg-slate-800/90 border border-amber-400/50 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs sm:text-sm font-extrabold text-amber-300">📊 Excel से Date और Credit Amount एक साथ Copy-Paste करें (सबसे आसान तरीका):</span>
+                  <p class="text-[11px] text-slate-300">Excel में अपनी <strong>Date</strong> और <strong>Credit Amount</strong> वाली दोनों कॉलम की पंक्तियों को एक साथ Select करके <strong>Copy (Ctrl+C)</strong> करें और सीधे नीचे <strong>Paste (Ctrl+V)</strong> कर दें—सिस्टम अपने आप तारीख के हिसाब से जोड़कर सेट कर देगा!</p>
+                </div>
+                <button type="button" onclick="fillSamplePasteFormat()" class="text-[11px] font-bold bg-slate-700 hover:bg-slate-600 text-amber-200 px-2.5 py-1 rounded-lg border border-slate-600">
+                  Excel उदाहरण देखें
+                </button>
+              </div>
+              <textarea id="aiPasteStatementBox" rows="5" placeholder="Excel से Date और Amount कॉलम एक साथ Copy करके यहाँ Paste करें...&#10;जैसे Excel से कॉपी करने पर ऐसा दिखेगा:&#10;01/12/2026	33400&#10;01/12/2026	300&#10;02/12/2026	15500&#10;04/12/2026	32000"
+                class="w-full px-3 py-2 rounded-xl border border-indigo-500 bg-slate-950 text-emerald-300 font-mono text-xs placeholder-slate-500 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="document.getElementById('aiPasteStatementBox').value=''" class="text-xs text-slate-400 hover:text-white">
+                  बॉक्स साफ करें
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="runPastedStatementAudit(false)" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold px-4 py-2 rounded-xl text-xs shadow transition">
+                    🔍 पहले मिलान देखें
+                  </button>
+                  <button type="button" onclick="runPastedStatementAudit(true)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-5 py-2 rounded-xl text-xs sm:text-sm shadow transition">
+                    ⚡ पेस्ट करके सीधे तारीख के हिसाब से सेट करें
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <!-- Loading Indicator -->
             <div id="aiLoadingBox" class="hidden bg-indigo-900/70 border border-indigo-500 rounded-xl p-4 flex items-center gap-3">
               <div class="w-6 h-6 border-4 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
@@ -1601,75 +1629,143 @@
       return { creditsByDate, extractedList };
     }
 
-    async function previewStatementFile(event) {
-      const files = Array.from(event.target.files || []);
-      if (files.length === 0) return;
+    function fillSamplePasteFormat() {
+      const box = document.getElementById('aiPasteStatementBox');
+      if (!box) return;
+      box.value = [
+        '01/12/2026\t33400',
+        '01/12/2026\t300',
+        '02/12/2026\t15500',
+        '04/12/2026\t32000'
+      ].join('\n');
+      showToast('Excel से Date + Amount कॉपी करने का उदाहरण भर दिया गया है');
+    }
 
-      uploadedStatementFiles = [];
-      const thumbsRow = document.getElementById('aiThumbsRow');
-      thumbsRow.innerHTML = '';
+    function parsePastedCreditLines(rawPaste) {
+      const creditsByDate = {};
+      const extractedList = [];
+      if (!rawPaste) return { creditsByDate, extractedList };
 
-      let totalKB = 0;
-      for (const file of files) {
-        const lowerName = file.name.toLowerCase();
-        const isExcel = lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls') || lowerName.endsWith('.csv') || file.type.includes('spreadsheet') || file.type.includes('excel');
-        const isPdf = file.type === 'application/pdf' || lowerName.endsWith('.pdf');
-        const isImg = file.type.startsWith('image/');
-        if (!isImg && !isPdf && !isExcel) continue;
+      // 1. पहले Excel से सीधे कॉपी किए गए Tab-separated (Date \t Amount) या 2-कॉलम प्रारूप को पढ़ें
+      const lines = rawPaste.split(/\r?\n/);
+      lines.forEach(line => {
+        const clean = line.trim();
+        if (!clean) return;
+        // हेडर या Debit पंक्ति को छोड़ दें
+        if (/^date\b|दिनांक|cash cheque|pos atm|withdrawal self/i.test(clean)) return;
 
-        totalKB += Math.round(file.size / 1024);
-
-        if (isExcel) {
-          uploadedStatementFiles.push({
-            fileObj: file,
-            name: file.name,
-            kind: 'EXCEL',
-            mimeType: file.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            base64: '',
-            extractedText: '',
-            excelRows: []
-          });
-          thumbsRow.innerHTML += `<div class="px-2 h-12 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px] flex items-center justify-center border border-amber-400">EXCEL ✓</div>`;
-        } else if (isPdf) {
-          const base64Data = await new Promise(resolve => {
-            const r = new FileReader();
-            r.onload = e => resolve(e.target.result.split(',')[1]);
-            r.readAsDataURL(file);
-          });
-
-          uploadedStatementFiles.push({
-            fileObj: file,
-            name: file.name,
-            kind: 'PDF',
-            mimeType: 'application/pdf',
-            base64: base64Data,
-            extractedText: '',
-            excelRows: []
-          });
-          thumbsRow.innerHTML += `<div class="px-2 h-12 rounded-lg bg-rose-600 text-white font-extrabold text-[10px] flex items-center justify-center border border-amber-400">PDF ✓</div>`;
-        } else {
-          const dataUrl = await new Promise(resolve => {
-            const r = new FileReader();
-            r.onload = e => resolve(e.target.result);
-            r.readAsDataURL(file);
-          });
-          uploadedStatementFiles.push({
-            fileObj: file,
-            name: file.name,
-            kind: 'IMAGE',
-            mimeType: file.type || 'image/png',
-            base64: dataUrl.split(',')[1],
-            extractedText: '',
-            excelRows: []
-          });
-          thumbsRow.innerHTML += `<img src="${dataUrl}" alt="Page" class="w-12 h-12 object-cover rounded-lg border border-amber-400" />`;
+        // Excel से कॉपी करने पर कॉलम Tab (\t) से अलग होते हैं
+        const tabParts = clean.split('\t').map(p => p.trim()).filter(Boolean);
+        if (tabParts.length >= 2) {
+          let isoDate = '';
+          let amt = 0;
+          for (const part of tabParts) {
+            if (!isoDate) {
+              const dCheck = normalizeAnyDateToIso(part);
+              if (dCheck) {
+                isoDate = dCheck;
+                continue;
+              }
+            }
+            const numVal = Number(part.replace(/,/g, '').replace(/₹/g, '').replace(/cr/gi, '').trim());
+            if (!isNaN(numVal) && numVal > 0 && amt === 0) {
+              amt = numVal;
+            }
+          }
+          if (isoDate && amt > 0) {
+            creditsByDate[isoDate] = (creditsByDate[isoDate] || 0) + amt;
+            extractedList.push({
+              dateOrTime: isoDate,
+              description: tabParts.length > 2 ? tabParts.slice(1, -1).join(' ') : 'Excel Date+Amount Paste',
+              txType: 'Credit (Excel Paste)',
+              amount: amt
+            });
+            return;
+          }
         }
+
+        // 2. यदि Space, Pipe (|) या Comma से अलग Date और Amount पेस्ट किया गया हो
+        const dateMatch = clean.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}|\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2})/);
+        if (!dateMatch) return;
+        const isoDate = normalizeAnyDateToIso(dateMatch[1]);
+        if (!isoDate) return;
+
+        const withoutDate = clean.replace(dateMatch[0], ' ').replace(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/g, ' ');
+        const numMatches = withoutDate.match(/[\d,]+(?:\.\d{1,2})?/g) || [];
+        const validNums = numMatches
+          .map(s => Number(s.replace(/,/g, '')))
+          .filter(n => !isNaN(n) && n > 0 && n < 5000000);
+
+        if (validNums.length > 0) {
+          const creditAmt = validNums[0];
+          creditsByDate[isoDate] = (creditsByDate[isoDate] || 0) + creditAmt;
+          extractedList.push({
+            dateOrTime: isoDate,
+            description: clean.slice(0, 75),
+            txType: 'Credit (Copy-Paste)',
+            amount: creditAmt
+          });
+        }
+      });
+
+      return { creditsByDate, extractedList };
+    }
+
+    async function runPastedStatementAudit(autoApplyImmediately = true) {
+      const pastedText = (document.getElementById('aiPasteStatementBox')?.value || '').trim();
+      if (!pastedText) {
+        showToast('कृपया पहले Excel से Date और Credit Amount कॉपी करके बॉक्स में Paste करें', true);
+        return;
       }
 
-      if (uploadedStatementFiles.length > 0) {
-        document.getElementById('aiFileNameLabel').textContent = `${uploadedStatementFiles.length} फाइल(ें) तैयार हैं (${totalKB} KB) — पासवर्ड हो तो दाईं ओर भरें`;
-        document.getElementById('aiImagePreviewBox').classList.remove('hidden');
-        showToast('फाइल अपलोड हो गई — पासवर्ड हो तो भरें और "🔍 AI से तारीखवार मिलाएं" दबाएं ✓');
+      const scope = document.getElementById('aiAuditScope').value;
+      const selectedMonth = document.getElementById('monthFilter').value || currentMonthStr;
+      const singleDate = document.getElementById('aiAuditDate').value || todayStr;
+
+      let targetRecords = [];
+      if (scope === 'SINGLE') {
+        targetRecords = dailyRecords.filter(r => r.date === singleDate);
+      } else if (scope === 'MONTH') {
+        targetRecords = dailyRecords.filter(r => r.date.startsWith(selectedMonth));
+      } else {
+        targetRecords = [...dailyRecords];
+      }
+      targetRecords.sort((a, b) => a.date.localeCompare(b.date));
+
+      const recordsSummaryForAi = targetRecords.map(rec => {
+        const pBreak = parsePortalBreakup(rec);
+        const sbiOnly = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : rec.withdrawal;
+        const netDisbursed = Math.max(0, sbiOnly - rec.deposit);
+        const prevHold = getDayOpeningHolding(rec.date, rec.branch) || 0;
+        return {
+          date: rec.date,
+          prevDayOpeningHolding: prevHold,
+          netHoldingDisbursedByHira: netDisbursed
+        };
+      });
+
+      const totalHiraDisbursed = recordsSummaryForAi.reduce((sum, x) => sum + x.netHoldingDisbursedByHira, 0);
+      const scopeLabel = scope === 'MONTH' ? `माह ${selectedMonth}` : (scope === 'YEAR' ? 'पूरा वर्ष / सभी रिकॉर्ड' : singleDate);
+
+      const { extractedList } = parsePastedCreditLines(pastedText);
+      if (extractedList.length === 0) {
+        showToast('पेस्ट किए गए डेटा में Date और Amount नहीं मिला — Excel से दोनों कॉलम साथ कॉपी करें', true);
+        return;
+      }
+
+      const excelLikeRows = extractedList.map(tx => ({
+        date: tx.dateOrTime,
+        description: tx.description,
+        amount: tx.amount
+      }));
+
+      lastAiAuditResult = buildLocalCreditAuditFallback(recordsSummaryForAi, '', scopeLabel, totalHiraDisbursed, excelLikeRows);
+      renderAiAuditResult(lastAiAuditResult);
+
+      if (autoApplyImmediately) {
+        await applyAiAuditToRecord();
+      } else {
+        showToast(`⚡ ${extractedList.length} पंक्तियों का मिलान हो गया — नीचे सही/गलत रिपोर्ट देखें!`);
       }
     }
 
