@@ -3909,69 +3909,12 @@ Rules:
       const oldBrought = r.cashBrought;
       const oldRet = r.cashReturned;
       const pBreak = parsePortalBreakup(r);
-      const ownFtCash = Number(pBreak.ownFt || 0);
+      let broNetBal = 0;
+      brothersLedger.forEach(b => { broNetBal += (b.type === 'उधार दिया' ? b.amount : -b.amount); });
+      const kBroEl = document.getElementById('kBrothersDue');
+      if (kBroEl) kBroEl.textContent = '₹' + broNetBal.toLocaleString('en-IN');
 
-      let cashDrawerExp = 0;
-      let phonePeInc = 0;
-      parseItemsFromRecord(r).forEach(it => {
-        if (it.isPhonePe) phonePeInc += Number(it.received || 0);
-        if (it.type !== 'Operator Advance' && Number(it.received || 0) === 0) {
-          cashDrawerExp += Number(it.cost || 0);
-        }
-      });
-
-      const cashShopInc = Math.max(0, r.otherIncome - phonePeInc);
-      r.cashBrought = newBrought;
-      r.cashReturned = newRet;
-      r.expectedCash = (r.openingCash + newBrought + r.deposit + cashShopInc) - (r.withdrawal + cashDrawerExp + newRet + ownFtCash);
-      r.cashDiff = r.actualClosingCash - r.expectedCash;
-      r.expenseNote = updateApprovalTagInNote(r.expenseNote, { approved: true, approvedBy: currentUser.name });
-
-      auditLogs.unshift({
-        time: new Date().toLocaleString('en-IN'),
-        dateBranch: `${r.date} • ${r.branch}`,
-        by: currentUser.name,
-        detail: `घर कैश स्वीकृत (Maker-Checker): लाया ₹${oldBrought} → ₹${newBrought}, रात जमा ₹${oldRet} → ₹${newRet}`
-      });
-
-      showToast('घर का कैश सुधार कर Approve हो गया ✓');
-      await postToGoogleSheet({ action: 'SAVE_DAILY', record: r });
-
-      renderFatherDashboard();
-      renderAdminDashboard();
-      renderLogs();
-    }
-
-    function renderAdminDashboard() {
-      const m = document.getElementById('monthFilter').value || currentMonthStr;
-      const st = calculateMonthStats(m);
-      const mSet = monthlySettings[m] || { commission: 0, salary: 0, fixedExp: 0, openingHolding: 0 };
-
-      document.getElementById('mComm').value = mSet.commission;
-      document.getElementById('mFixedExp').value = mSet.fixedExp;
-
-      const salBadge = document.getElementById('ownerSalaryStatusBadge');
-      const salBtn = document.getElementById('confirmSalaryBtn');
-      const isSalConfirmed = mSet.salary > 0 && mSet.salary === st.netPayableSalary;
-      if (salBadge && salBtn) {
-        if (isSalConfirmed) {
-          salBadge.textContent = `सैलरी कन्फर्म है: ₹${st.netPayableSalary} (${st.daysCount} दिन) ✓`;
-          salBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
-          salBtn.textContent = '✓ कन्फर्म हो चुकी है';
-        } else {
-          salBadge.textContent = `ऑटो सैलरी (${st.daysCount} दिन × ₹280 - Adv ₹${st.advance}): ₹${st.netPayableSalary} • कन्फर्म बाकी`;
-          salBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
-          salBtn.textContent = '✓ सैलरी कन्फर्म करें';
-        }
-      }
-
-      document.getElementById('kCounter').textContent = '₹' + st.counterInc.toLocaleString('en-IN');
-      document.getElementById('kComm').textContent = '₹' + st.commission.toLocaleString('en-IN');
-      document.getElementById('kExp').textContent = '₹' + st.totalExp.toLocaleString('en-IN');
-      document.getElementById('kSal').textContent = `₹${st.netPayableSalary} (${st.daysCount} दिन, Adv ₹${st.advance})`;
-      document.getElementById('kHold').textContent = '₹' + st.latestHolding.toLocaleString('en-IN');
-      document.getElementById('kNet').textContent = '₹' + st.netProfit.toLocaleString('en-IN');
-      // केवल चुने हुए 1 माह का डेटा और दिनांक के हिसाब से (तारीखवार क्रम में) दिखाएं
+      // चुने हुए माह की एंट्रियों को 1 तारीख से अंतिम तारीख तक सीधे क्रम में व्यवस्थित करें
       const monthRecordsAsc = dailyRecords
         .filter(r => r.date.startsWith(m))
         .sort((a, b) => a.date.localeCompare(b.date));
@@ -3999,9 +3942,10 @@ Rules:
         return;
       }
 
-      tbody.innerHTML = monthRecordsAsc.map(r => {
+      tbody.innerHTML = monthRecordsAsc.map((r, mIdx) => {
         const idx = dailyRecords.indexOf(r);
         const pBreak = parsePortalBreakup(r);
+        // होल्डिंग केवल SBI Kiosk निकासी पर बनती है (CRGB ग्रामीण बैंक और DigiPay तुरंत दिखते हैं, होल्डिंग में नहीं जुड़ेंगे)
         const sbiOnlyWithdrawal = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
         const netDisbursedByHira = Math.max(0, sbiOnlyWithdrawal - r.deposit);
         const rowKey = r.id || `${r.date}_${r.branch}`;
@@ -4014,27 +3958,65 @@ Rules:
         const isHoldChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'HoldingOnly';
         const appr = parseHomeCashApproval(r);
         const items = parseItemsFromRecord(r);
+        const sources = parseSourcesFromRecord(r);
+        const manualWComm = Number(pBreak.wComm || 0);
+
         let phonePeTotal = 0;
-        items.forEach(it => { if (it.isPhonePe) phonePeTotal += Number(it.received || 0); });
+        let realShopExp = 0;
+        const incDetails = [];
+        const expDetails = [];
+
+        if (manualWComm > 0) {
+          incDetails.push({ title: 'निकासी कमीशन (AEPS/Kiosk)', amt: manualWComm, tag: 'नकद' });
+        }
+
+        if (items.length > 0) {
+          items.forEach(it => {
+            if (it.isPhonePe) phonePeTotal += Number(it.received || 0);
+            if (it.received > 0) {
+              incDetails.push({ title: it.title, amt: it.received, tag: it.isPhonePe ? '📱 PhonePe' : 'नकद' });
+            }
+            if (!isUdhariExpenseItem(it) && it.cost > 0) {
+              realShopExp += Number(it.cost || 0);
+              expDetails.push({ title: it.title, amt: it.cost, tag: it.received > 0 ? 'पोर्टल फीस' : 'दुकान खर्च' });
+            } else if (isUdhariExpenseItem(it) && it.cost > 0) {
+              expDetails.push({ title: it.title, amt: it.cost, tag: it.type });
+            }
+          });
+        } else {
+          if (r.otherIncome > manualWComm) {
+            incDetails.push({ title: 'काउंटर आय', amt: r.otherIncome - manualWComm, tag: 'नकद' });
+          }
+          if (r.expenseCategory !== 'Operator Advance' && r.expenseAmount > 0) {
+            realShopExp = r.expenseAmount;
+            expDetails.push({ title: r.expenseNote || 'दुकान खर्च', amt: r.expenseAmount, tag: 'दुकान खर्च' });
+          }
+        }
+
+        const dailyNetIncome = r.otherIncome - realShopExp;
+        const adminDetailRowId = `adminDayDetail_${mIdx}`;
         const expectedWithComm = Math.round(r.withdrawal * 0.01);
-        const enteredWithComm = Number(pBreak.wComm || 0) + getEnteredWithdrawalCommission(items);
+        const enteredWithComm = manualWComm + getEnteredWithdrawalCommission(items);
         const isCommShort = r.withdrawal > 0 && enteredWithComm < expectedWithComm;
 
         return `
         <tr class="${isCommShort ? 'bg-rose-50/70 hover:bg-rose-50' : 'hover:bg-slate-50'}">
           <td class="p-2.5 space-y-1.5">
             <strong class="block text-slate-900">${r.date}</strong>
-            <div class="text-[11px] text-blue-700 font-semibold">आय: ₹${r.otherIncome} | खर्च: ₹${r.expenseAmount}</div>
+            <div class="text-[11px] text-blue-700 font-semibold">आय: ₹${r.otherIncome} | खर्च: ₹${realShopExp}</div>
+            <div class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold ${dailyNetIncome >= 0 ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-rose-100 text-rose-900 border border-rose-300'}">
+              उस दिन की शुद्ध आय: ${dailyNetIncome >= 0 ? '₹' + dailyNetIncome.toLocaleString('en-IN') : '-₹' + Math.abs(dailyNetIncome).toLocaleString('en-IN')}
+            </div>
             ${phonePeTotal > 0 ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">📱 PhonePe: ₹${phonePeTotal}</span>` : ''}
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" onclick="toggleAdminDayDetail('${adminDetailRowId}')" class="bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs">
+                📋 पूरा हिसाब ▼
+              </button>
               <button onclick="saveReconcileRow(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs">
                 💾 सेव
               </button>
-              <button onclick="selectDateForAiAudit('${r.date}')" title="इस तारीख के स्टेटमेंट से AI मिलान करें" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-1 rounded-lg text-xs font-bold shadow-xs">
-                🤖 AI मिलान
-              </button>
-              <button onclick="deleteEntryRow(${idx})" title="इस एंट्री को शीट से हटाएं" class="bg-rose-600 hover:bg-rose-700 text-white px-2 py-1 rounded-lg text-xs font-bold shadow-xs">
-                🗑️
+              <button onclick="deleteEntryRow(${idx})" title="इस एंट्री को शीट से हटाएं" class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs">
+                🗑️ डिलीट
               </button>
             </div>
           </td>
@@ -4095,22 +4077,40 @@ Rules:
               <span class="text-[10px] font-bold text-rose-700">${r.locked ? '🔒 लॉक' : 'Lock'}</span>
             </label>
           </td>
+        </tr>
+        <tr id="${adminDetailRowId}" class="hidden bg-slate-100/90">
+          <td colspan="10" class="p-3 sm:p-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-xl border border-blue-200 p-3 space-y-1.5">
+                <div class="font-extrabold text-blue-800 border-b border-blue-100 pb-1">➕ इस दिन की सारी आय (कुल ₹${r.otherIncome.toLocaleString('en-IN')})</div>
+                ${incDetails.length === 0
+                  ? '<div class="text-slate-400">कोई आय दर्ज नहीं</div>'
+                  : incDetails.map(ir => `<div class="flex justify-between"><span>${ir.title} <span class="text-[10px] text-slate-500">(${ir.tag})</span></span><strong class="text-blue-700">+ ₹${Number(ir.amt).toLocaleString('en-IN')}</strong></div>`).join('')}
+              </div>
+              <div class="bg-white rounded-xl border border-rose-200 p-3 space-y-1.5">
+                <div class="font-extrabold text-rose-800 border-b border-rose-100 pb-1">➖ इस दिन का सारा खर्च (दुकान खर्च ₹${realShopExp.toLocaleString('en-IN')})</div>
+                ${expDetails.length === 0
+                  ? '<div class="text-slate-400">कोई खर्च दर्ज नहीं</div>'
+                  : expDetails.map(er => `<div class="flex justify-between"><span>${er.title} <span class="text-[10px] text-slate-500">(${er.tag})</span></span><strong class="text-rose-600">- ₹${Number(er.amt).toLocaleString('en-IN')}</strong></div>`).join('')}
+              </div>
+              <div class="bg-white rounded-xl border border-amber-200 p-3 space-y-1.5">
+                <div class="font-extrabold text-amber-900 border-b border-amber-100 pb-1">💰 कैश व शुद्ध आय सारांश (${r.date})</div>
+                <div class="flex justify-between"><span>सुबह ओपनिंग कैश:</span><strong>₹${Number(r.openingCash || 0).toLocaleString('en-IN')}</strong></div>
+                <div class="flex justify-between"><span>बाहर/घर से लाया:</span><strong>₹${Number(r.cashBrought || 0).toLocaleString('en-IN')}</strong></div>
+                ${sources.length > 0 ? `<div class="text-[11px] text-indigo-700">${sources.map(s => `• ${s.person}: ₹${s.amount}`).join('<br/>')}</div>` : ''}
+                <div class="flex justify-between"><span>पोर्टल जमा:</span><strong>₹${Number(r.deposit || 0).toLocaleString('en-IN')}</strong></div>
+                <div class="flex justify-between"><span>रात घर जमा किया:</span><strong>₹${Number(r.cashReturned || 0).toLocaleString('en-IN')}</strong></div>
+                <div class="flex justify-between border-t border-slate-200 pt-1 text-emerald-800 font-extrabold"><span>उस दिन की शुद्ध आय:</span><span>₹${dailyNetIncome.toLocaleString('en-IN')}</span></div>
+              </div>
+            </div>
+          </td>
         </tr>`;
       }).join('');
     }
 
-    function selectDateForAiAudit(dateStr) {
-      const scopeEl = document.getElementById('aiAuditScope');
-      if (scopeEl) {
-        scopeEl.value = 'SINGLE';
-        toggleAiScopeInputs();
-      }
-      const aiDateEl = document.getElementById('aiAuditDate');
-      if (aiDateEl) {
-        aiDateEl.value = dateStr;
-        aiDateEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast(`${dateStr} AI ऑडिट के लिए चुन लिया गया है — अब स्टेटमेंट अपलोड करें 🤖`);
-      }
+    function toggleAdminDayDetail(rowId) {
+      const el = document.getElementById(rowId);
+      if (el) el.classList.toggle('hidden');
     }
 
     function getDayOpeningHolding(dateStr, branch) {
