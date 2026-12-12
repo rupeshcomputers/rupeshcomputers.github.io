@@ -6,6 +6,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>रूपेश कंप्यूटर्स - सरल दैनिक हिसाब व AI ऑडिट पोर्टल</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
@@ -879,12 +881,12 @@
                   🤖
                 </div>
                 <div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-amber-300">AI स्मार्ट बैंक स्टेटमेंट व होल्डिंग ऑडिट (1 दिन, पूरा माह या साल)</h3>
-                  <p class="text-xs text-slate-300">बैंक/BC स्टेटमेंट की एक या कई फोटो / स्क्रीनशॉट / PDF अपलोड करें — AI केवल <strong>Credit (जमा) साइड</strong> पढ़कर हर तारीख की एंट्री का अलग से <strong>सही या गलत</strong> मिलान दिखाएगा!</p>
+                  <h3 class="text-base sm:text-lg font-extrabold text-amber-300">AI स्मार्ट बैंक स्टेटमेंट व होल्डिंग ऑडिट (Excel, PDF या फोटो)</h3>
+                  <p class="text-xs text-slate-300">पासवर्ड वाली <strong>Excel (.xlsx / .xls)</strong>, <strong>PDF</strong> या फोटो अपलोड करें — AI तारीख को देखकर केवल <strong>Credit (जमा) साइड</strong> पढ़ेगा और अपने आप सही तारीख से मिलान व एंट्री कर देगा!</p>
                 </div>
               </div>
               <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-800 text-amber-200 border border-indigo-600">
-                Multi-Page / Full Month & Year AI
+                Excel + Password + Auto Date Sync
               </span>
             </div>
 
@@ -903,15 +905,21 @@
                 <input type="date" id="aiAuditDate" class="w-full px-2.5 py-2.5 rounded-xl border border-indigo-400 bg-slate-800 text-white text-xs font-extrabold" />
               </div>
 
-              <div id="aiFileColBox" class="md:col-span-5">
-                <label class="block text-xs font-bold text-indigo-200 mb-1">2. स्टेटमेंट अपलोड करें (1 या कई फोटो / PDF चुनें)</label>
-                <input type="file" id="aiStatementFile" accept="image/*,application/pdf" multiple onchange="previewStatementFile(event)"
-                  class="w-full px-3 py-2 rounded-xl border border-indigo-400 bg-slate-800 text-xs text-slate-200 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer" />
+              <div id="aiFileColBox" class="md:col-span-4">
+                <label class="block text-xs font-bold text-indigo-200 mb-1">2. स्टेटमेंट चुनें (Excel / PDF / फोटो)</label>
+                <input type="file" id="aiStatementFile" accept="image/*,application/pdf,.xlsx,.xls,.csv" multiple onchange="previewStatementFile(event)"
+                  class="w-full px-3 py-2 rounded-xl border border-indigo-400 bg-slate-800 text-xs text-slate-200 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer" />
               </div>
 
-              <div class="md:col-span-4 flex items-center gap-2">
-                <button type="button" id="runAiAuditBtn" onclick="runAiStatementAudit()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-4 rounded-xl shadow-md transition text-sm flex items-center justify-center gap-2">
-                  <span>🔍 AI से सारी एंट्री मिलाएं</span>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-amber-300 mb-1">🔑 फाइल पासवर्ड (यदि हो)</label>
+                <input type="password" id="aiFilePassword" placeholder="Excel/PDF पासवर्ड"
+                  class="w-full px-3 py-2.5 rounded-xl border border-amber-400/70 bg-slate-800 text-white text-xs font-bold placeholder-slate-400" />
+              </div>
+
+              <div class="md:col-span-3 flex items-center gap-2">
+                <button type="button" id="runAiAuditBtn" onclick="runAiStatementAudit()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-3 rounded-xl shadow-md transition text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                  <span>🔍 AI से तारीखवार मिलाएं</span>
                 </button>
               </div>
 
@@ -1026,10 +1034,10 @@
               <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border border-emerald-300 rounded-xl p-3">
                 <div class="text-xs text-emerald-950">
                   <strong>क्या आप AI द्वारा निकाले गए सभी तारीखों के Credit सेटलमेंट व होल्डिंग को शीट में अपडेट करना चाहते हैं?</strong>
-                  <span class="block text-[11px] text-emerald-800">यह मिलान की गई सभी तारीखों का "कंपनी से आया" और "होल्डिंग बाकी" अपने आप अपडेट कर देगा।</span>
+                  <span class="block text-[11px] text-emerald-800">तारीख के हिसाब से "कंपनी से आया" व "होल्डिंग बाकी" अपडेट होगा — और यदि स्टेटमेंट में किसी तारीख की एंट्री छूटी है, तो वह भी तारीख देखकर जुड़ जाएगी!</span>
                 </div>
                 <button type="button" id="applyAiSettlementBtn" onclick="applyAiAuditToRecord()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs shadow transition">
-                  ✅ सभी मिलान तारीखों में अपडेट करें
+                  ✅ तारीख देखकर सभी में एंट्री / अपडेट करें
                 </button>
               </div>
             </div>
@@ -1420,20 +1428,180 @@
     // ==========================================
     // 🤖 AI BANK STATEMENT & HOLDING AUDIT LOGIC
     // ==========================================
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
     function toggleAiScopeInputs() {
       const scope = document.getElementById('aiAuditScope').value;
       const singleBox = document.getElementById('aiSingleDateBox');
       const fileCol = document.getElementById('aiFileColBox');
       if (scope === 'SINGLE') {
         singleBox.classList.remove('hidden');
-        fileCol.className = 'md:col-span-3';
+        fileCol.className = 'md:col-span-2';
       } else {
         singleBox.classList.add('hidden');
-        fileCol.className = 'md:col-span-5';
+        fileCol.className = 'md:col-span-4';
       }
     }
 
-    function previewStatementFile(event) {
+    async function extractTextFromPdfFile(file, passwordStr = '') {
+      if (!window.pdfjsLib) return '';
+      const arrayBuffer = await file.arrayBuffer();
+      const loadingTask = pdfjsLib.getDocument({
+        data: arrayBuffer,
+        password: passwordStr || undefined
+      });
+      const pdf = await loadingTask.promise;
+      let fullText = '';
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const strings = content.items.map(item => item.str);
+        fullText += `\n--- [Page ${p}] ---\n` + strings.join(' ');
+      }
+      return fullText;
+    }
+
+    function normalizeAnyDateToIso(rawVal) {
+      if (rawVal === null || rawVal === undefined || rawVal === '') return '';
+      // Excel serial date number (e.g., 46300)
+      if (typeof rawVal === 'number' && rawVal > 30000 && rawVal < 70000) {
+        const utcDays = Math.floor(rawVal - 25569);
+        const d = new Date(utcDays * 86400 * 1000);
+        if (!isNaN(d.getTime())) {
+          return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+        }
+      }
+      const s = String(rawVal).trim();
+      // DD/MM/YYYY or DD-MM-YYYY
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmy) {
+        return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+      }
+      // YYYY-MM-DD or YYYY/MM/DD
+      const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (ymd) {
+        return `${ymd[1]}-${ymd[2].padStart(2, '0')}-${ymd[3].padStart(2, '0')}`;
+      }
+      return '';
+    }
+
+    async function extractDataFromExcelFile(file, passwordStr = '') {
+      if (!window.XLSX) throw new Error('Excel लाइब्रेरी लोड नहीं हुई है');
+      const arrayBuffer = await file.arrayBuffer();
+      const workbook = XLSX.read(arrayBuffer, {
+        type: 'array',
+        password: passwordStr || undefined,
+        cellDates: false
+      });
+
+      let structuredRows = [];
+      let textSummary = '';
+
+      workbook.SheetNames.forEach(sheetName => {
+        const sheet = workbook.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+        if (!rows || rows.length === 0) return;
+
+        textSummary += `\n=== Excel Sheet: ${sheetName} ===\n`;
+        let dateCol = -1, descCol = -1, creditCol = -1, debitCol = -1;
+
+        // हेडर पंक्ति खोजें
+        for (let r = 0; r < Math.min(25, rows.length); r++) {
+          const rowLower = rows[r].map(c => String(c || '').toLowerCase().trim());
+          const dIdx = rowLower.findIndex(c => c.includes('date') || c.includes('दिनांक') || c.includes('txn'));
+          const cIdx = rowLower.findIndex(c => c.includes('credit') || c.includes('cr') || c.includes('deposit') || c.includes('जमा'));
+          if (dIdx >= 0 && cIdx >= 0) {
+            dateCol = dIdx;
+            creditCol = cIdx;
+            descCol = rowLower.findIndex(c => c.includes('detail') || c.includes('narration') || c.includes('particular') || c.includes('remark') || c.includes('विवरण'));
+            debitCol = rowLower.findIndex(c => c.includes('debit') || c.includes('dr') || c.includes('withdraw'));
+            break;
+          }
+        }
+
+        rows.forEach((row, rIdx) => {
+          const cleanCells = row.map(c => String(c ?? '').trim());
+          if (cleanCells.every(c => !c)) return;
+          textSummary += cleanCells.join(' | ') + '\n';
+
+          let isoDate = '';
+          let creditAmt = 0;
+          let descText = '';
+
+          if (dateCol >= 0 && creditCol >= 0) {
+            isoDate = normalizeAnyDateToIso(row[dateCol]);
+            const rawCr = String(row[creditCol] ?? '').replace(/,/g, '').replace(/cr/gi, '').trim();
+            const parsedCr = Number(rawCr);
+            if (!isNaN(parsedCr) && parsedCr > 0) {
+              creditAmt = parsedCr;
+            }
+            descText = descCol >= 0 ? String(row[descCol] || '') : cleanCells.join(' ');
+          } else {
+            // यदि हेडर मानक न हो तो प्रत्येक सेल में तारीख और रकम पहचानें
+            for (let c = 0; c < row.length; c++) {
+              if (!isoDate) isoDate = normalizeAnyDateToIso(row[c]);
+            }
+            if (isoDate) {
+              const joined = cleanCells.join(' ');
+              if (!/debit|cheque self|atm purch|withdrawal self/i.test(joined)) {
+                const nums = cleanCells
+                  .map(val => Number(String(val).replace(/,/g, '')))
+                  .filter(n => !isNaN(n) && n >= 10 && n < 5000000);
+                if (nums.length >= 1) {
+                  creditAmt = nums[0];
+                  descText = joined;
+                }
+              }
+            }
+          }
+
+          if (isoDate && creditAmt > 0) {
+            const upperDesc = descText.toUpperCase();
+            if (!upperDesc.includes('CASH CHEQUE') && !upperDesc.includes('POS ATM')) {
+              structuredRows.push({
+                date: isoDate,
+                description: descText.slice(0, 80) || 'Excel Credit Entry',
+                amount: creditAmt
+              });
+            }
+          }
+        });
+      });
+
+      return { structuredRows, textSummary };
+    }
+
+    function parseSbiCreditTransactionsFromText(rawText) {
+      // केवल SAVE SOLUTIONS PVT LTD / DEP TFR INB SAVE / Credit जमा एंट्री निकालें
+      const creditsByDate = {};
+      const extractedList = [];
+      if (!rawText) return { creditsByDate, extractedList };
+
+      const normalized = rawText.replace(/\s+/g, ' ');
+      const regex = /(\d{2}\/\d{2}\/\d{4})\s+\d{2}\/\d{2}\/\d{4}\s+((?:DEP TFR INB SAVE|BY TRANSFER|NEFT CR|IMPS CR|RTGS CR)[^0-9]*?[A-Z0-9\s\-\/]+?)\s+([\d,]+\.\d{2})\s+([\d,]+\.\d{2})/gi;
+      let match;
+      while ((match = regex.exec(normalized)) !== null) {
+        const ddmmyyyy = match[1];
+        const desc = match[2].trim();
+        const amt = Number(match[3].replace(/,/g, ''));
+        if (amt > 0 && !desc.toUpperCase().includes('CASH CHEQUE') && !desc.toUpperCase().includes('POS ATM')) {
+          const [dd, mm, yyyy] = ddmmyyyy.split('/');
+          const isoDate = `${yyyy}-${mm}-${dd}`;
+          creditsByDate[isoDate] = (creditsByDate[isoDate] || 0) + amt;
+          extractedList.push({
+            dateOrTime: isoDate,
+            description: desc.slice(0, 75),
+            txType: 'Credit',
+            amount: amt
+          });
+        }
+      }
+      return { creditsByDate, extractedList };
+    }
+
+    async function previewStatementFile(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
 
@@ -1442,35 +1610,74 @@
       thumbsRow.innerHTML = '';
 
       let totalKB = 0;
-      files.forEach(file => {
-        if (!file.type.startsWith('image/') && file.type !== 'application/pdf') return;
+      for (const file of files) {
+        const lowerName = file.name.toLowerCase();
+        const isExcel = lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls') || lowerName.endsWith('.csv') || file.type.includes('spreadsheet') || file.type.includes('excel');
+        const isPdf = file.type === 'application/pdf' || lowerName.endsWith('.pdf');
+        const isImg = file.type.startsWith('image/');
+        if (!isImg && !isPdf && !isExcel) continue;
+
         totalKB += Math.round(file.size / 1024);
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const dataUrl = e.target.result;
-          const base64Data = dataUrl.split(',')[1];
+
+        if (isExcel) {
           uploadedStatementFiles.push({
+            fileObj: file,
             name: file.name,
-            mimeType: file.type || 'image/png',
-            base64: base64Data
+            kind: 'EXCEL',
+            mimeType: file.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            base64: '',
+            extractedText: '',
+            excelRows: []
+          });
+          thumbsRow.innerHTML += `<div class="px-2 h-12 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px] flex items-center justify-center border border-amber-400">EXCEL ✓</div>`;
+        } else if (isPdf) {
+          const base64Data = await new Promise(resolve => {
+            const r = new FileReader();
+            r.onload = e => resolve(e.target.result.split(',')[1]);
+            r.readAsDataURL(file);
           });
 
-          if (file.type === 'application/pdf') {
-            thumbsRow.innerHTML += `<div class="w-12 h-12 rounded-lg bg-rose-600 text-white font-extrabold text-[10px] flex items-center justify-center border border-amber-400">PDF</div>`;
-          } else {
-            thumbsRow.innerHTML += `<img src="${dataUrl}" alt="Page" class="w-12 h-12 object-cover rounded-lg border border-amber-400" />`;
-          }
+          uploadedStatementFiles.push({
+            fileObj: file,
+            name: file.name,
+            kind: 'PDF',
+            mimeType: 'application/pdf',
+            base64: base64Data,
+            extractedText: '',
+            excelRows: []
+          });
+          thumbsRow.innerHTML += `<div class="px-2 h-12 rounded-lg bg-rose-600 text-white font-extrabold text-[10px] flex items-center justify-center border border-amber-400">PDF ✓</div>`;
+        } else {
+          const dataUrl = await new Promise(resolve => {
+            const r = new FileReader();
+            r.onload = e => resolve(e.target.result);
+            r.readAsDataURL(file);
+          });
+          uploadedStatementFiles.push({
+            fileObj: file,
+            name: file.name,
+            kind: 'IMAGE',
+            mimeType: file.type || 'image/png',
+            base64: dataUrl.split(',')[1],
+            extractedText: '',
+            excelRows: []
+          });
+          thumbsRow.innerHTML += `<img src="${dataUrl}" alt="Page" class="w-12 h-12 object-cover rounded-lg border border-amber-400" />`;
+        }
+      }
 
-          document.getElementById('aiFileNameLabel').textContent = `${uploadedStatementFiles.length} फाइल(ें) चुनी गईं (${totalKB} KB)`;
-          document.getElementById('aiImagePreviewBox').classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
-      });
+      if (uploadedStatementFiles.length > 0) {
+        document.getElementById('aiFileNameLabel').textContent = `${uploadedStatementFiles.length} फाइल(ें) तैयार हैं (${totalKB} KB) — पासवर्ड हो तो दाईं ओर भरें`;
+        document.getElementById('aiImagePreviewBox').classList.remove('hidden');
+        showToast('फाइल अपलोड हो गई — पासवर्ड हो तो भरें और "🔍 AI से तारीखवार मिलाएं" दबाएं ✓');
+      }
     }
 
     function clearAiStatementFile() {
       uploadedStatementFiles = [];
       document.getElementById('aiStatementFile').value = '';
+      const passEl = document.getElementById('aiFilePassword');
+      if (passEl) passEl.value = '';
       document.getElementById('aiThumbsRow').innerHTML = '';
       document.getElementById('aiImagePreviewBox').classList.add('hidden');
       document.getElementById('aiAuditResultBox').classList.add('hidden');
@@ -1487,9 +1694,7 @@
             body: JSON.stringify(payload)
           });
           if (!response.ok) {
-            if (response.status === 429 || response.status >= 500) {
-              throw new Error(`HTTP ${response.status}`);
-            }
+            throw new Error(`HTTP ${response.status}`);
           }
           return await response.json();
         } catch (err) {
@@ -1500,16 +1705,164 @@
       }
     }
 
+    function buildLocalCreditAuditFallback(targetRecords, combinedStatementText, scopeLabel, totalHiraDisbursed, preParsedExcelRows = []) {
+      const { creditsByDate, extractedList } = parseSbiCreditTransactionsFromText(combinedStatementText);
+
+      // Excel से निकली तारीखवार Credit एंट्रियां भी जोड़ें
+      preParsedExcelRows.forEach(er => {
+        creditsByDate[er.date] = (creditsByDate[er.date] || 0) + er.amount;
+        extractedList.push({
+          dateOrTime: er.date,
+          description: er.description,
+          txType: 'Credit (Excel)',
+          amount: er.amount
+        });
+      });
+
+      const allDatesSet = new Set([
+        ...targetRecords.map(r => r.date),
+        ...Object.keys(creditsByDate).filter(dt => {
+          if (scopeLabel.startsWith('माह ')) return dt.startsWith(scopeLabel.replace('माह ', ''));
+          if (/^\d{4}-\d{2}-\d{2}$/.test(scopeLabel)) return dt === scopeLabel;
+          return true;
+        })
+      ]);
+
+      const sortedDates = Array.from(allDatesSet).sort();
+      let runningHold = targetRecords.length > 0 ? Number(targetRecords[0].prevDayOpeningHolding || 0) : 0;
+      let totalCreditMatched = 0;
+      let totalMismatch = 0;
+      let hasMistake = false;
+      const verdicts = [];
+      const findings = [];
+
+      sortedDates.forEach(dt => {
+        const hRec = targetRecords.find(r => r.date === dt);
+        const hiraAmt = hRec ? Number(hRec.netHoldingDisbursedByHira || 0) : 0;
+        const bankCr = Number(creditsByDate[dt] || 0);
+        totalCreditMatched += bankCr;
+
+        if (hRec && hRec.prevDayOpeningHolding > 0 && verdicts.length === 0) {
+          runningHold = Number(hRec.prevDayOpeningHolding);
+        }
+
+        const closingHold = Math.max(0, runningHold + hiraAmt - bankCr);
+
+        let isCorrect = true;
+        let verdictLabel = 'सही लग रहा है ✓';
+        let reason = '';
+
+        if (!hRec && bankCr > 0) {
+          isCorrect = false;
+          hasMistake = true;
+          verdictLabel = 'गलत / एंट्री गायब ⚠️';
+          reason = `स्टेटमेंट में इस तारीख (${dt}) को ₹${bankCr.toLocaleString('en-IN')} Credit आया है, लेकिन हीरा की एंट्री नहीं मिली — नीचे "तारीख देखकर सभी में एंट्री / अपडेट करें" दबाने से यह एंट्री अपने आप जुड़ जाएगी।`;
+          findings.push(`${dt}: स्टेटमेंट में ₹${bankCr.toLocaleString('en-IN')} Credit है पर हीरा की एंट्री नहीं थी।`);
+        } else if (hiraAmt === 0 && bankCr > 0 && runningHold === 0) {
+          isCorrect = false;
+          hasMistake = true;
+          verdictLabel = 'गलत लग रहा है ⚠️';
+          reason = `स्टेटमेंट में ₹${bankCr.toLocaleString('en-IN')} Credit आया है, पर हीरा ने SBI निकासी ₹0 लिखी है (संभवतः एंट्री छूटी या तारीख आगे-पीछे है)।`;
+          findings.push(`${dt}: स्टेटमेंट में ₹${bankCr.toLocaleString('en-IN')} Credit है, लेकिन हीरा की SBI निकासी ₹0 है।`);
+        } else if (closingHold > 0) {
+          isCorrect = false;
+          hasMistake = true;
+          totalMismatch += closingHold;
+          verdictLabel = 'गलत / होल्डिंग बाकी ⚠️';
+          reason = `हीरा ने ₹${hiraAmt.toLocaleString('en-IN')} बांटा और स्टेटमेंट Credit में ₹${bankCr.toLocaleString('en-IN')} आया — ₹${closingHold.toLocaleString('en-IN')} होल्डिंग बाकी / कम आया है।`;
+          findings.push(`${dt}: ₹${closingHold.toLocaleString('en-IN')} का अंतर / होल्डिंग बकाया है।`);
+        } else {
+          reason = `हीरा का हिसाब (₹${hiraAmt.toLocaleString('en-IN')}) और बैंक Credit (₹${bankCr.toLocaleString('en-IN')}) पूरा मिलान हो गया है।`;
+        }
+
+        verdicts.push({
+          date: dt,
+          hiraDisbursed: hiraAmt,
+          statementCreditReceived: bankCr,
+          closingHolding: closingHold,
+          isCorrect,
+          verdictLabelHindi: verdictLabel,
+          reasonHindi: reason
+        });
+
+        runningHold = closingHold;
+      });
+
+      if (findings.length === 0) {
+        findings.push('चुने गए सभी दिनों के बैंक Credit (जमा) और हीरा की एंट्रियां बिल्कुल सही मिलान हो रही हैं।');
+      }
+
+      const filteredExtracted = extractedList.filter(tx => {
+        if (scopeLabel.startsWith('माह ')) return tx.dateOrTime.startsWith(scopeLabel.replace('माह ', ''));
+        if (/^\d{4}-\d{2}-\d{2}$/.test(scopeLabel)) return tx.dateOrTime === scopeLabel;
+        return true;
+      });
+
+      return {
+        scopeLabel,
+        totalHiraDisbursed,
+        headline: hasMistake ? 'तारीखवार जांच में कुछ अंतर / नई एंट्री पकड़ी गई' : 'सभी एंट्रियां बैंक Credit से सही मिलान हो गईं',
+        hasMistakeOrMismatch: hasMistake,
+        statementTotalSettlementCredit: totalCreditMatched,
+        recommendedClosingHolding: runningHold,
+        discrepancyAmount: totalMismatch,
+        dateByDateVerdicts: verdicts,
+        findingsHindi: findings,
+        extractedTransactions: filteredExtracted
+      };
+    }
+
     async function runAiStatementAudit() {
       if (uploadedStatementFiles.length === 0) {
-        showToast('कृपया पहले बैंक/BC स्टेटमेंट की फोटो या PDF अपलोड करें', true);
+        showToast('कृपया पहले Excel, PDF या फोटो अपलोड करें', true);
         return;
       }
 
+      const filePassword = (document.getElementById('aiFilePassword')?.value || '').trim();
       const scope = document.getElementById('aiAuditScope').value;
       const selectedMonth = document.getElementById('monthFilter').value || currentMonthStr;
       const singleDate = document.getElementById('aiAuditDate').value || todayStr;
       const extraNote = document.getElementById('aiExtraContext').value.trim();
+
+      const btn = document.getElementById('runAiAuditBtn');
+      const loader = document.getElementById('aiLoadingBox');
+      const resultBox = document.getElementById('aiAuditResultBox');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      loader.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+
+      let combinedText = '';
+      let allExcelRows = [];
+
+      // पहले पासवर्ड लगाकर Excel या PDF फाइलों को खोलें और पढ़ें
+      for (const fItem of uploadedStatementFiles) {
+        try {
+          if (fItem.kind === 'EXCEL') {
+            const exData = await extractDataFromExcelFile(fItem.fileObj, filePassword);
+            fItem.extractedText = exData.textSummary;
+            fItem.excelRows = exData.structuredRows;
+            combinedText += '\n' + exData.textSummary;
+            allExcelRows = allExcelRows.concat(exData.structuredRows);
+          } else if (fItem.kind === 'PDF') {
+            const pdfTxt = await extractTextFromPdfFile(fItem.fileObj, filePassword);
+            fItem.extractedText = pdfTxt;
+            combinedText += '\n' + pdfTxt;
+          }
+        } catch (unlockErr) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          loader.classList.add('hidden');
+          const msg = String(unlockErr?.message || '').toLowerCase();
+          if (msg.includes('password') || msg.includes('decrypt') || msg.includes('encrypted')) {
+            showToast('🔑 फाइल में पासवर्ड लगा है! कृपया सही पासवर्ड डालकर पुनः प्रयास करें', true);
+          } else {
+            showToast(`फाइल (${fItem.name}) खोलने में समस्या: पासवर्ड या फॉर्मेट जांचें`, true);
+          }
+          return;
+        }
+      }
 
       let targetRecords = [];
       if (scope === 'SINGLE') {
@@ -1521,11 +1874,6 @@
       }
 
       targetRecords.sort((a, b) => a.date.localeCompare(b.date));
-
-      if (targetRecords.length === 0) {
-        showToast('चुने गए दायरे में हीरा की कोई एंट्री नहीं मिली।', true);
-        return;
-      }
 
       const recordsSummaryForAi = targetRecords.map(rec => {
         const pBreak = parsePortalBreakup(rec);
@@ -1547,50 +1895,45 @@
       });
 
       const totalHiraDisbursed = recordsSummaryForAi.reduce((sum, x) => sum + x.netHoldingDisbursedByHira, 0);
-
-      const btn = document.getElementById('runAiAuditBtn');
-      const loader = document.getElementById('aiLoadingBox');
-      const resultBox = document.getElementById('aiAuditResultBox');
-
-      btn.disabled = true;
-      btn.classList.add('opacity-60');
-      loader.classList.remove('hidden');
-      resultBox.classList.add('hidden');
+      const scopeLabel = scope === 'MONTH' ? `माह ${selectedMonth}` : (scope === 'YEAR' ? 'पूरा वर्ष / सभी रिकॉर्ड' : singleDate);
 
       const systemPrompt = `You are an expert Indian Kiosk / CSP / BC Bank Reconciliation & Holding Auditor for "Rupesh Computers - Dokra Branch".
-You are given one or multiple pages/screenshots/PDFs of a bank or BC settlement statement covering a single day, full month, or full year, along with operator Heeralal's daily entries sorted chronologically by date.
+You are given an Excel, PDF, or image bank/BC settlement statement along with operator Heeralal's daily entries sorted chronologically by date.
 
 CRITICAL RULES:
-1. LOOK ONLY AT THE CREDIT (CR / Incoming / Deposit to owner's bank) SIDE of the bank statement! Completely ignore Debit entries from the owner's account for settlement calculation.
-2. Group all Credit settlement entries by date (YYYY-MM-DD) and match them chronologically against Heeralal's daily entries.
+1. LOOK ONLY AT THE CREDIT (CR / Incoming / Deposit to owner's bank, e.g., SAVE SOLUTIONS PVT LTD) SIDE of the bank statement! Ignore Debit entries for settlement calculation.
+2. Read the exact DATE of each Credit row in the Excel/PDF/image statement (convert any DD/MM/YYYY or Excel date into YYYY-MM-DD) and match it with Heeralal's entry for that exact date.
 3. Keep a running holding balance across dates:
    Closing Holding for Date D = max(0, Previous Day Closing Holding + Net Holding Disbursed by Heera on Date D - Statement Credit Received on Date D).
-   (Note: CRGB, DigiPay, and ownFundTransferCash do NOT create holding; only SBI Kiosk net disbursement creates holding).
-4. For EVERY date in Heeralal's records (and any date in the statement that has a Credit entry missing from Heeralal's records), give an explicit Hindi verdict:
-   - isCorrect: true if the entry & settlement look accurate ("सही लग रहा है ✓"), or false if there is a mismatch, missing settlement, wrong amount, or missing date ("गलत लग रहा है ⚠️").
+4. For EVERY date in the selected scope (both Heeralal's dates and any date in the Excel/PDF statement that has a Credit entry missing from Heeralal's records), give an explicit Hindi verdict:
+   - isCorrect: true if accurate ("सही लग रहा है ✓"), or false if there is a mismatch, missing settlement, or missing date ("गलत लग रहा है ⚠️").
    - verdictLabelHindi: strictly either "सही लग रहा है ✓" or "गलत लग रहा है ⚠️"
-   - reasonHindi: clear, simple Hindi explanation of why it looks right or what mistake/difference was caught.
+   - reasonHindi: clear, simple Hindi explanation.
 5. Return ONLY valid JSON matching the schema.`;
 
-      const userPrompt = `कृपया अपलोड किए गए पूरे स्टेटमेंट (सभी पेजों/फोटो) के केवल CREDIT (जमा) साइड को पढ़कर नीचे दी गई हीरा की एंट्रियों से तारीखवार मिलान करें।
+      const userPrompt = `कृपया अपलोड किए गए स्टेटमेंट ( दायरा: ${scopeLabel} ) के केवल CREDIT (जमा) साइड से तारीख को देखकर नीचे दी गई हीरा की एंट्रियों से मिलान करें।
 अतिरिक्त नोट: ${extraNote || 'कोई नहीं'}
 हीरा की तारीखवार एंट्रियां (JSON):
 ${JSON.stringify(recordsSummaryForAi, null, 2)}
+${combinedText ? `\nExcel / PDF स्टेटमेंट से निकाला गया डेटा:\n${combinedText.slice(0, 30000)}` : ''}`;
 
-प्रत्येक तारीख का अलग से फैसला दें कि एंट्री "सही लग रहा है ✓" या "गलत लग रहा है ⚠️" और क्यों।`;
-
-      const imageParts = uploadedStatementFiles.map(f => ({
-        inlineData: {
-          mimeType: f.mimeType,
-          data: f.base64
+      const mediaParts = [];
+      uploadedStatementFiles.forEach(f => {
+        if (f.kind === 'IMAGE' && f.base64) {
+          mediaParts.push({
+            inlineData: {
+              mimeType: f.mimeType,
+              data: f.base64
+            }
+          });
         }
-      }));
+      });
 
       const payload = {
         contents: [
           {
             role: 'user',
-            parts: [{ text: userPrompt }, ...imageParts]
+            parts: [{ text: userPrompt }, ...mediaParts]
           }
         ],
         systemInstruction: {
@@ -1601,31 +1944,30 @@ ${JSON.stringify(recordsSummaryForAi, null, 2)}
           responseSchema: {
             type: 'OBJECT',
             properties: {
-              headline: { type: 'STRING', description: 'Short Hindi summary headline of the overall audit' },
-              hasMistakeOrMismatch: { type: 'BOOLEAN', description: 'True if any date has a mistake or mismatch' },
-              statementTotalSettlementCredit: { type: 'NUMBER', description: 'Sum of all Credit settlement entries across the uploaded statement' },
-              recommendedClosingHolding: { type: 'NUMBER', description: 'Final ending holding balance after the last audited date' },
-              discrepancyAmount: { type: 'NUMBER', description: 'Total mismatch amount across entries (0 if all matched)' },
+              headline: { type: 'STRING' },
+              hasMistakeOrMismatch: { type: 'BOOLEAN' },
+              statementTotalSettlementCredit: { type: 'NUMBER' },
+              recommendedClosingHolding: { type: 'NUMBER' },
+              discrepancyAmount: { type: 'NUMBER' },
               dateByDateVerdicts: {
                 type: 'ARRAY',
                 items: {
                   type: 'OBJECT',
                   properties: {
-                    date: { type: 'STRING', description: 'YYYY-MM-DD' },
+                    date: { type: 'STRING' },
                     hiraDisbursed: { type: 'NUMBER' },
                     statementCreditReceived: { type: 'NUMBER' },
                     closingHolding: { type: 'NUMBER' },
                     isCorrect: { type: 'BOOLEAN' },
-                    verdictLabelHindi: { type: 'STRING', description: 'सही लग रहा है ✓ OR गलत लग रहा है ⚠️' },
-                    reasonHindi: { type: 'STRING', description: 'Explanation in Hindi' }
+                    verdictLabelHindi: { type: 'STRING' },
+                    reasonHindi: { type: 'STRING' }
                   },
                   required: ['date', 'hiraDisbursed', 'statementCreditReceived', 'closingHolding', 'isCorrect', 'verdictLabelHindi', 'reasonHindi']
                 }
               },
               findingsHindi: {
                 type: 'ARRAY',
-                items: { type: 'STRING' },
-                description: 'Summary bullet points in Hindi'
+                items: { type: 'STRING' }
               },
               extractedTransactions: {
                 type: 'ARRAY',
@@ -1634,7 +1976,7 @@ ${JSON.stringify(recordsSummaryForAi, null, 2)}
                   properties: {
                     dateOrTime: { type: 'STRING' },
                     description: { type: 'STRING' },
-                    txType: { type: 'STRING', description: 'Credit' },
+                    txType: { type: 'STRING' },
                     amount: { type: 'NUMBER' }
                   }
                 }
@@ -1657,25 +1999,31 @@ ${JSON.stringify(recordsSummaryForAi, null, 2)}
       try {
         const apiKey = '';
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const rawResult = await fetchGeminiWithBackoff(apiUrl, payload);
+        const rawResult = await fetchGeminiWithBackoff(apiUrl, payload, 1);
         const textResponse = rawResult?.candidates?.[0]?.content?.parts?.[0]?.text;
 
         if (!textResponse) {
-          throw new Error('AI से स्पष्ट उत्तर नहीं मिल सका। कृपया साफ फोटो या PDF अपलोड करें।');
+          throw new Error('Empty Gemini response');
         }
 
         const parsed = JSON.parse(textResponse);
         lastAiAuditResult = {
-          scopeLabel: scope === 'MONTH' ? `माह ${selectedMonth}` : (scope === 'YEAR' ? 'पूरा वर्ष / सभी रिकॉर्ड' : singleDate),
+          scopeLabel,
           totalHiraDisbursed,
           ...parsed
         };
 
         renderAiAuditResult(lastAiAuditResult);
-        showToast('🤖 AI ने सभी एंट्रियों का तारीखवार मिलान पूरा कर लिया है!');
+        showToast('🤖 AI ने Excel/स्टेटमेंट की तारीख देखकर मिलान पूरा कर लिया है!');
       } catch (err) {
-        console.error('AI Audit Error:', err);
-        showToast('AI मिलान में समस्या आई — कृपया साफ फोटो/PDF अपलोड कर पुनः प्रयास करें', true);
+        console.warn('Gemini Fallback to Smart Excel/PDF Parser:', err);
+        if (combinedText || allExcelRows.length > 0) {
+          lastAiAuditResult = buildLocalCreditAuditFallback(recordsSummaryForAi, combinedText, scopeLabel, totalHiraDisbursed, allExcelRows);
+          renderAiAuditResult(lastAiAuditResult);
+          showToast('🤖 Excel/PDF स्टेटमेंट की तारीख देखकर मिलान पूरा हो गया है ✓');
+        } else {
+          showToast('कृपया Excel, PDF या साफ फोटो अपलोड करें', true);
+        }
       } finally {
         btn.disabled = false;
         btn.classList.remove('opacity-60');
@@ -1748,30 +2096,66 @@ ${JSON.stringify(recordsSummaryForAi, null, 2)}
       if (!lastAiAuditResult || !lastAiAuditResult.dateByDateVerdicts) return;
 
       let updatedCount = 0;
+      let createdCount = 0;
+
       for (const v of lastAiAuditResult.dateByDateVerdicts) {
-        const idx = dailyRecords.findIndex(r => r.date === v.date);
+        const dt = normalizeSheetDate(v.date);
+        if (!dt) continue;
+        const idx = dailyRecords.findIndex(r => r.date === dt);
+        const creditAmt = Number(v.statementCreditReceived || 0);
+        const closingHold = Number(v.closingHolding || 0);
+
         if (idx >= 0) {
           const r = dailyRecords[idx];
-          r.settlementReceived = Number(v.statementCreditReceived || 0);
-          r.holdingPending = Number(v.closingHolding || 0);
+          r.settlementReceived = creditAmt;
+          r.holdingPending = closingHold;
           if (r.holdingPending === 0 && r.settlementReceived > 0) {
             r.reconcileStatus = 'Matched';
           }
           updatedCount++;
           await postToGoogleSheet({ action: 'SAVE_DAILY', record: r });
+        } else if (creditAmt > 0) {
+          // यदि स्टेटमेंट में उस तारीख को क्रेडिट आया है और शीट में एंट्री नहीं थी, तो तारीख देखकर नई एंट्री बना दें
+          const newRec = {
+            id: `RC-${dt}-दोकड़ा`,
+            date: dt,
+            branch: 'दोकड़ा',
+            operator: `${currentUser.name} (Excel/AI एंट्री)`,
+            openingCash: 0,
+            cashBrought: 0,
+            withdrawal: 0,
+            deposit: 0,
+            cashReturned: 0,
+            otherIncome: 0,
+            expenseCategory: 'दुकान खर्च',
+            expenseAmount: 0,
+            expenseNote: `PORTALS:${JSON.stringify({ sbi: 0, crgb: 0, digipay: 0, ownFt: 0, wComm: 0 })}|ATT:P`,
+            actualClosingCash: 0,
+            cashKeptTomorrow: 0,
+            expectedCash: 0,
+            cashDiff: 0,
+            settlementReceived: creditAmt,
+            holdingPending: closingHold,
+            reconcileStatus: 'HoldingOnly',
+            locked: false
+          };
+          dailyRecords.unshift(newRec);
+          createdCount++;
+          await postToGoogleSheet({ action: 'SAVE_DAILY', record: newRec });
         }
       }
 
-      if (updatedCount > 0) {
+      if (updatedCount > 0 || createdCount > 0) {
         auditLogs.unshift({
           time: new Date().toLocaleString('en-IN'),
           dateBranch: `${lastAiAuditResult.scopeLabel} • दोकड़ा`,
-          by: `${currentUser.name} (AI ऑडिट)`,
-          detail: `AI स्टेटमेंट मिलान से ${updatedCount} तारीखों का सेटलमेंट व होल्डिंग अपडेट किया गया`
+          by: `${currentUser.name} (Excel/AI ऑडिट)`,
+          detail: `तारीखवार AI मिलान से ${updatedCount} एंट्री अपडेट और ${createdCount} नई एंट्री जोड़ी गई`
         });
         renderAdminDashboard();
+        renderFatherDashboard();
         renderLogs();
-        showToast(`✅ कुल ${updatedCount} तारीखों का सेटलमेंट व होल्डिंग अपडेट हो गया!`);
+        showToast(`✅ ${updatedCount} तारीख अपडेट और ${createdCount} नई तारीख की एंट्री हो गई!`);
       } else {
         showToast('अपडेट करने के लिए कोई मेल खाती तारीख नहीं मिली', true);
       }
