@@ -879,50 +879,59 @@
                   🤖
                 </div>
                 <div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-amber-300">AI स्मार्ट बैंक स्टेटमेंट व होल्डिंग ऑडिट (केवल Credit साइड मिलान)</h3>
-                  <p class="text-xs text-slate-300">अपने बैंक/BC स्टेटमेंट की फोटो या स्क्रीनशॉट अपलोड करें — AI स्टेटमेंट का केवल <strong>Credit (जमा) साइड</strong> पढ़कर हीरा की एंट्री से मिलाएगा!</p>
+                  <h3 class="text-base sm:text-lg font-extrabold text-amber-300">AI स्मार्ट बैंक स्टेटमेंट व होल्डिंग ऑडिट (1 दिन, पूरा माह या साल)</h3>
+                  <p class="text-xs text-slate-300">बैंक/BC स्टेटमेंट की एक या कई फोटो / स्क्रीनशॉट / PDF अपलोड करें — AI केवल <strong>Credit (जमा) साइड</strong> पढ़कर हर तारीख की एंट्री का अलग से <strong>सही या गलत</strong> मिलान दिखाएगा!</p>
                 </div>
               </div>
               <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-800 text-amber-200 border border-indigo-600">
-                Gemini AI Vision सक्रिय
+                Multi-Page / Full Month & Year AI
               </span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
               <div class="md:col-span-3">
-                <label class="block text-xs font-bold text-indigo-200 mb-1">1. किस तारीख से मिलान करना है?</label>
-                <input type="date" id="aiAuditDate" class="w-full px-3 py-2.5 rounded-xl border border-indigo-400 bg-slate-800 text-white text-sm font-extrabold" />
+                <label class="block text-xs font-bold text-indigo-200 mb-1">1. मिलान का दायरा चुनें</label>
+                <select id="aiAuditScope" onchange="toggleAiScopeInputs()" class="w-full px-3 py-2.5 rounded-xl border border-indigo-400 bg-slate-800 text-white text-xs sm:text-sm font-extrabold">
+                  <option value="MONTH">पूरा चुना हुआ माह (Full Month)</option>
+                  <option value="YEAR">पूरा साल / सभी एंट्रियां (Full Year / All)</option>
+                  <option value="SINGLE">केवल 1 विशेष तारीख (Single Date)</option>
+                </select>
               </div>
 
-              <div class="md:col-span-5">
-                <label class="block text-xs font-bold text-indigo-200 mb-1">2. स्टेटमेंट फोटो / स्क्रीनशॉट चुनें (JPG, PNG, WebP)</label>
-                <input type="file" id="aiStatementFile" accept="image/*" onchange="previewStatementFile(event)"
+              <div id="aiSingleDateBox" class="hidden md:col-span-2">
+                <label class="block text-xs font-bold text-indigo-200 mb-1">तारीख चुनें</label>
+                <input type="date" id="aiAuditDate" class="w-full px-2.5 py-2.5 rounded-xl border border-indigo-400 bg-slate-800 text-white text-xs font-extrabold" />
+              </div>
+
+              <div id="aiFileColBox" class="md:col-span-5">
+                <label class="block text-xs font-bold text-indigo-200 mb-1">2. स्टेटमेंट अपलोड करें (1 या कई फोटो / PDF चुनें)</label>
+                <input type="file" id="aiStatementFile" accept="image/*,application/pdf" multiple onchange="previewStatementFile(event)"
                   class="w-full px-3 py-2 rounded-xl border border-indigo-400 bg-slate-800 text-xs text-slate-200 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer" />
               </div>
 
               <div class="md:col-span-4 flex items-center gap-2">
                 <button type="button" id="runAiAuditBtn" onclick="runAiStatementAudit()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-4 rounded-xl shadow-md transition text-sm flex items-center justify-center gap-2">
-                  <span>🔍 AI से मिलान करें और गलती पकड़ें</span>
+                  <span>🔍 AI से सारी एंट्री मिलाएं</span>
                 </button>
               </div>
 
               <div class="md:col-span-12">
-                <input type="text" id="aiExtraContext" placeholder="वैकल्पिक नोट (जैसे: कल की बची होल्डिंग ₹12,500 थी, या केवल SBI क्रेडिट देखना है)"
+                <input type="text" id="aiExtraContext" placeholder="वैकल्पिक नोट (जैसे: महीने के शुरू में ओपनिंग होल्डिंग ₹10,000 थी, या केवल SBI Kiosk Credit देखना है)"
                   class="w-full px-3.5 py-2 rounded-xl border border-indigo-700 bg-slate-800/80 text-xs text-white placeholder-slate-400" />
               </div>
             </div>
 
-            <!-- Selected Image Preview Strip -->
-            <div id="aiImagePreviewBox" class="hidden flex items-center justify-between bg-slate-800/90 border border-indigo-700 rounded-xl p-2.5">
+            <!-- Selected Files Preview Strip -->
+            <div id="aiImagePreviewBox" class="hidden flex flex-wrap items-center justify-between gap-2 bg-slate-800/90 border border-indigo-700 rounded-xl p-2.5">
               <div class="flex items-center gap-3">
-                <img id="aiStatementThumb" src="" alt="Statement Preview" class="w-14 h-14 object-cover rounded-lg border border-amber-400" />
+                <div id="aiThumbsRow" class="flex items-center gap-1.5"></div>
                 <div class="text-xs">
-                  <strong id="aiFileNameLabel" class="block text-amber-300">स्टेटमेंट तैयार है</strong>
-                  <span class="text-slate-400">अब "AI से मिलान करें" बटन दबाएं</span>
+                  <strong id="aiFileNameLabel" class="block text-amber-300">स्टेटमेंट फाइलें तैयार हैं</strong>
+                  <span class="text-slate-400">अब "AI से सारी एंट्री मिलाएं" बटन दबाएं</span>
                 </div>
               </div>
               <button type="button" onclick="clearAiStatementFile()" class="text-xs font-bold text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-lg bg-slate-900">
-                हटाएं ✕
+                सभी हटाएं ✕
               </button>
             </div>
 
@@ -930,7 +939,7 @@
             <div id="aiLoadingBox" class="hidden bg-indigo-900/70 border border-indigo-500 rounded-xl p-4 flex items-center gap-3">
               <div class="w-6 h-6 border-4 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
               <div class="text-xs sm:text-sm font-bold text-amber-200">
-                AI आपके बैंक स्टेटमेंट के एक-एक ट्रांज़ैक्शन को पढ़ रहा है और हीरा की एंट्री व होल्डिंग से मिलान कर रहा है... कृपया प्रतीक्षा करें।
+                AI आपके पूरे स्टेटमेंट के Credit (जमा) साइड को पढ़ रहा है और हर तारीख की एंट्री का अलग से मिलान कर रहा है... कृपया प्रतीक्षा करें।
               </div>
             </div>
 
@@ -938,7 +947,7 @@
             <div id="aiAuditResultBox" class="hidden bg-white text-slate-900 rounded-2xl p-4 sm:p-5 border-2 border-amber-400 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                 <div>
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">AI ऑडिट व होल्डिंग मिलान रिपोर्ट</span>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">AI ऑडिट व होल्डिंग मिलान रिपोर्ट (केवल Credit साइड)</span>
                   <h4 id="aiResultHeadline" class="text-base sm:text-lg font-black text-slate-950">मिलान रिपोर्ट</h4>
                 </div>
                 <span id="aiMismatchBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
@@ -949,40 +958,63 @@
               <!-- 4 Key Comparison Cards -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <span class="text-slate-500 font-bold block">हीरा ने पोर्टल पर बांटा (Net)</span>
+                  <span class="text-slate-500 font-bold block">हीरा ने कुल बांटा (SBI Net)</span>
                   <strong id="aiHiraDisbursed" class="text-base font-black text-slate-900">₹0</strong>
                 </div>
                 <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
-                  <span class="text-blue-800 font-bold block">स्टेटमेंट में कुल आया (Credit)</span>
+                  <span class="text-blue-800 font-bold block">स्टेटमेंट में कुल Credit आया</span>
                   <strong id="aiBankCredit" class="text-base font-black text-blue-900">₹0</strong>
                 </div>
                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-300">
-                  <span class="text-amber-900 font-bold block">सही होल्डिंग बचना चाहिए</span>
+                  <span class="text-amber-900 font-bold block">कुल शेष होल्डिंग बचना चाहिए</span>
                   <strong id="aiCalcHolding" class="text-base font-black text-amber-950">₹0</strong>
                 </div>
                 <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
-                  <span class="text-rose-800 font-bold block">हीरा की एंट्री में अंतर</span>
+                  <span class="text-rose-800 font-bold block">कुल अंतर / गड़बड़ी</span>
                   <strong id="aiDiffAmt" class="text-base font-black text-rose-700">₹0</strong>
+                </div>
+              </div>
+
+              <!-- SEPARATE DATE-BY-DATE VERDICT TABLE (सही लग रहा है या गलत लग रहा है) -->
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-950">📋 तारीखवार AI मिलान विवरण (हर एंट्री अलग-अलग — सही या गलत):</div>
+                  <span class="text-[11px] font-bold text-slate-500">केवल बैंक Credit साइड से मिलान</span>
+                </div>
+                <div class="overflow-x-auto rounded-xl border-2 border-slate-300">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-900 text-white">
+                        <th class="p-2.5">दिनांक</th>
+                        <th class="p-2.5">हीरा की एंट्री (SBI बांटा)</th>
+                        <th class="p-2.5">स्टेटमेंट Credit आया</th>
+                        <th class="p-2.5">बची होल्डिंग</th>
+                        <th class="p-2.5 text-center">AI फैसला (सही / गलत)</th>
+                        <th class="p-2.5">AI टिप्पणी / कारण</th>
+                      </tr>
+                    </thead>
+                    <tbody id="aiDateVerdictBody" class="divide-y divide-slate-200"></tbody>
+                  </table>
                 </div>
               </div>
 
               <!-- AI Detected Mistakes / Findings List -->
               <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2">
-                <div class="text-xs font-extrabold text-slate-900">🔎 AI द्वारा पकड़ी गई मुख्य बातें व गलतियाँ:</div>
+                <div class="text-xs font-extrabold text-slate-900">🔎 AI द्वारा पकड़ी गई मुख्य बातें व सारांश:</div>
                 <ul id="aiFindingsList" class="text-xs sm:text-sm text-slate-800 space-y-1.5 list-disc pl-5"></ul>
               </div>
 
-              <!-- Extracted Transactions Table -->
+              <!-- Extracted Credit Transactions Table -->
               <div class="space-y-1.5">
-                <div class="text-xs font-extrabold text-slate-700">📄 स्टेटमेंट से निकाले गए मुख्य ट्रांज़ैक्शन:</div>
-                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <div class="text-xs font-extrabold text-slate-700">📄 स्टेटमेंट के Credit साइड से निकाले गए ट्रांज़ैक्शन:</div>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-60">
                   <table class="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr class="bg-slate-100 text-slate-700">
                         <th class="p-2">दिनांक / समय</th>
                         <th class="p-2">विवरण (Narration / UTR)</th>
                         <th class="p-2">प्रकार</th>
-                        <th class="p-2 text-right">रकम (₹)</th>
+                        <th class="p-2 text-right">Credit रकम (₹)</th>
                       </tr>
                     </thead>
                     <tbody id="aiExtractedTxBody" class="divide-y divide-slate-200"></tbody>
@@ -990,14 +1022,14 @@
                 </div>
               </div>
 
-              <!-- 1-Click Apply AI Settlement to Record -->
+              <!-- 1-Click Apply AI Settlement to All Matched Dates -->
               <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border border-emerald-300 rounded-xl p-3">
                 <div class="text-xs text-emerald-950">
-                  <strong>क्या आप AI द्वारा निकाले गए सेटलमेंट व होल्डिंग को इस तारीख की शीट में अपडेट करना चाहते हैं?</strong>
-                  <span class="block text-[11px] text-emerald-800">यह उस तारीख के "कंपनी से आया" और "होल्डिंग बाकी" बॉक्स को अपने आप अपडेट कर देगा।</span>
+                  <strong>क्या आप AI द्वारा निकाले गए सभी तारीखों के Credit सेटलमेंट व होल्डिंग को शीट में अपडेट करना चाहते हैं?</strong>
+                  <span class="block text-[11px] text-emerald-800">यह मिलान की गई सभी तारीखों का "कंपनी से आया" और "होल्डिंग बाकी" अपने आप अपडेट कर देगा।</span>
                 </div>
                 <button type="button" id="applyAiSettlementBtn" onclick="applyAiAuditToRecord()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs shadow transition">
-                  ✅ इस तारीख में सेटलमेंट व होल्डिंग अपडेट करें
+                  ✅ सभी मिलान तारीखों में अपडेट करें
                 </button>
               </div>
             </div>
@@ -1154,8 +1186,7 @@
     let brothersLedger = [];
 
     // AI Statement Audit State
-    let uploadedStatementBase64 = '';
-    let uploadedStatementMime = 'image/png';
+    let uploadedStatementFiles = [];
     let lastAiAuditResult = null;
 
     const DEFAULT_SHORTCUTS = [
@@ -1389,29 +1420,58 @@
     // ==========================================
     // 🤖 AI BANK STATEMENT & HOLDING AUDIT LOGIC
     // ==========================================
-    function previewStatementFile(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('कृपया बैंक स्टेटमेंट की फोटो या स्क्रीनशॉट (Image) चुनें', true);
-        return;
+    function toggleAiScopeInputs() {
+      const scope = document.getElementById('aiAuditScope').value;
+      const singleBox = document.getElementById('aiSingleDateBox');
+      const fileCol = document.getElementById('aiFileColBox');
+      if (scope === 'SINGLE') {
+        singleBox.classList.remove('hidden');
+        fileCol.className = 'md:col-span-3';
+      } else {
+        singleBox.classList.add('hidden');
+        fileCol.className = 'md:col-span-5';
       }
+    }
 
-      uploadedStatementMime = file.type || 'image/png';
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        uploadedStatementBase64 = dataUrl.split(',')[1];
-        document.getElementById('aiStatementThumb').src = dataUrl;
-        document.getElementById('aiFileNameLabel').textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
-        document.getElementById('aiImagePreviewBox').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
+    function previewStatementFile(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      uploadedStatementFiles = [];
+      const thumbsRow = document.getElementById('aiThumbsRow');
+      thumbsRow.innerHTML = '';
+
+      let totalKB = 0;
+      files.forEach(file => {
+        if (!file.type.startsWith('image/') && file.type !== 'application/pdf') return;
+        totalKB += Math.round(file.size / 1024);
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e.target.result;
+          const base64Data = dataUrl.split(',')[1];
+          uploadedStatementFiles.push({
+            name: file.name,
+            mimeType: file.type || 'image/png',
+            base64: base64Data
+          });
+
+          if (file.type === 'application/pdf') {
+            thumbsRow.innerHTML += `<div class="w-12 h-12 rounded-lg bg-rose-600 text-white font-extrabold text-[10px] flex items-center justify-center border border-amber-400">PDF</div>`;
+          } else {
+            thumbsRow.innerHTML += `<img src="${dataUrl}" alt="Page" class="w-12 h-12 object-cover rounded-lg border border-amber-400" />`;
+          }
+
+          document.getElementById('aiFileNameLabel').textContent = `${uploadedStatementFiles.length} फाइल(ें) चुनी गईं (${totalKB} KB)`;
+          document.getElementById('aiImagePreviewBox').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function clearAiStatementFile() {
-      uploadedStatementBase64 = '';
+      uploadedStatementFiles = [];
       document.getElementById('aiStatementFile').value = '';
+      document.getElementById('aiThumbsRow').innerHTML = '';
       document.getElementById('aiImagePreviewBox').classList.add('hidden');
       document.getElementById('aiAuditResultBox').classList.add('hidden');
       lastAiAuditResult = null;
@@ -1437,6 +1497,283 @@
           await new Promise(res => setTimeout(res, delay));
           delay *= 2;
         }
+      }
+    }
+
+    async function runAiStatementAudit() {
+      if (uploadedStatementFiles.length === 0) {
+        showToast('कृपया पहले बैंक/BC स्टेटमेंट की फोटो या PDF अपलोड करें', true);
+        return;
+      }
+
+      const scope = document.getElementById('aiAuditScope').value;
+      const selectedMonth = document.getElementById('monthFilter').value || currentMonthStr;
+      const singleDate = document.getElementById('aiAuditDate').value || todayStr;
+      const extraNote = document.getElementById('aiExtraContext').value.trim();
+
+      let targetRecords = [];
+      if (scope === 'SINGLE') {
+        targetRecords = dailyRecords.filter(r => r.date === singleDate);
+      } else if (scope === 'MONTH') {
+        targetRecords = dailyRecords.filter(r => r.date.startsWith(selectedMonth));
+      } else {
+        targetRecords = [...dailyRecords];
+      }
+
+      targetRecords.sort((a, b) => a.date.localeCompare(b.date));
+
+      if (targetRecords.length === 0) {
+        showToast('चुने गए दायरे में हीरा की कोई एंट्री नहीं मिली।', true);
+        return;
+      }
+
+      const recordsSummaryForAi = targetRecords.map(rec => {
+        const pBreak = parsePortalBreakup(rec);
+        const sbiOnly = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : rec.withdrawal;
+        const netDisbursed = Math.max(0, sbiOnly - rec.deposit);
+        const prevHold = getDayOpeningHolding(rec.date, rec.branch) || 0;
+        return {
+          date: rec.date,
+          prevDayOpeningHolding: prevHold,
+          sbiWithdrawalByHira: sbiOnly,
+          crgbWithdrawal: Number(pBreak.crgb || 0),
+          digipayWithdrawal: Number(pBreak.digipay || 0),
+          ownFundTransferCash: Number(pBreak.ownFt || 0),
+          portalDepositByHira: rec.deposit,
+          netHoldingDisbursedByHira: netDisbursed,
+          alreadyRecordedSettlement: rec.settlementReceived,
+          alreadyRecordedHoldingPending: rec.holdingPending
+        };
+      });
+
+      const totalHiraDisbursed = recordsSummaryForAi.reduce((sum, x) => sum + x.netHoldingDisbursedByHira, 0);
+
+      const btn = document.getElementById('runAiAuditBtn');
+      const loader = document.getElementById('aiLoadingBox');
+      const resultBox = document.getElementById('aiAuditResultBox');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      loader.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+
+      const systemPrompt = `You are an expert Indian Kiosk / CSP / BC Bank Reconciliation & Holding Auditor for "Rupesh Computers - Dokra Branch".
+You are given one or multiple pages/screenshots/PDFs of a bank or BC settlement statement covering a single day, full month, or full year, along with operator Heeralal's daily entries sorted chronologically by date.
+
+CRITICAL RULES:
+1. LOOK ONLY AT THE CREDIT (CR / Incoming / Deposit to owner's bank) SIDE of the bank statement! Completely ignore Debit entries from the owner's account for settlement calculation.
+2. Group all Credit settlement entries by date (YYYY-MM-DD) and match them chronologically against Heeralal's daily entries.
+3. Keep a running holding balance across dates:
+   Closing Holding for Date D = max(0, Previous Day Closing Holding + Net Holding Disbursed by Heera on Date D - Statement Credit Received on Date D).
+   (Note: CRGB, DigiPay, and ownFundTransferCash do NOT create holding; only SBI Kiosk net disbursement creates holding).
+4. For EVERY date in Heeralal's records (and any date in the statement that has a Credit entry missing from Heeralal's records), give an explicit Hindi verdict:
+   - isCorrect: true if the entry & settlement look accurate ("सही लग रहा है ✓"), or false if there is a mismatch, missing settlement, wrong amount, or missing date ("गलत लग रहा है ⚠️").
+   - verdictLabelHindi: strictly either "सही लग रहा है ✓" or "गलत लग रहा है ⚠️"
+   - reasonHindi: clear, simple Hindi explanation of why it looks right or what mistake/difference was caught.
+5. Return ONLY valid JSON matching the schema.`;
+
+      const userPrompt = `कृपया अपलोड किए गए पूरे स्टेटमेंट (सभी पेजों/फोटो) के केवल CREDIT (जमा) साइड को पढ़कर नीचे दी गई हीरा की एंट्रियों से तारीखवार मिलान करें।
+अतिरिक्त नोट: ${extraNote || 'कोई नहीं'}
+हीरा की तारीखवार एंट्रियां (JSON):
+${JSON.stringify(recordsSummaryForAi, null, 2)}
+
+प्रत्येक तारीख का अलग से फैसला दें कि एंट्री "सही लग रहा है ✓" या "गलत लग रहा है ⚠️" और क्यों।`;
+
+      const imageParts = uploadedStatementFiles.map(f => ({
+        inlineData: {
+          mimeType: f.mimeType,
+          data: f.base64
+        }
+      }));
+
+      const payload = {
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: userPrompt }, ...imageParts]
+          }
+        ],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              headline: { type: 'STRING', description: 'Short Hindi summary headline of the overall audit' },
+              hasMistakeOrMismatch: { type: 'BOOLEAN', description: 'True if any date has a mistake or mismatch' },
+              statementTotalSettlementCredit: { type: 'NUMBER', description: 'Sum of all Credit settlement entries across the uploaded statement' },
+              recommendedClosingHolding: { type: 'NUMBER', description: 'Final ending holding balance after the last audited date' },
+              discrepancyAmount: { type: 'NUMBER', description: 'Total mismatch amount across entries (0 if all matched)' },
+              dateByDateVerdicts: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    date: { type: 'STRING', description: 'YYYY-MM-DD' },
+                    hiraDisbursed: { type: 'NUMBER' },
+                    statementCreditReceived: { type: 'NUMBER' },
+                    closingHolding: { type: 'NUMBER' },
+                    isCorrect: { type: 'BOOLEAN' },
+                    verdictLabelHindi: { type: 'STRING', description: 'सही लग रहा है ✓ OR गलत लग रहा है ⚠️' },
+                    reasonHindi: { type: 'STRING', description: 'Explanation in Hindi' }
+                  },
+                  required: ['date', 'hiraDisbursed', 'statementCreditReceived', 'closingHolding', 'isCorrect', 'verdictLabelHindi', 'reasonHindi']
+                }
+              },
+              findingsHindi: {
+                type: 'ARRAY',
+                items: { type: 'STRING' },
+                description: 'Summary bullet points in Hindi'
+              },
+              extractedTransactions: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    dateOrTime: { type: 'STRING' },
+                    description: { type: 'STRING' },
+                    txType: { type: 'STRING', description: 'Credit' },
+                    amount: { type: 'NUMBER' }
+                  }
+                }
+              }
+            },
+            required: [
+              'headline',
+              'hasMistakeOrMismatch',
+              'statementTotalSettlementCredit',
+              'recommendedClosingHolding',
+              'discrepancyAmount',
+              'dateByDateVerdicts',
+              'findingsHindi',
+              'extractedTransactions'
+            ]
+          }
+        }
+      };
+
+      try {
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const rawResult = await fetchGeminiWithBackoff(apiUrl, payload);
+        const textResponse = rawResult?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (!textResponse) {
+          throw new Error('AI से स्पष्ट उत्तर नहीं मिल सका। कृपया साफ फोटो या PDF अपलोड करें।');
+        }
+
+        const parsed = JSON.parse(textResponse);
+        lastAiAuditResult = {
+          scopeLabel: scope === 'MONTH' ? `माह ${selectedMonth}` : (scope === 'YEAR' ? 'पूरा वर्ष / सभी रिकॉर्ड' : singleDate),
+          totalHiraDisbursed,
+          ...parsed
+        };
+
+        renderAiAuditResult(lastAiAuditResult);
+        showToast('🤖 AI ने सभी एंट्रियों का तारीखवार मिलान पूरा कर लिया है!');
+      } catch (err) {
+        console.error('AI Audit Error:', err);
+        showToast('AI मिलान में समस्या आई — कृपया साफ फोटो/PDF अपलोड कर पुनः प्रयास करें', true);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        loader.classList.add('hidden');
+      }
+    }
+
+    function renderAiAuditResult(res) {
+      const box = document.getElementById('aiAuditResultBox');
+      document.getElementById('aiResultHeadline').textContent = `${res.scopeLabel} • ${res.headline}`;
+
+      const badge = document.getElementById('aiMismatchBadge');
+      if (res.hasMistakeOrMismatch) {
+        badge.textContent = '⚠️ कुछ एंट्री गलत / अंतर वाली हैं!';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white';
+      } else {
+        badge.textContent = '✅ सभी एंट्रियां सही लग रही हैं';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white';
+      }
+
+      document.getElementById('aiHiraDisbursed').textContent = '₹' + Number(res.totalHiraDisbursed || 0).toLocaleString('en-IN');
+      document.getElementById('aiBankCredit').textContent = '₹' + Number(res.statementTotalSettlementCredit || 0).toLocaleString('en-IN');
+      document.getElementById('aiCalcHolding').textContent = '₹' + Number(res.recommendedClosingHolding || 0).toLocaleString('en-IN');
+      document.getElementById('aiDiffAmt').textContent = '₹' + Number(res.discrepancyAmount || 0).toLocaleString('en-IN');
+
+      // Render Date-by-Date Separate Verdict Table
+      const verdictBody = document.getElementById('aiDateVerdictBody');
+      const sortedVerdicts = [...(res.dateByDateVerdicts || [])].sort((a, b) => a.date.localeCompare(b.date));
+      if (sortedVerdicts.length === 0) {
+        verdictBody.innerHTML = '<tr><td colspan="6" class="p-3 text-center text-slate-400">कोई तारीखवार विवरण नहीं मिला</td></tr>';
+      } else {
+        verdictBody.innerHTML = sortedVerdicts.map(v => `
+          <tr class="${v.isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/80'}">
+            <td class="p-2.5 font-extrabold text-slate-900 whitespace-nowrap">${v.date}</td>
+            <td class="p-2.5 font-bold text-slate-800">₹${Number(v.hiraDisbursed || 0).toLocaleString('en-IN')}</td>
+            <td class="p-2.5 font-extrabold text-blue-800">₹${Number(v.statementCreditReceived || 0).toLocaleString('en-IN')}</td>
+            <td class="p-2.5 font-extrabold text-amber-900">₹${Number(v.closingHolding || 0).toLocaleString('en-IN')}</td>
+            <td class="p-2.5 text-center whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${v.isCorrect ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-600 text-white'}">
+                ${v.verdictLabelHindi || (v.isCorrect ? 'सही लग रहा है ✓' : 'गलत लग रहा है ⚠️')}
+              </span>
+            </td>
+            <td class="p-2.5 text-slate-800 font-medium">${v.reasonHindi || '-'}</td>
+          </tr>
+        `).join('');
+      }
+
+      const findingsUl = document.getElementById('aiFindingsList');
+      findingsUl.innerHTML = (res.findingsHindi || []).map(f => `<li class="font-medium">${f}</li>`).join('');
+
+      const txBody = document.getElementById('aiExtractedTxBody');
+      if (!res.extractedTransactions || res.extractedTransactions.length === 0) {
+        txBody.innerHTML = '<tr><td colspan="4" class="p-3 text-center text-slate-400">कोई अलग Credit ट्रांज़ैक्शन पंक्ति नहीं मिली</td></tr>';
+      } else {
+        txBody.innerHTML = res.extractedTransactions.map(tx => `
+          <tr>
+            <td class="p-2 font-semibold text-slate-700">${tx.dateOrTime || '-'}</td>
+            <td class="p-2 text-slate-800">${tx.description || '-'}</td>
+            <td class="p-2 font-bold text-emerald-700">${tx.txType || 'Credit'}</td>
+            <td class="p-2 text-right font-extrabold text-emerald-700">₹${Number(tx.amount || 0).toLocaleString('en-IN')}</td>
+          </tr>
+        `).join('');
+      }
+
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function applyAiAuditToRecord() {
+      if (!lastAiAuditResult || !lastAiAuditResult.dateByDateVerdicts) return;
+
+      let updatedCount = 0;
+      for (const v of lastAiAuditResult.dateByDateVerdicts) {
+        const idx = dailyRecords.findIndex(r => r.date === v.date);
+        if (idx >= 0) {
+          const r = dailyRecords[idx];
+          r.settlementReceived = Number(v.statementCreditReceived || 0);
+          r.holdingPending = Number(v.closingHolding || 0);
+          if (r.holdingPending === 0 && r.settlementReceived > 0) {
+            r.reconcileStatus = 'Matched';
+          }
+          updatedCount++;
+          await postToGoogleSheet({ action: 'SAVE_DAILY', record: r });
+        }
+      }
+
+      if (updatedCount > 0) {
+        auditLogs.unshift({
+          time: new Date().toLocaleString('en-IN'),
+          dateBranch: `${lastAiAuditResult.scopeLabel} • दोकड़ा`,
+          by: `${currentUser.name} (AI ऑडिट)`,
+          detail: `AI स्टेटमेंट मिलान से ${updatedCount} तारीखों का सेटलमेंट व होल्डिंग अपडेट किया गया`
+        });
+        renderAdminDashboard();
+        renderLogs();
+        showToast(`✅ कुल ${updatedCount} तारीखों का सेटलमेंट व होल्डिंग अपडेट हो गया!`);
+      } else {
+        showToast('अपडेट करने के लिए कोई मेल खाती तारीख नहीं मिली', true);
       }
     }
 
@@ -3154,41 +3491,36 @@ Rules:
       document.getElementById('kSal').textContent = `₹${st.netPayableSalary} (${st.daysCount} दिन, Adv ₹${st.advance})`;
       document.getElementById('kHold').textContent = '₹' + st.latestHolding.toLocaleString('en-IN');
       document.getElementById('kNet').textContent = '₹' + st.netProfit.toLocaleString('en-IN');
+      // केवल चुने हुए 1 माह का डेटा और दिनांक के हिसाब से (तारीखवार क्रम में) दिखाएं
+      const monthRecordsAsc = dailyRecords
+        .filter(r => r.date.startsWith(m))
+        .sort((a, b) => a.date.localeCompare(b.date));
 
-      let pramodNetBal = 0;
-      pramodLedger.forEach(p => { pramodNetBal += (p.type === 'उधार लिया' ? p.amount : -p.amount); });
-      const kPramodEl = document.getElementById('kPramodDue');
-      if (kPramodEl) {
-        kPramodEl.textContent = pramodNetBal === 0
-          ? '₹0 (बराबर)'
-          : (pramodNetBal > 0 ? `देना बाकी ₹${pramodNetBal.toLocaleString('en-IN')}` : `लेना बाकी ₹${Math.abs(pramodNetBal).toLocaleString('en-IN')}`);
-      }
-
-      let broNetBal = 0;
-      brothersLedger.forEach(b => { broNetBal += (b.type === 'उधार दिया' ? b.amount : -b.amount); });
-      const kBroEl = document.getElementById('kBrothersDue');
-      if (kBroEl) kBroEl.textContent = '₹' + broNetBal.toLocaleString('en-IN');
-
-      const ascRecords = [...dailyRecords].sort((a, b) => a.date.localeCompare(b.date));
       const prevDayHoldMap = {};
-      ascRecords.forEach((r, i) => {
+      monthRecordsAsc.forEach((r, i) => {
         const key = r.id || `${r.date}_${r.branch}`;
         const savedDayOpen = getDayOpeningHolding(r.date, r.branch);
         if (savedDayOpen !== null) {
           prevDayHoldMap[key] = savedDayOpen;
         } else if (i > 0) {
-          prevDayHoldMap[key] = Number(ascRecords[i - 1].holdingPending || 0);
+          prevDayHoldMap[key] = Number(monthRecordsAsc[i - 1].holdingPending || 0);
         } else {
           prevDayHoldMap[key] = 0;
         }
       });
 
-      const latestRec = dailyRecords[0];
-      const topHoldingDisplay = latestRec ? Number(latestRec.holdingPending || 0) : 0;
+      const latestMonthRec = monthRecordsAsc[monthRecordsAsc.length - 1];
+      const topHoldingDisplay = latestMonthRec ? Number(latestMonthRec.holdingPending || 0) : 0;
       document.getElementById('kHold').textContent = '₹' + topHoldingDisplay.toLocaleString('en-IN');
 
       const tbody = document.getElementById('adminEntriesBody');
-      tbody.innerHTML = dailyRecords.map((r, idx) => {
+      if (monthRecordsAsc.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="p-4 text-center text-slate-400 font-bold">चुने हुए माह (${m}) की कोई एंट्री उपलब्ध नहीं है।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = monthRecordsAsc.map(r => {
+        const idx = dailyRecords.indexOf(r);
         const pBreak = parsePortalBreakup(r);
         const sbiOnlyWithdrawal = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
         const netDisbursedByHira = Math.max(0, sbiOnlyWithdrawal - r.deposit);
@@ -3288,6 +3620,11 @@ Rules:
     }
 
     function selectDateForAiAudit(dateStr) {
+      const scopeEl = document.getElementById('aiAuditScope');
+      if (scopeEl) {
+        scopeEl.value = 'SINGLE';
+        toggleAiScopeInputs();
+      }
       const aiDateEl = document.getElementById('aiAuditDate');
       if (aiDateEl) {
         aiDateEl.value = dateStr;
