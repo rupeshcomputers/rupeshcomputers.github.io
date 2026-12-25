@@ -5,503 +5,172 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>सेवाएँ एवं दस्तावेज - RUPESH COMPUTERS</title>
     <meta name="theme-color" content="#1e3a8a">
-    <link rel="manifest" id="pwa-manifest-link">
+    <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
+        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         .bot-float { animation: float 3s ease-in-out infinite; }
+        .page-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+            background-size: 22px 22px;
+        }
+        .service-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+        @keyframes shimmer {
+            0% { background-position: -400px 0; }
+            100% { background-position: 400px 0; }
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 800px 100%;
+            animation: shimmer 1.4s infinite linear;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Common Header & Navigation (Loaded from common-layout.js or fallback header matching screenshot) -->
-    <div id="site-header" class="sticky top-0 z-40 shadow-lg">
-        <!-- 1. Top Marquee / Notice Bar -->
-        <div class="bg-[#1e296b] text-white py-2 px-4 border-b border-blue-900/50">
-            <div class="max-w-7xl mx-auto flex items-center gap-3 overflow-hidden">
-                <span class="bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded shrink-0 shadow-sm">
-                    सूचना
-                </span>
-                <marquee behavior="scroll" direction="left" scrollamount="5" class="text-xs sm:text-sm font-medium tracking-wide text-slate-100">
-                    🙏 रूपेश कंप्यूटर्स (चोंगरीबहार और दोकड़ा) में आपका स्वागत है! | आधार कार्ड, SBI कियोस्क, आय-जाति-निवास प्रमाण पत्र, केंद्रीय जाति प्रमाण पत्र एवं सभी ऑनलाइन सेवाओं के लिए संपर्क करें।
-                </marquee>
-            </div>
-        </div>
-
-        <!-- 2. Main Brand & Branch Selector Bar -->
-        <div class="bg-white py-3.5 px-4 border-b border-slate-200">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <!-- Logo & Title -->
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-md group-hover:scale-105 transition">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-black text-lg sm:text-2xl text-slate-900 tracking-tight leading-none">RUPESH COMPUTERS</h1>
-                        <p class="text-xs font-bold text-blue-600 mt-1">चोंगरीबहार &amp; दोकड़ा शाखा</p>
-                    </div>
-                </a>
-
-                <!-- Right Actions: Install App & Branch Toggle -->
-                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                    <button onclick="installPWA()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-full shadow-sm transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-download"></i> ऐप इंस्टॉल करें
-                    </button>
-                    <div class="bg-slate-100 p-1 rounded-full flex items-center border border-slate-200">
-                        <button id="btn-branch-chongribahar" onclick="selectBranch('chongribahar')" class="bg-blue-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-sm transition">
-                            चोंगरीबहार
-                        </button>
-                        <button id="btn-branch-dokda" onclick="selectBranch('dokda')" class="text-slate-700 hover:text-slate-900 font-bold text-xs px-3.5 py-1.5 rounded-full transition">
-                            दोकड़ा
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. Navigation Menu Bar -->
-        <nav class="bg-[#111827] text-slate-200 py-2.5 px-4 border-b border-slate-800">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
-                <a href="index.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-house text-amber-400"></i> होम
-                </a>
-                <a href="services.html" class="bg-amber-400 text-slate-950 text-xs font-black px-3.5 py-2 rounded-full shadow-sm transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-layer-group"></i> सेवाएँ
-                </a>
-                <a href="lpg.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-fire-flame-curved text-orange-400"></i> Indane गैस बुकिंग
-                </a>
-                <a href="aadhaar-print.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-id-card text-sky-400"></i> आधार प्रिंट
-                </a>
-                <a href="jpeg-to-pdf.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-file-pdf text-rose-400"></i> JPEG to PDF
-                </a>
-                <a href="passport-photo.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-image-portrait text-blue-400"></i> पासपोर्ट फोटो
-                </a>
-                <a href="dob-calculator.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-cake-candles text-purple-400"></i> DOB Calculator
-                </a>
-                <a href="barcode-reader.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-barcode text-emerald-400"></i> Barcode Reader
-                </a>
-                <a href="hindi-typing.html" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-language text-pink-400"></i> Hindi Typing &amp; Kruti Dev
-                </a>
-                <a href="#mobile-app" onclick="installPWA()" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-mobile-screen text-amber-300"></i> मोबाइल ऐप
-                </a>
-                <a href="#contact-footer" class="bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-emerald-400"></i> शाखाएँ
-                </a>
-            </div>
-        </nav>
-
-        <!-- 4. Selected Branch Info Bar -->
-        <div class="bg-[#162044] text-white py-2 px-4 border-b border-blue-950">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-0.5 rounded text-[11px]">
-                        चयनित शाखा
-                    </span>
-                    <span id="branch-name-display" class="font-extrabold text-amber-300">चोंगरीबहार शाखा</span>
-                    <span class="text-slate-400">|</span>
-                    <span id="branch-address-display" class="text-slate-200">मुख्य मार्ग, चोंगरीबहार (जशपुर, छ.ग.)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <a id="branch-call-link" href="tel:6264531630" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-full transition flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-phone text-[10px]"></i> <span id="branch-phone-display">6264531630</span>
-                    </a>
-                    <a id="branch-wa-link" href="https://wa.me/916264531630" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1 rounded-full transition flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                    </a>
-                    <a id="branch-map-link" href="https://maps.google.com/?q=Chongribahar" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold px-3 py-1 rounded-full transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-location-dot"></i> लोकेशन
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Common Header & Navigation (Loaded from common-layout.js) -->
+    <div id="site-header"></div>
 
     <!-- MAIN PAGE CONTENT (services.html) -->
-    <main class="min-h-[65vh]">
-        <section id="services" class="page-section page-fade py-12 sm:py-16 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-10">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-3.5 py-1.5 rounded-full mb-3">
-                        <i class="fa-solid fa-layer-group"></i> हमारी सेवाएँ एवं दस्तावेज
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900">आवश्यक दस्तावेजों की पूरी जानकारी</h2>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base">
-                        किसी भी प्रमाण पत्र या बैंकिंग कार्य के लिए कौन-कौन से दस्तावेज चाहिए, नीचे देखें और सीधे व्हाट्सएप पर साझा करें।
-                    </p>
-                    <div class="mt-6 max-w-md mx-auto relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input type="text" id="service-search" oninput="filterServices()" placeholder="सेवा खोजें (जैसे: केंद्रीय जाति, निवास, आधार, पैन, आयुष्मान)..." class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none text-sm font-medium">
+    <main class="min-h-[65vh] page-pattern">
+        <section id="services" class="page-section page-fade py-8 sm:py-12 relative overflow-hidden">
+            <!-- Ambient Glow -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-blue-300/25 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute top-40 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Premium Hero Header Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-10 shadow-2xl border border-blue-800/60 mb-8 text-center">
+                    <div class="pointer-events-none absolute -right-14 -top-14 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -left-14 -bottom-16 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+                    <div class="relative z-10 max-w-3xl mx-auto">
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-3.5">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-300 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">
+                                <i class="fa-solid fa-layer-group"></i> हमारी सेवाएँ एवं दस्तावेज
+                            </span>
+                            <div id="sheet-sync-status" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-spinner fa-spin text-amber-300"></i> सेवाएँ लोड हो रही हैं...
+                            </div>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                            आवश्यक <span class="text-amber-400">दस्तावेजों की पूरी जानकारी</span>
+                        </h2>
+                        <p class="mt-2.5 text-blue-100/90 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+                            किसी भी प्रमाण पत्र, आधार, पैन या बैंकिंग कार्य के लिए कौन-कौन से दस्तावेज चाहिए, एक क्लिक में देखें, कॉपी करें या सीधे WhatsApp पर साझा करें।
+                        </p>
+
+                        <!-- Glassmorphic Search Input -->
+                        <div class="mt-6 max-w-lg mx-auto relative">
+                            <div class="flex items-center bg-white/95 text-slate-900 rounded-2xl px-4 py-2.5 shadow-xl border border-white/40 focus-within:ring-2 focus-within:ring-amber-400">
+                                <i class="fa-solid fa-magnifying-glass text-blue-600 text-sm mr-3"></i>
+                                <input type="text" id="service-search" oninput="filterServices()" placeholder="सेवा खोजें (जैसे: केंद्रीय जाति, निवास, आधार, पैन, आयुष्मान)..." class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 placeholder-slate-400 outline-none" autocomplete="off">
+                                <button type="button" id="clear-service-search" onclick="clearServiceSearch()" class="hidden text-slate-400 hover:text-rose-600 px-1.5 transition cursor-pointer" title="साफ करें">
+                                    <i class="fa-solid fa-circle-xmark text-base"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Category Filter Chips -->
+                        <div id="category-chips" class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                            <button type="button" data-cat="all" onclick="setCategoryFilter('all', this)" class="cat-chip bg-amber-400 text-slate-950 font-black text-[11px] px-3.5 py-1.5 rounded-full shadow-sm transition cursor-pointer">
+                                सभी सेवाएँ
+                            </button>
+                            <button type="button" data-cat="प्रमाण पत्र" onclick="setCategoryFilter('प्रमाण पत्र', this)" class="cat-chip bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-[11px] px-3.5 py-1.5 rounded-full transition cursor-pointer">
+                                📄 प्रमाण पत्र (आय/जाति/निवास)
+                            </button>
+                            <button type="button" data-cat="बैंकिंग" onclick="setCategoryFilter('बैंकिंग', this)" class="cat-chip bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-[11px] px-3.5 py-1.5 rounded-full transition cursor-pointer">
+                                🏦 SBI व आधार
+                            </button>
+                            <button type="button" data-cat="कार्ड" onclick="setCategoryFilter('कार्ड', this)" class="cat-chip bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-[11px] px-3.5 py-1.5 rounded-full transition cursor-pointer">
+                                🪪 पैन / आयुष्मान / ई-श्रम
+                            </button>
+                            <button type="button" data-cat="परिवहन" onclick="setCategoryFilter('परिवहन', this)" class="cat-chip bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-[11px] px-3.5 py-1.5 rounded-full transition cursor-pointer">
+                                🚗 परिवहन / लाइसेंस
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Service 1: SBI Kiosk -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-building-columns"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">SBI कियोस्क (पासबुक प्रिंट एवं माइक्रो एटीएम)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>बैंक खाता खोलना एवं आधार सीडिंग</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>पैसे जमा करना एवं निकासी (Micro ATM)</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>पासबुक प्रिंटिंग की सुविधा</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('SBI कियोस्क (पासबुक प्रिंट एवं माइक्रो एटीएम)', `बैंक खाता खोलना एवं आधार सीडिंग, पैसे जमा करना एवं निकासी (Micro ATM), पासबुक प्रिंटिंग की सुविधा`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
+                <!-- Services Grid (Auto-loaded from Google Sheet with Shimmer Skeletons) -->
+                <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                    <!-- Shimmer Loading Skeletons -->
+                    <div class="rounded-3xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm">
+                        <div class="flex items-center gap-4"><div class="w-14 h-14 rounded-2xl skeleton shrink-0"></div><div class="h-5 w-2/3 rounded-lg skeleton"></div></div>
+                        <div class="space-y-2 pt-3"><div class="h-3.5 w-full rounded skeleton"></div><div class="h-3.5 w-5/6 rounded skeleton"></div><div class="h-3.5 w-4/6 rounded skeleton"></div></div>
+                        <div class="h-10 w-full rounded-xl skeleton mt-4"></div>
                     </div>
-
-                    <!-- Service 2: Aadhaar Update -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-fingerprint"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">आधार अपडेट सेंटर</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>नया आधार नामांकन (New Enrollment)</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>आधार में मोबाइल नंबर एवं नाम सुधार</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>बायोमेट्रिक अपडेट (फिंगरप्रिंट/आंख)</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>पता और जन्मतिथि संशोधन</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('आधार अपडेट सेंटर', `नया आधार नामांकन (New Enrollment), आधार में मोबाइल नंबर एवं नाम सुधार, बायोमेट्रिक अपडेट (फिंगरप्रिंट/आंख), पता और जन्मतिथि संशोधन`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
+                    <div class="rounded-3xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm hidden md:block">
+                        <div class="flex items-center gap-4"><div class="w-14 h-14 rounded-2xl skeleton shrink-0"></div><div class="h-5 w-2/3 rounded-lg skeleton"></div></div>
+                        <div class="space-y-2 pt-3"><div class="h-3.5 w-full rounded skeleton"></div><div class="h-3.5 w-5/6 rounded skeleton"></div><div class="h-3.5 w-4/6 rounded skeleton"></div></div>
+                        <div class="h-10 w-full rounded-xl skeleton mt-4"></div>
                     </div>
-
-                    <!-- Service 3: Transport / Learning Licence -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-car"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">परिवहन सुविधा (लर्निंग लाइसेंस)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>तुरंत लर्निंग लाइसेंस (Learning Licence) बनवाना</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>ड्राइविंग लाइसेंस (DL) आवेदन</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>वाहन ट्रांसफर एवं फिटनेस कार्य</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>आधार कार्ड और फोटो आवश्यक</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('परिवहन सुविधा (लर्निंग लाइसेंस)', `तुरंत लर्निंग लाइसेंस (Learning Licence) बनवाना, ड्राइविंग लाइसेंस (DL) आवेदन, वाहन ट्रांसफर एवं फिटनेस कार्य, आधार कार्ड और फोटो आवश्यक`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
+                    <div class="rounded-3xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm hidden lg:block">
+                        <div class="flex items-center gap-4"><div class="w-14 h-14 rounded-2xl skeleton shrink-0"></div><div class="h-5 w-2/3 rounded-lg skeleton"></div></div>
+                        <div class="space-y-2 pt-3"><div class="h-3.5 w-full rounded skeleton"></div><div class="h-3.5 w-5/6 rounded skeleton"></div><div class="h-3.5 w-4/6 rounded skeleton"></div></div>
+                        <div class="h-10 w-full rounded-xl skeleton mt-4"></div>
                     </div>
+                </div>
 
-                    <!-- Service 4: State Caste Certificate -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-file-shield"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">जाति प्रमाण पत्र (राज्य / स्थायी)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>1) पटवारी एवं सरपंच का प्रतिवेदन</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>2) स्व-घोषणा पत्र</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>3) अधिकार अभिलेख</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>4) P-6 जमाबंदी / मिसल (1950 के पूर्व का दस्तावेज)</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>5) कक्षा 5वीं/8वीं एवं 10वीं अंकसूची या दाखिल ख़ारिज पंजी</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>6) वंशावली सूची की मूल प्रति</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>7) वर्तमान वर्ष का बी-1 की मूल प्रति</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>8) पहचान पत्र (आधार कार्ड / राशन कार्ड / वोटर आईडी)</b></span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('जाति प्रमाण पत्र (राज्य / स्थायी)', `1) पटवारी एवं सरपंच का प्रतिवेदन, 2) स्व-घोषणा पत्र, 3) अधिकार अभिलेख, 4) P-6 जमाबंदी / मिसल (1950 के पूर्व का दस्तावेज), 5) कक्षा 5वीं/8वीं एवं 10वीं अंकसूची या दाखिल ख़ारिज पंजी, 6) वंशावली सूची की मूल प्रति, 7) वर्तमान वर्ष का बी-1 की मूल प्रति, 8) पहचान पत्र (आधार कार्ड / राशन कार्ड / वोटर आईडी)`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
+                <!-- Empty Search State -->
+                <div id="services-empty" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200 shadow-sm mt-6 px-4">
+                    <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </div>
+                    <p class="text-sm font-black text-slate-800">इस नाम से कोई सेवा नहीं मिली</p>
+                    <p class="text-xs text-slate-500 mt-1">कृपया दूसरा शब्द खोजें या "सभी सेवाएँ" बटन चुनें।</p>
+                    <button type="button" onclick="clearServiceSearch()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition cursor-pointer">
+                        सभी सेवाएँ दिखाएँ
+                    </button>
+                </div>
 
-                    <!-- NEW SERVICE 5: Central Caste Certificate -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border-2 border-orange-200 bg-white relative">
-                        <span class="absolute -top-3 right-6 bg-orange-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
-                            नई सेवा
+                <!-- Bottom Quick Help Banner -->
+                <div class="mt-12 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-800 text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="text-center md:text-left">
+                        <span class="inline-block bg-white/15 text-amber-300 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                            <i class="fa-solid fa-headset mr-1"></i> त्वरित सहायता
                         </span>
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-landmark"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">केंद्रीय जाति प्रमाण पत्र (Central Caste Certificate)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">आवश्यक दस्तावेज (श्रेणी अनुसार):</h4>
-                                <ul class="space-y-2.5">
-                                    <li class="text-xs sm:text-sm text-slate-700 flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                                        <i class="fa-solid fa-circle-check text-orange-600 text-xs mt-1 shrink-0"></i> 
-                                        <span><b class="text-slate-900">ST / SC वर्ग के लिए:</b> केवल स्थायी जाति प्रमाण पत्र (राज्य सरकार द्वारा जारी)।</span>
-                                    </li>
-                                    <li class="text-xs sm:text-sm text-slate-700 flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                                        <i class="fa-solid fa-circle-check text-orange-600 text-xs mt-1 shrink-0"></i> 
-                                        <span><b class="text-slate-900">OBC (अन्य पिछड़ा वर्ग) के लिए:</b> स्थायी जाति प्रमाण पत्र एवं वर्तमान आय प्रमाण पत्र।</span>
-                                    </li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2 px-1">
-                                        <i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> 
-                                        <span><b>अन्य आवश्यक:</b> आधार कार्ड, 10 वीं अंकसूची एवं मोबाइल नंबर।</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('केंद्रीय जाति प्रमाण पत्र (Central Caste Certificate)', `• ST / SC वर्ग के लिए: केवल स्थायी जाति प्रमाण पत्र (राज्य सरकार द्वारा जारी) • OBC (अन्य पिछड़ा वर्ग) के लिए: स्थायी जाति प्रमाण पत्र एवं वर्तमान आय प्रमाण पत्र • अन्य आवश्यक: आधार कार्ड, 10 वीं अंकसूची एवं मोबाइल नंबर`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black">कोई दस्तावेज समझ नहीं आ रहा?</h3>
+                        <p class="text-xs sm:text-sm text-blue-100 mt-1">सीधे हमारी चोंगरीबहार या दोकड़ा शाखा पर WhatsApp मैसेज करें—हम तुरंत सही मार्गदर्शन देंगे।</p>
                     </div>
-
-                    <!-- Service 6: Domicile Certificate -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-house-chimney"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">निवास प्रमाण पत्र (Domicile Certificate)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>1) पटवारी एवं सरपंच का प्रतिवेदन</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>2) शैक्षणिक प्रमाण पत्र (कक्षा 5वीं / 8वीं / 10वीं / 12वीं अंकसूची)</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>3) वर्तमान वर्ष का बी-1</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>4) स्व-घोषणा पत्र</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>5) पहचान पत्र (आधार कार्ड / राशन कार्ड / मतदाता परिचय पत्र)</b></span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('निवास प्रमाण पत्र (Domicile Certificate)', `1) पटवारी एवं सरपंच का प्रतिवेदन, 2) शैक्षणिक प्रमाण पत्र (कक्षा 5वीं / 8वीं / 10वीं / 12वीं अंकसूची), 3) वर्तमान वर्ष का बी-1, 4) स्व-घोषणा पत्र, 5) पहचान पत्र (आधार कार्ड / राशन कार्ड / मतदाता परिचय पत्र)`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Service 7: Income Certificate -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-file-invoice-dollar"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">आय प्रमाण पत्र (Income Certificate)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>1) पटवारी का प्रतिवेदन</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>2) शैक्षणिक प्रमाण पत्र (कक्षा 5वीं / 8वीं / 10वीं)</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>3) स्व-घोषणा पत्र</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>4) वर्तमान वर्ष का बी-1 (यदि कृषि से आय हो)</b></span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span><b>5) पहचान पत्र (आधार कार्ड / राशन कार्ड / मतदाता परिचय पत्र)</b></span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('आय प्रमाण पत्र (Income Certificate)', `1) पटवारी का प्रतिवेदन, 2) शैक्षणिक प्रमाण पत्र (कक्षा 5वीं / 8वीं / 10वीं), 3) स्व-घोषणा पत्र, 4) वर्तमान वर्ष का बी-1 (यदि कृषि से आय हो), 5) पहचान पत्र (आधार कार्ड / राशन कार्ड / मतदाता परिचय पत्र)`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Service 8: PAN Card -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-id-card"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">नया पैन कार्ड (UTI / NSDL)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>नया पैन कार्ड बनवाना</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>आधार कार्ड एवं 2 पासपोर्ट फोटो</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>पैन सुधार (Correction) कार्य</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('नया पैन कार्ड (UTI / NSDL)', `नया पैन कार्ड बनवाना, आधार कार्ड एवं 2 पासपोर्ट फोटो, पैन सुधार (Correction) कार्य`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Service 9: Ayushman Card -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-notes-medical"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">आयुष्मान कार्ड (Ayushman Card)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>आधार कार्ड</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>राशन कार्ड (सूची में नाम होना अनिवार्य)</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>मोबाइल नंबर (OTP के लिए)</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('आयुष्मान कार्ड (Ayushman Card)', `आधार कार्ड, राशन कार्ड (सूची में नाम होना अनिवार्य), मोबाइल नंबर (OTP के लिए)`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Service 10: e-Shram Card -->
-                    <div class="service-card glass-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between border border-slate-200 bg-white">
-                        <div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-helmet-safety"></i>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">ई-श्रम कार्ड (e-Shram)</h3>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100">
-                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">आवश्यक दस्तावेज / सुविधाएं:</h4>
-                                <ul class="space-y-1.5">
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>आधार कार्ड (मोबाइल लिंक होना चाहिए)</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>बैंक पासबुक विवरण</span></li>
-                                    <li class="text-xs sm:text-sm text-slate-600 flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-600 text-[10px] mt-1 shrink-0"></i> <span>असंगठित श्रमिकों का पंजीयन</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 flex flex-col gap-2">
-                            <button onclick="shareOnWhatsApp('ई-श्रम कार्ड (e-Shram)', `आधार कार्ड (मोबाइल लिंक होना चाहिए), बैंक पासबुक विवरण, असंगठित श्रमिकों का पंजीयन`)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर यह लिस्ट भेजें
-                            </button>
-                        </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                        <a href="https://wa.me/916264531630?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> चोंगरीबहार शाखा
+                        </a>
+                        <a href="https://wa.me/919713926390?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i> दोकड़ा शाखा
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Common Footer -->
-    <footer id="contact-footer" class="bg-slate-950 text-slate-300 py-12 border-t-4 border-amber-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-white text-xl font-black mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-laptop-code text-amber-400"></i> RUPESH COMPUTERS
-                </h3>
-                <p class="text-sm mb-3">सभी डिजिटल, बैंकिंग एवं ऑनलाइन सेवाओं का एक मात्र विश्वसनीय केंद्र।</p>
-                <p class="text-xs text-slate-300 mb-3">
-                    <i class="fa-solid fa-envelope text-amber-400 mr-1"></i>
-                    <a href="mailto:help@rupeshcomputers.in" class="hover:text-amber-300 underline" target="_blank" rel="noopener noreferrer">help@rupeshcomputers.in</a>
-                </p>
-                <div class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg mb-4">
-                    <i class="fa-regular fa-clock"></i> सोम - शनि: 10:00 AM - 06:00 PM (रविवार बंद)
-                </div>
-
-                <!-- Live Visitor Counter Box -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 max-w-xs flex items-center justify-between shadow-inner">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div>
-                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">कुल विज़िटर्स (Visitors)</div>
-                            <div id="visitor-count" class="text-base font-black text-amber-400 tracking-wider">14</div>
-                        </div>
-                    </div>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                </div>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> चोंगरीबहार शाखा
-                </h4>
-                <p class="text-sm mb-1.5">मुख्य मार्ग, चोंगरीबहार</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:6264531630" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">6264531630</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:chongribahar@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">chongribahar@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/916264531630" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Chongribahar" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> दोकड़ा शाखा
-                </h4>
-                <p class="text-sm mb-1.5">ग्राम - दोकड़ा (मुख्य मार्ग)</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:9713926390" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">9713926390</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:dokda@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">dokda@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/919713926390" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Dokda" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Disclaimer & Credits -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs pb-16 sm:pb-4">
-            <p class="text-slate-400 mb-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800 inline-block max-w-2xl">
-                ⚠️ <b>अस्वीकरण (Disclaimer):</b> इस वेबसाइट पर दी गई सभी सरकारी लिंक और जानकारी केवल सुविधा के लिए हैं। किसी भी त्रुटि या अद्यतन जानकारी के लिए संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से पुष्टि अवश्य करें।
-            </p>
-            <p class="text-slate-400 mb-1">© 2026 Rupesh Computers (Chongribahar &amp; Dokda). All rights reserved.</p>
-            <p class="text-amber-400 font-bold tracking-wide">Website Created &amp; Designed by: अविनाश प्रसाद &amp; रूपेश प्रसाद</p>
-        </div>
-    </footer>
+    <!-- Common Footer (Loaded from common-layout.js) -->
+    <div id="site-footer"></div>
 
     <!-- Mobile Bottom Bar -->
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 px-3 shadow-lg sm:hidden flex justify-around items-center">
         <a id="mobile-call-btn" href="tel:6264531630" class="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
             <i class="fa-solid fa-phone"></i> कॉल करें
         </a>
-        <a id="mobile-wa-btn" href="https://wa.me/916264531630" target="_blank" class="flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
+        <a id="mobile-wa-btn" href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp
         </a>
-        <button onclick="openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
+        <button type="button" onclick="openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
             <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Gemini AI
         </button>
     </div>
@@ -524,11 +193,11 @@
                         </p>
                     </div>
                 </div>
-                <button onclick="toggleChat()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                <button type="button" onclick="toggleChat()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
-            
+
             <div id="chat-messages" class="h-[320px] overflow-y-auto p-4 space-y-3 bg-slate-50/70 text-sm">
                 <div class="flex gap-2.5">
                     <div class="w-7 h-7 rounded-xl bg-slate-900 shrink-0 flex items-center justify-center mt-1 shadow-sm">
@@ -537,13 +206,13 @@
                     <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-xs leading-relaxed">
                         नमस्ते! 🙏 मैं <b>रूपेश कंप्यूटर्स (Gemini AI)</b> असिस्टेंट हूँ। आप मुझसे किसी भी प्रमाण पत्र के दस्तावेज, सरकारी योजना, Indane गैस बुकिंग या डिजिटल टूल के बारे में कोई भी सवाल पूछ सकते हैं:
                         <div class="mt-3 flex flex-col gap-1.5">
-                            <button onclick="handleQuickAction('central_caste')" class="text-left bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
+                            <button type="button" onclick="handleQuickAction('central_caste')" class="text-left bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
                                 <i class="fa-solid fa-landmark text-orange-600"></i> केंद्रीय जाति प्रमाण पत्र दस्तावेज
                             </button>
-                            <button onclick="handleQuickAction('lpg')" class="text-left bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
+                            <button type="button" onclick="handleQuickAction('lpg')" class="text-left bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
                                 <i class="fa-solid fa-fire-flame-simple text-amber-600"></i> Indane गैस बुकिंग व पेमेंट नियम
                             </button>
-                            <button onclick="handleQuickAction('aadhaar')" class="text-left bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
+                            <button type="button" onclick="handleQuickAction('aadhaar')" class="text-left bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
                                 <i class="fa-solid fa-fingerprint text-blue-600"></i> आधार / पैन / सेवा सेतु स्टेटस लिंक
                             </button>
                         </div>
@@ -553,7 +222,7 @@
 
             <div class="p-3 border-t border-slate-200 bg-white shadow-inner">
                 <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex gap-2">
-                    <input type="text" id="chat-input" placeholder="अपना सवाल यहाँ लिखें..." class="flex-1 border border-slate-300 rounded-full px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 bg-slate-50" required="" autocomplete="off">
+                    <input type="text" id="chat-input" placeholder="अपना सवाल यहाँ लिखें..." class="flex-1 border border-slate-300 rounded-full px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 bg-slate-50" required autocomplete="off">
                     <button type="submit" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-900 to-blue-900 text-white flex items-center justify-center hover:scale-105 transition shrink-0 shadow-md">
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                     </button>
@@ -561,7 +230,7 @@
             </div>
         </div>
 
-        <button onclick="toggleChat()" id="chat-toggle-btn" class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-tr from-slate-900 via-blue-900 to-amber-500 hover:scale-110 text-white rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.5)] flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 bot-float ring-4 ring-white/90 group">
+        <button type="button" onclick="toggleChat()" id="chat-toggle-btn" class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-tr from-slate-900 via-blue-900 to-amber-500 hover:scale-110 text-white rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.5)] flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 bot-float ring-4 ring-white/90 group">
             <i class="fa-solid fa-robot group-hover:rotate-12 transition-transform text-amber-300"></i>
         </button>
     </div>
@@ -572,90 +241,418 @@
         <span id="custom-toast-msg"></span>
     </div>
 
-    <!-- Built-in Fallback Scripts (Works standalone in preview & with external files) -->
+    <!-- Page-Specific Scripts (Google Sheet Loader, Services Filter, WhatsApp Share & Chatbot) -->
     <script>
-        const branchesData = {
-            chongribahar: {
-                name: 'चोंगरीबहार शाखा',
-                address: 'मुख्य मार्ग, चोंगरीबहार (जशपुर, छ.ग.)',
-                phone: '6264531630',
-                wa: 'https://wa.me/916264531630',
-                map: 'https://maps.google.com/?q=Chongribahar'
+        // =========================================================================
+        // 1. GOOGLE SHEET CONFIGURATION (Published CSV Link)
+        // =========================================================================
+        const SERVICES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvz39h9foxhSmSfK7S7Ua853YWQvn2IR2FrGm8EH5WUBXQEWMBSDqqqjB37wt-BOB6BwT9tl4RIaE6/pub?gid=581047189&single=true&output=csv";
+
+        // बैकअप सेवाएँ (यदि इंटरनेट धीमा हो या शीट लोड न हो सके)
+        const DEFAULT_SERVICES_LIST = [
+            {
+                title: "SBI कियोस्क (पासबुक प्रिंट एवं माइक्रो एटीएम)",
+                documents: [
+                    "बैंक खाता खोलना एवं आधार सीडिंग",
+                    "पैसे जमा करना एवं निकासी (Micro ATM)",
+                    "पासबुक प्रिंटिंग की सुविधा"
+                ],
+                icon: "fa-building-columns",
+                color: "blue",
+                badge: ""
             },
-            dokda: {
-                name: 'दोकड़ा शाखा',
-                address: 'ग्राम - दोकड़ा, मुख्य मार्ग (जशपुर, छ.ग.)',
-                phone: '9713926390',
-                wa: 'https://wa.me/919713926390',
-                map: 'https://maps.google.com/?q=Dokda'
+            {
+                title: "आधार अपडेट सेंटर",
+                documents: [
+                    "नया आधार नामांकन (New Enrollment)",
+                    "आधार में मोबाइल नंबर एवं नाम सुधार",
+                    "बायोमेट्रिक अपडेट (फिंगरप्रिंट/आंख)",
+                    "पता और जन्मतिथि संशोधन"
+                ],
+                icon: "fa-fingerprint",
+                color: "amber",
+                badge: ""
+            },
+            {
+                title: "परिवहन सुविधा (लर्निंग लाइसेंस)",
+                documents: [
+                    "तुरंत लर्निंग लाइसेंस (Learning Licence) बनवाना",
+                    "ड्राइविंग लाइसेंस (DL) आवेदन",
+                    "वाहन ट्रांसफर एवं फिटनेस कार्य",
+                    "आधार कार्ड और फोटो आवश्यक"
+                ],
+                icon: "fa-car",
+                color: "stone",
+                badge: ""
+            },
+            {
+                title: "जाति प्रमाण पत्र (राज्य / स्थायी)",
+                documents: [
+                    "1) पटवारी एवं सरपंच का प्रतिवेदन",
+                    "2) स्व-घोषणा पत्र",
+                    "3) अधिकार अभिलेख",
+                    "4) P-6 जमाबंदी / मिसल (1950 के पूर्व का दस्तावेज)",
+                    "5) कक्षा 5वीं/8वीं एवं 10वीं अंकसूची या दाखिल ख़ारिज पंजी",
+                    "6) वंशावली सूची की मूल प्रति",
+                    "7) वर्तमान वर्ष का बी-1 की मूल प्रति",
+                    "8) पहचान पत्र (आधार कार्ड / राशन कार्ड / वोटर आईडी)"
+                ],
+                icon: "fa-file-shield",
+                color: "indigo",
+                badge: ""
+            },
+            {
+                title: "केंद्रीय जाति प्रमाण पत्र (Central Caste Certificate)",
+                documents: [
+                    "ST / SC वर्ग के लिए: केवल स्थायी जाति प्रमाण पत्र (राज्य सरकार द्वारा जारी)।",
+                    "OBC (अन्य पिछड़ा वर्ग) के लिए: स्थायी जाति प्रमाण पत्र एवं वर्तमान आय प्रमाण पत्र।",
+                    "अन्य आवश्यक: आधार कार्ड, 10 वीं अंकसूची एवं मोबाइल नंबर।"
+                ],
+                icon: "fa-landmark",
+                color: "orange",
+                badge: "नई सेवा"
+            },
+            {
+                title: "निवास प्रमाण पत्र (Domicile Certificate)",
+                documents: [
+                    "1) पटवारी एवं सरपंच का प्रतिवेदन",
+                    "2) शैक्षणिक प्रमाण पत्र (कक्षा 5वीं / 8वीं / 10वीं / 12वीं अंकसूची)",
+                    "3) वर्तमान वर्ष का बी-1",
+                    "4) स्व-घोषणा पत्र",
+                    "5) पहचान पत्र (आधार कार्ड / राशन कार्ड / मतदाता परिचय पत्र)"
+                ],
+                icon: "fa-house-chimney",
+                color: "violet",
+                badge: ""
+            },
+            {
+                title: "आय प्रमाण पत्र (Income Certificate)",
+                documents: [
+                    "1) पटवारी का प्रतिवेदन",
+                    "2) शैक्षणिक प्रमाण पत्र (कक्षा 5वीं / 8वीं / 10वीं)",
+                    "3) स्व-घोषणा पत्र",
+                    "4) वर्तमान वर्ष का बी-1 (यदि कृषि से आय हो)",
+                    "5) पहचान पत्र (आधार कार्ड / राशन कार्ड / मतदाता परिचय पत्र)"
+                ],
+                icon: "fa-file-invoice-dollar",
+                color: "emerald",
+                badge: ""
+            },
+            {
+                title: "नया पैन कार्ड (UTI / NSDL)",
+                documents: [
+                    "नया पैन कार्ड बनवाना",
+                    "आधार कार्ड एवं 2 पासपोर्ट फोटो",
+                    "पैन सुधार (Correction) कार्य"
+                ],
+                icon: "fa-id-card",
+                color: "teal",
+                badge: ""
+            },
+            {
+                title: "आयुष्मान कार्ड (Ayushman Card)",
+                documents: [
+                    "आधार कार्ड",
+                    "राशन कार्ड (सूची में नाम होना अनिवार्य)",
+                    "मोबाइल नंबर (OTP के लिए)"
+                ],
+                icon: "fa-notes-medical",
+                color: "rose",
+                badge: ""
+            },
+            {
+                title: "ई-श्रम कार्ड (e-Shram)",
+                documents: [
+                    "आधार कार्ड (मोबाइल लिंक होना चाहिए)",
+                    "बैंक पासबुक विवरण",
+                    "असंगठित श्रमिकों का पंजीयन"
+                ],
+                icon: "fa-helmet-safety",
+                color: "cyan",
+                badge: ""
             }
+        ];
+
+        const COLOR_THEMES = {
+            blue:    { iconBox: "bg-gradient-to-br from-blue-500 to-blue-700 text-white",       topBar: "from-blue-500 to-indigo-600",   check: "text-blue-600",    badge: "bg-blue-600",    border: "border-blue-200 hover:border-blue-400" },
+            amber:   { iconBox: "bg-gradient-to-br from-amber-400 to-orange-500 text-white",    topBar: "from-amber-400 to-orange-500",  check: "text-amber-600",   badge: "bg-amber-600",   border: "border-amber-200 hover:border-amber-400" },
+            stone:   { iconBox: "bg-gradient-to-br from-slate-600 to-slate-800 text-white",     topBar: "from-slate-500 to-slate-700",   check: "text-slate-600",   badge: "bg-slate-700",   border: "border-slate-200 hover:border-slate-400" },
+            indigo:  { iconBox: "bg-gradient-to-br from-indigo-500 to-purple-700 text-white",   topBar: "from-indigo-500 to-purple-600", check: "text-indigo-600",  badge: "bg-indigo-600",  border: "border-indigo-200 hover:border-indigo-400" },
+            orange:  { iconBox: "bg-gradient-to-br from-orange-500 to-rose-600 text-white",     topBar: "from-orange-500 to-rose-500",   check: "text-orange-600",  badge: "bg-orange-600",  border: "border-orange-300 hover:border-orange-500" },
+            violet:  { iconBox: "bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white",  topBar: "from-violet-500 to-fuchsia-600",check: "text-violet-600",  badge: "bg-violet-600",  border: "border-violet-200 hover:border-violet-400" },
+            emerald: { iconBox: "bg-gradient-to-br from-emerald-500 to-teal-700 text-white",    topBar: "from-emerald-500 to-teal-600",  check: "text-emerald-600", badge: "bg-emerald-600", border: "border-emerald-200 hover:border-emerald-400" },
+            teal:    { iconBox: "bg-gradient-to-br from-teal-500 to-cyan-700 text-white",       topBar: "from-teal-500 to-cyan-600",     check: "text-teal-600",    badge: "bg-teal-600",    border: "border-teal-200 hover:border-teal-400" },
+            rose:    { iconBox: "bg-gradient-to-br from-rose-500 to-pink-600 text-white",       topBar: "from-rose-500 to-pink-600",     check: "text-rose-600",    badge: "bg-rose-600",    border: "border-rose-200 hover:border-rose-400" },
+            cyan:    { iconBox: "bg-gradient-to-br from-cyan-500 to-blue-600 text-white",       topBar: "from-cyan-500 to-blue-600",     check: "text-cyan-600",    badge: "bg-cyan-600",    border: "border-cyan-200 hover:border-cyan-400" }
         };
 
-        function selectBranch(branchKey) {
-            const data = branchesData[branchKey];
-            if (!data) return;
+        let activeServicesData = [];
+        let activeCategory = 'all';
 
-            document.getElementById('branch-name-display').innerText = data.name;
-            document.getElementById('branch-address-display').innerText = data.address;
-            document.getElementById('branch-phone-display').innerText = data.phone;
-            document.getElementById('branch-call-link').href = 'tel:' + data.phone;
-            document.getElementById('branch-wa-link').href = data.wa;
-            document.getElementById('branch-map-link').href = data.map;
+        function detectCategoryKeywords(title) {
+            const t = String(title || '').toLowerCase();
+            if (t.includes('जाति') || t.includes('निवास') || t.includes('आय') || t.includes('प्रमाण')) return 'प्रमाण पत्र';
+            if (t.includes('sbi') || t.includes('कियोस्क') || t.includes('आधार') || t.includes('बैंक')) return 'बैंकिंग';
+            if (t.includes('पैन') || t.includes('आयुष्मान') || t.includes('श्रम') || t.includes('राशन') || t.includes('कार्ड')) return 'कार्ड';
+            if (t.includes('परिवहन') || t.includes('लाइसेंस') || t.includes('वाहन')) return 'परिवहन';
+            return 'अन्य';
+        }
 
-            const mobCall = document.getElementById('mobile-call-btn');
-            const mobWa = document.getElementById('mobile-wa-btn');
-            if (mobCall) mobCall.href = 'tel:' + data.phone;
-            if (mobWa) mobWa.href = data.wa;
+        function showToastMessage(msg) {
+            const toast = document.getElementById('custom-toast');
+            const msgEl = document.getElementById('custom-toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window._srvToastTimer);
+            window._srvToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
 
-            const btnChongri = document.getElementById('btn-branch-chongribahar');
-            const btnDokda = document.getElementById('btn-branch-dokda');
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
 
-            if (branchKey === 'chongribahar') {
-                btnChongri.className = 'bg-blue-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-sm transition';
-                btnDokda.className = 'text-slate-700 hover:text-slate-900 font-bold text-xs px-3.5 py-1.5 rounded-full transition';
-            } else {
-                btnDokda.className = 'bg-blue-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-sm transition';
-                btnChongri.className = 'text-slate-700 hover:text-slate-900 font-bold text-xs px-3.5 py-1.5 rounded-full transition';
+        function parseCSV_RFC4180(text) {
+            const rows = [];
+            let row = [], field = '', inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (inQuotes) {
+                    if (ch === '"') {
+                        if (text[i + 1] === '"') { field += '"'; i++; }
+                        else inQuotes = false;
+                    } else field += ch;
+                } else {
+                    if (ch === '"') inQuotes = true;
+                    else if (ch === ',') { row.push(field.trim()); field = ''; }
+                    else if (ch === '\r') {}
+                    else if (ch === '\n') { row.push(field.trim()); if (row.some(Boolean)) rows.push(row); row = []; field = ''; }
+                    else field += ch;
+                }
+            }
+            if (field || row.length) { row.push(field.trim()); if (row.some(Boolean)) rows.push(row); }
+            return rows;
+        }
+
+        function renderServicesCards(servicesList) {
+            const container = document.getElementById('services-container');
+            if (!container) return;
+            activeServicesData = servicesList;
+
+            container.innerHTML = servicesList.map((srv, idx) => {
+                const colorKey = COLOR_THEMES[String(srv.color || '').toLowerCase()] ? String(srv.color).toLowerCase() : 'blue';
+                const theme = COLOR_THEMES[colorKey];
+                const iconClass = srv.icon && /^fa-[a-z0-9-]+$/i.test(srv.icon.trim()) ? srv.icon.trim() : 'fa-file-lines';
+                const hasBadge = Boolean(srv.badge && srv.badge.trim());
+                const categoryTag = detectCategoryKeywords(srv.title);
+                const docCount = (srv.documents || []).length;
+
+                const docsHtml = (srv.documents || []).map(doc => `
+                    <li class="text-xs sm:text-[13px] text-slate-700 flex items-start gap-2.5 bg-slate-50/90 border border-slate-100 rounded-xl px-3 py-2 leading-snug">
+                        <i class="fa-solid fa-circle-check ${theme.check} text-xs mt-0.5 shrink-0"></i>
+                        <span>${escapeHTML(doc)}</span>
+                    </li>
+                `).join('');
+
+                return `
+                    <div data-category="${escapeHTML(categoryTag)}" class="service-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl flex flex-col justify-between border ${theme.border} bg-white relative group">
+                        <!-- Colored Top Accent Strip -->
+                        <div class="h-1.5 w-full bg-gradient-to-r ${theme.topBar}"></div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            ${hasBadge ? `<span class="absolute top-4 right-4 ${theme.badge} text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-md">${escapeHTML(srv.badge)}</span>` : ''}
+
+                            <div class="flex items-start gap-3.5 mb-4 pr-14">
+                                <div class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${theme.iconBox} flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid ${iconClass}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">${escapeHTML(srv.title)}</h3>
+                                    <span class="inline-flex items-center gap-1 mt-1 text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                        <i class="fa-regular fa-file-lines"></i> ${docCount} बिंदु / दस्तावेज
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-2 pt-3 border-t border-slate-100 flex-1">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">आवश्यक दस्तावेज / सुविधाएं:</h4>
+                                <ul class="space-y-1.5">
+                                    ${docsHtml}
+                                </ul>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-5 gap-2">
+                                <button type="button" onclick="shareServiceByIndex(${idx})" class="col-span-3 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp भेजें
+                                </button>
+                                <button type="button" onclick="copyServiceByIndex(${idx})" class="col-span-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-extrabold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer" title="दस्तावेज लिस्ट कॉपी करें">
+                                    <i class="fa-regular fa-copy"></i> कॉपी
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            filterServices();
+        }
+
+        async function loadServicesFromGoogleSheet() {
+            const statusEl = document.getElementById('sheet-sync-status');
+
+            if (!SERVICES_SHEET_CSV_URL || !SERVICES_SHEET_CSV_URL.startsWith('http')) {
+                renderServicesCards(DEFAULT_SERVICES_LIST);
+                if (statusEl) {
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i> कुल ' + DEFAULT_SERVICES_LIST.length + ' सेवाएँ उपलब्ध';
+                }
+                return;
+            }
+
+            try {
+                const resp = await fetch(SERVICES_SHEET_CSV_URL, { cache: 'no-store' });
+                if (!resp.ok) throw new Error('Sheet fetch failed');
+                const csvText = await resp.text();
+                const rows = parseCSV_RFC4180(csvText);
+                if (rows.length < 2) throw new Error('Sheet empty');
+
+                const headers = rows[0].map(h => h.trim().toLowerCase());
+                const colIdx = (name, fallback) => {
+                    const i = headers.indexOf(name);
+                    return i >= 0 ? i : fallback;
+                };
+
+                const iTitle  = colIdx('title', 0);
+                const iDocs   = colIdx('documents', 1);
+                const iIcon   = colIdx('icon', 2);
+                const iColor  = colIdx('color', 3);
+                const iBadge  = colIdx('badge', 4);
+                const iStatus = colIdx('status', 5);
+
+                const liveServices = [];
+                for (let r = 1; r < rows.length; r++) {
+                    const cols = rows[r];
+                    const title = (cols[iTitle] || '').trim();
+                    const status = (cols[iStatus] || 'ON').trim().toUpperCase();
+                    if (!title || status === 'OFF') continue;
+
+                    const rawDocs = (cols[iDocs] || '').trim();
+                    const documents = rawDocs
+                        .split(/\||\n/)
+                        .map(s => s.trim())
+                        .filter(Boolean);
+
+                    liveServices.push({
+                        title,
+                        documents,
+                        icon: (cols[iIcon] || 'fa-file-lines').trim(),
+                        color: (cols[iColor] || 'blue').trim(),
+                        badge: (cols[iBadge] || '').trim()
+                    });
+                }
+
+                if (liveServices.length > 0) {
+                    renderServicesCards(liveServices);
+                    if (statusEl) {
+                        statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> लाइव अपडेटेड (' + liveServices.length + ' सेवाएँ)';
+                    }
+                    return;
+                }
+                throw new Error('No ON rows');
+            } catch (err) {
+                renderServicesCards(DEFAULT_SERVICES_LIST);
+                if (statusEl) {
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-info text-amber-300"></i> डिफ़ॉल्ट सूची (' + DEFAULT_SERVICES_LIST.length + ' सेवाएँ)';
+                }
             }
         }
 
-        function installPWA() {
-            const toast = document.getElementById('custom-toast');
-            const msg = document.getElementById('custom-toast-msg');
-            if (toast && msg) {
-                msg.innerText = 'ऐप इंस्टॉल करने के लिए ब्राउज़र मेन्यू से "Add to Home Screen" चुनें।';
-                toast.classList.remove('hidden');
-                toast.classList.add('flex');
-                setTimeout(() => {
-                    toast.classList.add('hidden');
-                    toast.classList.remove('flex');
-                }, 4000);
+        function setCategoryFilter(cat, btnEl) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-chip').forEach(btn => {
+                btn.className = 'cat-chip bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-[11px] px-3.5 py-1.5 rounded-full transition cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'cat-chip bg-amber-400 text-slate-950 font-black text-[11px] px-3.5 py-1.5 rounded-full shadow-sm transition cursor-pointer';
             }
+            filterServices();
+        }
+
+        function clearServiceSearch() {
+            const inp = document.getElementById('service-search');
+            if (inp) inp.value = '';
+            const allBtn = document.querySelector('.cat-chip[data-cat="all"]');
+            setCategoryFilter('all', allBtn);
         }
 
         function filterServices() {
-            const query = document.getElementById('service-search').value.toLowerCase().trim();
-            const cards = document.querySelectorAll('#services-container > div');
+            const query = (document.getElementById('service-search')?.value || '').toLowerCase().trim();
+            const clearBtn = document.getElementById('clear-service-search');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !query);
+
+            const cards = document.querySelectorAll('#services-container > .service-card');
+            let visibleCount = 0;
             cards.forEach(card => {
                 const text = card.innerText.toLowerCase();
-                card.style.display = text.includes(query) ? 'flex' : 'none';
+                const cat = card.getAttribute('data-category') || '';
+                const matchesSearch = !query || text.includes(query);
+                const matchesCat = activeCategory === 'all' || cat === activeCategory;
+                const show = matchesSearch && matchesCat;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visibleCount++;
             });
+            const emptyBox = document.getElementById('services-empty');
+            if (emptyBox) emptyBox.classList.toggle('hidden', visibleCount > 0 || cards.length === 0);
+        }
+
+        function copyServiceByIndex(idx) {
+            const srv = activeServicesData[idx];
+            if (!srv) return;
+            const docsText = (srv.documents || []).map(d => `• ${d}`).join('\n');
+            const fullText = `RUPESH COMPUTERS - आवश्यक दस्तावेज\n\nसेवा: ${srv.title}\n${docsText}\n\nसंपर्क: चोंगरीबहार (6264531630) | दोकड़ा (9713926390)`;
+            const ta = document.createElement('textarea');
+            ta.value = fullText;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToastMessage('दस्तावेज सूची कॉपी हो गई है!');
+            } catch (e) {
+                showToastMessage('कॉपी करने में समस्या आई।');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function shareServiceByIndex(idx) {
+            const srv = activeServicesData[idx];
+            if (!srv) return;
+            const docsText = (srv.documents || []).map(d => `• ${d}`).join('\n');
+            shareOnWhatsApp(srv.title, '\n' + docsText);
         }
 
         function shareOnWhatsApp(serviceName, docsList) {
             const message = `*RUPESH COMPUTERS - आवश्यक दस्तावेज*\n\n📌 *सेवा:* ${serviceName}\n📄 *दस्तावेज:* ${docsList}\n\n📍 चोंगरीबहार (6264531630) | दोकड़ा (9713926390)`;
             const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
 
         function toggleChat() {
             const win = document.getElementById('chat-window');
+            if (!win) return;
             win.classList.toggle('hidden');
             win.classList.toggle('flex');
         }
 
         function openChatWindow() {
             const win = document.getElementById('chat-window');
+            if (!win) return;
             win.classList.remove('hidden');
             win.classList.add('flex');
         }
@@ -680,18 +677,24 @@
             const val = input.value.trim();
             if (!val) return;
             const msgBox = document.getElementById('chat-messages');
-            msgBox.innerHTML += `<div class="bg-slate-900 text-white p-2.5 rounded-2xl text-xs ml-auto max-w-[80%]">${val}</div>`;
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bg-slate-900 text-white p-2.5 rounded-2xl text-xs ml-auto max-w-[80%]';
+            userBubble.textContent = val;
+            msgBox.appendChild(userBubble);
             input.value = '';
             setTimeout(() => {
                 let botReply = 'धन्यवाद! अधिक जानकारी के लिए कृपया ऊपर दिए गए सर्च बॉक्स में सेवा का नाम खोजें या WhatsApp पर संपर्क करें।';
-                if (val.includes('केंद्रीय') || val.includes('central') || val.includes('obc')) {
+                if (val.includes('केंद्रीय') || val.toLowerCase().includes('central') || val.toLowerCase().includes('obc')) {
                     botReply = 'केंद्रीय जाति प्रमाण पत्र के लिए <b>ST/SC</b> को केवल स्थायी जाति प्रमाण पत्र और <b>OBC</b> को स्थायी जाति + आय प्रमाण पत्र लगेगा।';
                 }
                 msgBox.innerHTML += `<div class="bg-white p-3 rounded-2xl text-xs text-slate-700 border border-slate-200 max-w-[85%]">${botReply}</div>`;
                 msgBox.scrollTop = msgBox.scrollHeight;
             }, 300);
         }
+
+        document.addEventListener('DOMContentLoaded', loadServicesFromGoogleSheet);
     </script>
+
     <script src="common-layout.js"></script>
     <script src="tools.js"></script>
 </body>
