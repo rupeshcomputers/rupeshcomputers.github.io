@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ऑल-इन-वन PDF एवं फोटो स्टूडियो - RUPESH COMPUTERS</title>
-    <meta name="description" content="100% सुरक्षित ऑफ़लाइन PDF स्टूडियो: Docs Scanner, ID कार्ड (Front+Back) A4 मेकर, PDF Merge, PDF Compress (A4 सुरक्षित), PDF to JPG और फोटो/सिग्नेचर KB Resizer - RUPESH COMPUTERS">
+    <meta name="description" content="100% सुरक्षित ऑफ़लाइन PDF स्टूडियो: Docs Scanner, ID कार्ड (Front+Back) A4 मेकर, PDF Merge, PDF Compress (A4 सुरक्षित), PDF to JPG, फोटो/सिग्नेचर KB Resizer और PDF पर सील/Sign एडिटर - RUPESH COMPUTERS">
     <meta name="theme-color" content="#1e3a8a">
     <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,6 +14,89 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
         body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+
+        /* PDF Seal / Sign Editor Workspace Styles */
+        .sp-workspace-bg {
+            background-color: #e5e7eb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .sp-pdf-page-wrapper {
+            position: relative;
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.16), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+        .sp-draggable-image {
+            position: absolute;
+            cursor: move;
+            user-select: none;
+            touch-action: none;
+            border: 2px dashed transparent;
+            transition: border-color 0.15s ease;
+            z-index: 20;
+        }
+        .sp-draggable-image.selected, .sp-draggable-image:hover {
+            border-color: #0d9488;
+        }
+        .sp-draggable-image img {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: block;
+            object-fit: fill;
+        }
+        .sp-resize-handle {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background-color: #0d9488;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            display: none;
+            z-index: 30;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+        }
+        .sp-draggable-image.selected .sp-resize-handle {
+            display: block;
+        }
+        .sp-handle-se { bottom: -7px; right: -7px; cursor: nwse-resize; }
+        .sp-handle-sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
+        .sp-handle-ne { top: -7px; right: -7px; cursor: nesw-resize; }
+        .sp-handle-nw { top: -7px; left: -7px; cursor: nwse-resize; }
+        .sp-img-delete-btn {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 24px;
+            height: 24px;
+            background-color: #ef4444;
+            color: #ffffff;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            cursor: pointer;
+            z-index: 35;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            border: 2px solid #ffffff;
+        }
+        .sp-draggable-image.selected .sp-img-delete-btn {
+            display: flex;
+        }
+        .sp-img-delete-btn:hover {
+            background-color: #dc2626;
+            transform: scale(1.1);
+        }
+        .sp-checker-bg {
+            background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+                              linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+                              linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+                              linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+            background-size: 12px 12px;
+            background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
@@ -30,14 +113,14 @@
                     <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 bg-rose-100 border border-rose-200 px-3.5 py-1.5 rounded-full mb-3">
                         <i class="fa-solid fa-file-pdf"></i> CSC ऑल-इन-वन PDF एवं डॉक्यूमेंट स्टूडियो
                     </span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900">JPEG to PDF, PDF Merge, Compress &amp; KB Resizer</h2>
-                    <p class="mt-2 text-slate-600 text-xs sm:text-sm">सेवा सेतु (e-District), छात्रवृत्ति, राशन कार्ड व सरकारी फॉर्म के लिए फोटो से PDF बनाएं, कई PDF जोड़ें, PDF का साइज (KB) कम करें और फोटो/सिग्नेचर रिसाइज़ करें।</p>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900">JPEG to PDF, PDF Merge, Compress, Seal/Sign &amp; KB Resizer</h2>
+                    <p class="mt-2 text-slate-600 text-xs sm:text-sm">सेवा सेतु (e-District), छात्रवृत्ति, राशन कार्ड व सरकारी फॉर्म के लिए फोटो से PDF बनाएं, कई PDF जोड़ें, PDF का साइज (KB) कम करें, PDF पर सील/साइन लगाएं और फोटो/सिग्नेचर रिसाइज़ करें।</p>
                     <div class="mt-3 inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 px-3.5 py-1.5 rounded-xl text-xs font-bold">
                         <i class="fa-solid fa-shield-halved text-emerald-600"></i> 100% सुरक्षित — कोई भी फाइल किसी सर्वर पर अपलोड नहीं होती
                     </div>
                 </div>
 
-                <!-- 6-Tool Quick Navigation Pills -->
+                <!-- 7-Tool Quick Navigation Pills -->
                 <div class="flex flex-wrap justify-center gap-2 mb-8">
                     <button type="button" onclick="switchPdfTab('img2pdf')" id="ptab-img2pdf" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-blue-600 text-white shadow-md transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> 1. Docs Scanner &amp; PDF
@@ -56,6 +139,10 @@
                     </button>
                     <button type="button" onclick="switchPdfTab('resizer')" id="ptab-resizer" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-compress text-emerald-600"></i> 6. फोटो / Sign KB कम करें
+                    </button>
+                    <button type="button" onclick="switchPdfTab('signpdf')" id="ptab-signpdf" class="relative px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white border border-teal-300 text-teal-900 hover:bg-teal-50 transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-stamp text-teal-600"></i> 7. PDF पर सील / Sign लगाएं
+                        <span class="bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">NEW</span>
                     </button>
                 </div>
 
@@ -269,7 +356,7 @@
                     <div id="merge-pdf-status" class="mt-4 hidden text-xs sm:text-sm font-bold text-center p-3 rounded-xl"></div>
                 </div>
 
-                <!-- TOOL 4: COMPRESS PDF (FIXED: PRESERVES TRUE A4 PAGE DIMENSIONS) -->
+                <!-- TOOL 4: COMPRESS PDF (PRESERVES TRUE A4 PAGE DIMENSIONS) -->
                 <div id="panel-compress" class="pdf-panel hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
                     <div class="flex items-center gap-3 mb-5">
                         <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-file-zipper"></i></div>
@@ -360,6 +447,151 @@
                     </div>
                     <div id="resize-result" class="mt-5"></div>
                 </div>
+
+                <!-- ========================================================================= -->
+                <!-- TOOL 7: PDF SEAL / SIGN / PHOTO EDITOR (WITH SAVED 1-CLICK PASTE LIBRARY) -->
+                <!-- ========================================================================= -->
+                <div id="panel-signpdf" class="pdf-panel hidden bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm">
+                    <!-- Hidden Inputs for Tool 7 -->
+                    <input type="file" id="sp-pdfInput" accept="application/pdf" class="hidden">
+                    <input type="file" id="sp-imageInput" accept="image/png, image/jpeg, image/jpg" class="hidden">
+
+                    <!-- Tool 7 Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center text-xl shrink-0 shadow-md">
+                                <i class="fa-solid fa-stamp"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-slate-900">PDF पर सील, साइन (PNG) एवं फोटो लगाएं</h3>
+                                <p class="text-xs sm:text-sm text-slate-500">एक बार सील/साइन (PNG) अपलोड करें और सेव की गई लाइब्रेरी से किसी भी पेज पर बार-बार 1-क्लिक में पेस्ट करें</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="sp-newPdfBtn" class="hidden items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                                <i class="fa-solid fa-folder-open text-teal-600"></i> नई PDF चुनें
+                            </button>
+                            <button type="button" id="sp-applyChangesBtn" disabled class="flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-black text-white bg-teal-600 hover:bg-teal-700 disabled:bg-slate-300 disabled:cursor-not-allowed rounded-xl shadow-md transition cursor-pointer">
+                                <i class="fa-solid fa-download"></i> Apply &amp; Download PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SAVED SEALS / SIGNATURES LIBRARY (PERSISTS IN BROWSER - NO RE-UPLOAD NEEDED) -->
+                    <div id="sp-savedLibraryBar" class="mb-5 bg-gradient-to-r from-teal-50 via-emerald-50/70 to-sky-50 border border-teal-200 rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs shadow-sm">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs sm:text-sm font-black text-teal-950 flex items-center gap-1.5">
+                                        सेव किए गए सील / Sign / PNG (<span id="sp-savedCount">0</span>)
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">1-क्लिक पेस्ट</span>
+                                    </h4>
+                                    <p class="text-[11px] text-slate-600">एक बार अपलोड होने के बाद यहीं सेव रहेगा — बार-बार अपलोड करने की ज़रूरत नहीं!</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="sp-uploadStampBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i> नया सील / PNG जोड़ें
+                                </button>
+                                <button type="button" id="sp-clearLibraryBtn" class="hidden text-[11px] font-bold text-rose-600 bg-white hover:bg-rose-50 border border-rose-200 px-2.5 py-2 rounded-xl transition cursor-pointer" title="सभी सेव किए गए सील हटाएं">
+                                    <i class="fa-solid fa-trash-can"></i> साफ करें
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Saved Stamps / PNGs Grid -->
+                        <div id="sp-savedList" class="flex flex-wrap gap-2.5">
+                            <div class="w-full text-center py-3 text-xs text-slate-500 font-medium bg-white/70 border border-dashed border-teal-300 rounded-xl">
+                                अभी कोई सील/साइन सेव नहीं है — ऊपर <b>"+ नया सील / PNG जोड़ें"</b> पर क्लिक करके पहली बार अपलोड करें।
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1. PDF Upload Drop Zone -->
+                    <div id="sp-uploadView" class="border-2 border-dashed border-teal-400 hover:border-teal-600 bg-teal-50/40 hover:bg-teal-50/80 rounded-2xl p-8 sm:p-12 text-center transition cursor-pointer">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-3xl shadow-sm">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <button type="button" id="sp-mainUploadBtn" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-black text-sm sm:text-base rounded-xl shadow-md transition inline-flex items-center gap-2 mb-2 cursor-pointer">
+                            <i class="fa-solid fa-file-arrow-up"></i> PDF फाइल चुनें (अपलोड करें)
+                        </button>
+                        <p class="text-xs sm:text-sm text-slate-500">या PDF फाइल को यहाँ Drag &amp; Drop करें</p>
+                    </div>
+
+                    <!-- 2. Editor Toolbar & Interactive PDF Workspace -->
+                    <div id="sp-workspaceContainer" class="hidden space-y-4">
+                        <!-- Editor Controls Bar -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Selected Image Controls -->
+                                <div id="sp-imageControls" class="hidden flex flex-wrap items-center gap-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl">
+                                    <span class="text-[11px] font-black text-teal-900"><i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i>साइज:</span>
+                                    <button type="button" id="sp-shrinkBtn" title="छोटा करें" class="w-7 h-7 flex items-center justify-center bg-white border border-teal-300 text-teal-700 hover:bg-teal-100 rounded-lg text-xs font-black cursor-pointer">-</button>
+                                    <input type="range" id="sp-sizeSlider" min="25" max="600" value="150" class="w-20 sm:w-28 accent-teal-600 cursor-pointer">
+                                    <button type="button" id="sp-growBtn" title="बड़ा करें" class="w-7 h-7 flex items-center justify-center bg-white border border-teal-300 text-teal-700 hover:bg-teal-100 rounded-lg text-xs font-black cursor-pointer">+</button>
+
+                                    <div class="flex items-center gap-1 text-[11px] font-bold text-teal-900">
+                                        <label for="sp-imgWidthInput">W:</label>
+                                        <input type="number" id="sp-imgWidthInput" min="10" max="2000" class="w-14 px-1.5 py-1 bg-white border border-teal-300 rounded-lg text-center text-slate-800 outline-none">
+                                        <span>×</span>
+                                        <label for="sp-imgHeightInput">H:</label>
+                                        <input type="number" id="sp-imgHeightInput" min="10" max="2000" class="w-14 px-1.5 py-1 bg-white border border-teal-300 rounded-lg text-center text-slate-800 outline-none">
+                                    </div>
+
+                                    <button type="button" id="sp-toggleAspectBtn" title="Aspect Ratio Lock" class="px-2 py-1 text-xs font-bold bg-teal-600 text-white rounded-lg cursor-pointer">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </button>
+                                    <button type="button" id="sp-duplicateBtn" title="इसी साइज में फिर से पेस्ट (Duplicate) करें" class="px-2.5 py-1 text-[11px] font-extrabold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1 cursor-pointer">
+                                        <i class="fa-regular fa-clone"></i> फिर पेस्ट करें
+                                    </button>
+                                    <button type="button" id="sp-applyAllPagesBtn" title="यह सील/साइन PDF के सभी पेजों पर इसी जगह लगाएं" class="px-2.5 py-1 text-[11px] font-extrabold bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg transition flex items-center gap-1 cursor-pointer">
+                                        <i class="fa-solid fa-layer-group"></i> सभी पेजों पर
+                                    </button>
+                                    <button type="button" id="sp-deleteImgBtn" title="हटाएं" class="px-2 py-1 text-xs font-bold bg-rose-100 text-rose-600 hover:bg-rose-200 rounded-lg cursor-pointer">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+
+                                <div id="sp-noSelectHint" class="text-xs font-semibold text-slate-600 flex items-center gap-1.5 px-1">
+                                    <i class="fa-solid fa-hand-pointer text-teal-600"></i>
+                                    <span>ऊपर सेव किए गए सील/साइन पर क्लिक करके इस पेज पर पेस्ट करें</span>
+                                </div>
+                            </div>
+
+                            <!-- Page Navigation -->
+                            <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                                <button type="button" id="sp-prevPageBtn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="पिछला पेज">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <span class="text-xs sm:text-sm font-bold text-slate-700 px-1.5 min-w-[85px] text-center">
+                                    पेज <span id="sp-currentPageNum" class="font-black text-teal-700">1</span> / <span id="sp-totalPagesNum">1</span>
+                                </span>
+                                <button type="button" id="sp-nextPageBtn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="अगला पेज">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Canvas Area -->
+                        <div class="sp-workspace-bg rounded-2xl border border-slate-300 p-4 sm:p-6 overflow-auto max-h-[75vh] flex flex-col items-center">
+                            <div class="mb-3 bg-white/95 border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm text-[11px] sm:text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                                <span><b>टिप:</b> सील/फोटो को माउस या उंगली से खींचकर सही जगह रखें और कोने के डॉट से छोटा-बड़ा करें।</span>
+                            </div>
+
+                            <div id="sp-pdfPageWrapper" class="sp-pdf-page-wrapper rounded-sm overflow-hidden">
+                                <canvas id="sp-pdfCanvas" class="block"></canvas>
+                                <div id="sp-imageOverlayLayer" class="absolute inset-0 overflow-hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sp-status" class="mt-4 hidden text-xs sm:text-sm font-bold text-center py-3 px-4 rounded-xl"></div>
+                </div>
+
             </div>
         </section>
     </main>
@@ -376,17 +608,37 @@
 
     <!-- Toast Notification -->
     <div id="custom-toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-2xl border border-amber-400/50 items-center gap-2">
-        <i class="fa-solid fa-circle-info text-amber-400"></i>
+        <i id="custom-toast-icon" class="fa-solid fa-circle-info text-amber-400"></i>
         <span id="custom-toast-msg"></span>
     </div>
 
     <script src="common-layout.js"></script>
     <script src="tools.js"></script>
 
-    <!-- Fixed Offline PDF & Document Studio Engine -->
+    <!-- Offline PDF & Document Studio Engine (All 7 Tools) -->
     <script>
         if (window.pdfjsLib) {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        function showStudioToast(msg, type = 'info') {
+            const toast = document.getElementById('custom-toast');
+            const msgEl = document.getElementById('custom-toast-msg');
+            const iconEl = document.getElementById('custom-toast-icon');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            if (iconEl) {
+                iconEl.className = type === 'error'
+                    ? 'fa-solid fa-circle-exclamation text-rose-400'
+                    : (type === 'success' ? 'fa-solid fa-circle-check text-emerald-400' : 'fa-solid fa-circle-info text-amber-400');
+            }
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window._studioToastTimer);
+            window._studioToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
         }
 
         function triggerBlobDownload(blob, filename) {
@@ -413,17 +665,25 @@
 
         function switchPdfTab(tabKey) {
             document.querySelectorAll('.pdf-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById('panel-' + tabKey).classList.remove('hidden');
-            ['img2pdf', 'idcard', 'merge', 'compress', 'pdf2jpg', 'resizer'].forEach(t => {
+            const targetPanel = document.getElementById('panel-' + tabKey);
+            if (targetPanel) targetPanel.classList.remove('hidden');
+
+            ['img2pdf', 'idcard', 'merge', 'compress', 'pdf2jpg', 'resizer', 'signpdf'].forEach(t => {
                 const btn = document.getElementById('ptab-' + t);
                 if (!btn) return;
-                btn.className = t === tabKey
-                    ? 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-blue-600 text-white shadow-md transition flex items-center gap-1.5 cursor-pointer'
-                    : 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer';
+                if (t === tabKey) {
+                    btn.className = 'relative px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-blue-600 text-white shadow-md transition flex items-center gap-1.5 cursor-pointer';
+                } else if (t === 'signpdf') {
+                    btn.className = 'relative px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white border border-teal-300 text-teal-900 hover:bg-teal-50 transition flex items-center gap-1.5 cursor-pointer';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer';
+                }
             });
         }
 
+        // =========================================================================
         // 1. DOCS SCANNER & PHOTO TO PDF
+        // =========================================================================
         let img2pdfPages = [], currentDocScanMode = 'magic-color';
 
         function setDocScanMode(mode, btnEl) {
@@ -593,7 +853,9 @@
             }
         }
 
+        // =========================================================================
         // 2. SMART ID CARD MAKER (ASPECT-RATIO SAFE + TRUE 300 DPI JFIF HEADER)
+        // =========================================================================
         let idCardState = { frontUrl: null, backUrl: null, frontRot: 0, backRot: 0, sheetJpgUrl: null };
 
         function handleIdCardUpload(side, event) {
@@ -661,9 +923,9 @@
             });
         }
 
-        async function renderIdCardSheet(showAlertIfEmpty = false) {
+        async function renderIdCardSheet(showMsgIfEmpty = false) {
             if (!idCardState.frontUrl && !idCardState.backUrl) {
-                if (showAlertIfEmpty) alert('कृपया पहले ID कार्ड का कम से कम एक हिस्सा अपलोड करें।');
+                if (showMsgIfEmpty) showStudioToast('कृपया पहले ID कार्ड का कम से कम एक हिस्सा अपलोड करें।', 'error');
                 return;
             }
             const layout = document.getElementById('id-layout-mode').value;
@@ -684,7 +946,6 @@
             else if (layout === 'center-side') { fX = Math.floor((a4W - (cardW * 2 + 50)) / 2); fY = Math.floor((a4H - cardH) / 2); bX = fX + cardW + 50; bY = fY; }
             else { fX = Math.floor((a4W - (cardW * 2 + 50)) / 2); fY = 140; bX = fX + cardW + 50; bY = 140; }
 
-            // Fixed: Preserves aspect ratio inside PVC card box instead of stretching
             const drawCardBox = (source, x, y) => {
                 if (!source) return;
                 const sW = source.naturalWidth || source.width, sH = source.naturalHeight || source.height;
@@ -700,7 +961,6 @@
             };
             drawCardBox(frontSource, fX, fY); drawCardBox(backSource, bX, bY);
 
-            // Fixed: True 300 DPI JFIF header injected
             const jpgUrl = setJpegDpiHeader(canvas.toDataURL('image/jpeg', 0.96), 300);
             idCardState.sheetJpgUrl = jpgUrl;
             document.getElementById('id-sheet-preview-img').src = jpgUrl;
@@ -723,12 +983,14 @@
         function printIdCardSheetNow() {
             if (!idCardState.sheetJpgUrl) return;
             const win = window.open('', '_blank');
-            if (!win) { alert('कृपया ब्राउज़र में Pop-up की अनुमति दें, या PDF/JPG डाउनलोड करके प्रिंट करें।'); return; }
+            if (!win) { showStudioToast('कृपया ब्राउज़र में Pop-up की अनुमति दें, या PDF/JPG डाउनलोड करके प्रिंट करें।', 'error'); return; }
             win.document.write(`<html><head><title>Print ID Card - RUPESH COMPUTERS</title><style>@page{size:A4;margin:0;}body{margin:0;background:#fff;}img{width:210mm;height:297mm;object-fit:contain;display:block;}</style></head><body><img src="${idCardState.sheetJpgUrl}" onload="window.print();window.close();"></body></html>`);
             win.document.close();
         }
 
+        // =========================================================================
         // 3. MERGE PDF
+        // =========================================================================
         let mergePdfFiles = [];
         function handleMergePdfSelect(event) { Array.from(event.target.files || []).forEach(f => mergePdfFiles.push(f)); renderMergePdfList(); event.target.value = ''; }
         function renderMergePdfList() {
@@ -755,7 +1017,7 @@
         function clearMergePdfList() { mergePdfFiles = []; renderMergePdfList(); document.getElementById('merge-pdf-status').classList.add('hidden'); }
 
         async function executeMergePdfs() {
-            if (mergePdfFiles.length < 2) { alert('कृपया जोड़ने के लिए कम से कम 2 PDF फाइलें चुनें।'); return; }
+            if (mergePdfFiles.length < 2) { showStudioToast('कृपया जोड़ने के लिए कम से कम 2 PDF फाइलें चुनें।', 'error'); return; }
             const dpiSetting = document.getElementById('merge-pdf-dpi').value;
             const statusEl = document.getElementById('merge-pdf-status');
             statusEl.className = 'mt-4 text-xs sm:text-sm font-bold text-center p-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-200';
@@ -801,7 +1063,9 @@
             }
         }
 
-        // 4. COMPRESS PDF (FIXED: PRESERVES TRUE ORIGINAL PHYSICAL PAGE SIZE e.g. A4)
+        // =========================================================================
+        // 4. COMPRESS PDF (PRESERVES TRUE ORIGINAL PHYSICAL PAGE SIZE e.g. A4)
+        // =========================================================================
         let compressPdfFile = null;
         function handleCompressPdfSelect(event) {
             const file = event.target.files[0]; if (!file) return;
@@ -811,7 +1075,7 @@
         }
 
         async function executeCompressPdf() {
-            if (!compressPdfFile) { alert('कृपया पहले कोई PDF फाइल चुनें।'); return; }
+            if (!compressPdfFile) { showStudioToast('कृपया पहले कोई PDF फाइल चुनें।', 'error'); return; }
             const statusEl = document.getElementById('compress-pdf-status');
             statusEl.className = 'mt-4 text-xs sm:text-sm font-bold text-center p-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-200';
             statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> PDF का साइज कम किया जा रहा है...';
@@ -842,7 +1106,6 @@
                     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
 
                     const embedded = await outPdf.embedJpg(bytes);
-                    // Uses true baseViewport (e.g. A4 595x842 pt) so page never inflates to A2!
                     const newPage = outPdf.addPage([baseViewport.width, baseViewport.height]);
                     newPage.drawImage(embedded, { x: 0, y: 0, width: baseViewport.width, height: baseViewport.height });
                 }
@@ -854,7 +1117,7 @@
 
                 if (newKb >= origKb) {
                     statusEl.className = 'mt-4 text-xs sm:text-sm font-bold text-center p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200';
-                    statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> यह PDF पहले से काफी कॉम्पैक्ट (वेक्टर/टेक्स्ट) थी (${origKb} KB → ${newKb} KB)। अधिक कम करने के लिए "अधिकतम कम्प्रेशन" चुनें या मूल फ़ाइल ही उपयोग करें।`;
+                    statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> यह PDF पहले से काफी कॉम्पैक्ट थी (${origKb} KB → ${newKb} KB)। अधिक कम करने के लिए "अधिकतम कम्प्रेशन" चुनें।`;
                 } else {
                     statusEl.className = 'mt-4 text-xs sm:text-sm font-bold text-center p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
                     statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> सफलता! मूल पेज साइज सुरक्षित रखते हुए PDF <b>${origKb} KB</b> से घटकर <b>${newKb} KB</b> हो गई।`;
@@ -865,7 +1128,9 @@
             }
         }
 
+        // =========================================================================
         // 5. PDF TO JPG
+        // =========================================================================
         async function executePdfToJpg(event) {
             const file = event.target.files[0]; if (!file) return;
             const statusEl = document.getElementById('pdf2jpg-status'), galleryEl = document.getElementById('pdf2jpg-gallery');
@@ -902,7 +1167,9 @@
             }
         }
 
+        // =========================================================================
         // 6. SMART IMAGE / SIGNATURE KB RESIZER
+        // =========================================================================
         let resizerSourceDataUrl = null, resizerSourceName = 'Resized_Image';
         function handleSmartResizePreview(event) {
             const file = event.target.files[0]; if (!file) return;
@@ -914,7 +1181,7 @@
         }
 
         function executeSmartImageResize() {
-            if (!resizerSourceDataUrl) { alert('कृपया पहले फोटो या सिग्नेचर चुनें।'); return; }
+            if (!resizerSourceDataUrl) { showStudioToast('कृपया पहले फोटो या सिग्नेचर चुनें।', 'error'); return; }
             const targetKb = parseInt(document.getElementById('target-kb').value, 10) || 40;
             const img = new Image();
             img.onload = function() {
@@ -947,6 +1214,735 @@
             };
             img.src = resizerSourceDataUrl;
         }
+
+        // =========================================================================
+        // 7. PDF SEAL / SIGN / PHOTO EDITOR + SAVED 1-CLICK PASTE LIBRARY
+        // =========================================================================
+        (function initSealSignPdfEditor() {
+            const STORAGE_KEY = 'rupesh_saved_seals_v1';
+
+            const spState = {
+                pdfBytes: null,
+                pdfDocJs: null,
+                currentPage: 1,
+                totalPages: 0,
+                currentScale: 1.3,
+                pageCanvasDims: {}, // { pageNum: { w, h } }
+                imagesByPage: {},   // { pageNum: [ { id, dataUrl, mimeType, x, y, width, height, aspectRatio } ] }
+                selectedImageId: null,
+                aspectLocked: true,
+                originalFileName: 'Rupesh_Signed_Document.pdf',
+                savedStamps: []     // [ { id, name, dataUrl, mimeType, aspectRatio } ]
+            };
+
+            const els = {
+                pdfInput: document.getElementById('sp-pdfInput'),
+                imageInput: document.getElementById('sp-imageInput'),
+                uploadView: document.getElementById('sp-uploadView'),
+                mainUploadBtn: document.getElementById('sp-mainUploadBtn'),
+                newPdfBtn: document.getElementById('sp-newPdfBtn'),
+                applyChangesBtn: document.getElementById('sp-applyChangesBtn'),
+                workspaceContainer: document.getElementById('sp-workspaceContainer'),
+                pdfPageWrapper: document.getElementById('sp-pdfPageWrapper'),
+                pdfCanvas: document.getElementById('sp-pdfCanvas'),
+                imageOverlayLayer: document.getElementById('sp-imageOverlayLayer'),
+                uploadStampBtn: document.getElementById('sp-uploadStampBtn'),
+                clearLibraryBtn: document.getElementById('sp-clearLibraryBtn'),
+                savedList: document.getElementById('sp-savedList'),
+                savedCount: document.getElementById('sp-savedCount'),
+                imageControls: document.getElementById('sp-imageControls'),
+                noSelectHint: document.getElementById('sp-noSelectHint'),
+                sizeSlider: document.getElementById('sp-sizeSlider'),
+                imgWidthInput: document.getElementById('sp-imgWidthInput'),
+                imgHeightInput: document.getElementById('sp-imgHeightInput'),
+                shrinkBtn: document.getElementById('sp-shrinkBtn'),
+                growBtn: document.getElementById('sp-growBtn'),
+                toggleAspectBtn: document.getElementById('sp-toggleAspectBtn'),
+                duplicateBtn: document.getElementById('sp-duplicateBtn'),
+                applyAllPagesBtn: document.getElementById('sp-applyAllPagesBtn'),
+                deleteImgBtn: document.getElementById('sp-deleteImgBtn'),
+                prevPageBtn: document.getElementById('sp-prevPageBtn'),
+                nextPageBtn: document.getElementById('sp-nextPageBtn'),
+                currentPageNum: document.getElementById('sp-currentPageNum'),
+                totalPagesNum: document.getElementById('sp-totalPagesNum'),
+                status: document.getElementById('sp-status')
+            };
+
+            function spUid(prefix = 'sp_') {
+                return prefix + Math.random().toString(36).slice(2, 10);
+            }
+
+            function setSpStatus(html, tone = 'info') {
+                if (!els.status) return;
+                const toneMap = {
+                    info: 'bg-blue-50 text-blue-800 border border-blue-200',
+                    success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+                    error: 'bg-rose-50 text-rose-700 border border-rose-200'
+                };
+                els.status.className = 'mt-4 text-xs sm:text-sm font-bold text-center py-3 px-4 rounded-xl ' + (toneMap[tone] || toneMap.info);
+                els.status.innerHTML = html;
+                els.status.classList.remove('hidden');
+            }
+
+            // ---- Saved Seals / PNG Library (localStorage Persistent) ----
+            function loadSavedStamps() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) spState.savedStamps = parsed;
+                    }
+                } catch (e) {
+                    spState.savedStamps = [];
+                }
+                renderSavedStampsLibrary();
+            }
+
+            function persistSavedStamps() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(spState.savedStamps));
+                } catch (e) {
+                    // Storage quota exceeded: keep in memory for current session
+                    showStudioToast('लाइब्रेरी इस सेशन के लिए सेव है (ब्राउज़र स्टोरेज फुल होने पर पुराने सील हटाएं)।', 'info');
+                }
+            }
+
+            function renderSavedStampsLibrary() {
+                els.savedCount.textContent = spState.savedStamps.length;
+                els.clearLibraryBtn.classList.toggle('hidden', spState.savedStamps.length === 0);
+
+                if (spState.savedStamps.length === 0) {
+                    els.savedList.innerHTML = `
+                        <div class="w-full text-center py-3 text-xs text-slate-500 font-medium bg-white/75 border border-dashed border-teal-300 rounded-xl">
+                            अभी कोई सील/साइन सेव नहीं है — ऊपर <b>"+ नया सील / PNG जोड़ें"</b> पर क्लिक करके पहली बार अपलोड करें।
+                        </div>`;
+                    return;
+                }
+
+                els.savedList.innerHTML = '';
+                spState.savedStamps.forEach((stamp) => {
+                    const card = document.createElement('div');
+                    card.className = 'relative group bg-white border border-teal-200 hover:border-teal-500 rounded-xl p-2 shadow-sm hover:shadow-md transition flex flex-col items-center w-28 sm:w-32';
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'लाइब्रेरी से हटाएं';
+                    delBtn.className = 'absolute -top-2 -right-2 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-[10px] flex items-center justify-center shadow cursor-pointer';
+                    delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    delBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        spState.savedStamps = spState.savedStamps.filter(s => s.id !== stamp.id);
+                        persistSavedStamps();
+                        renderSavedStampsLibrary();
+                        showStudioToast('सील/PNG लाइब्रेरी से हटा दिया गया।');
+                    });
+
+                    const thumbBox = document.createElement('div');
+                    thumbBox.className = 'w-full h-14 sp-checker-bg rounded-lg border border-slate-200 flex items-center justify-center overflow-hidden p-1 mb-1.5 cursor-pointer';
+                    const img = document.createElement('img');
+                    img.src = stamp.dataUrl;
+                    img.alt = stamp.name;
+                    img.className = 'max-h-full max-w-full object-contain';
+                    thumbBox.appendChild(img);
+
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'text-[10px] font-bold text-slate-700 truncate w-full text-center mb-1.5';
+                    nameEl.textContent = stamp.name;
+
+                    const pasteBtn = document.createElement('button');
+                    pasteBtn.type = 'button';
+                    pasteBtn.className = 'w-full bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-black py-1 px-2 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer';
+                    pasteBtn.innerHTML = '<i class="fa-solid fa-paste"></i> पेस्ट करें';
+
+                    const handlePaste = () => pasteStampOnCurrentPage(stamp);
+                    thumbBox.addEventListener('click', handlePaste);
+                    pasteBtn.addEventListener('click', handlePaste);
+
+                    card.appendChild(delBtn);
+                    card.appendChild(thumbBox);
+                    card.appendChild(nameEl);
+                    card.appendChild(pasteBtn);
+                    els.savedList.appendChild(card);
+                });
+            }
+
+            function pasteStampOnCurrentPage(stamp, customProps = null) {
+                if (!spState.pdfDocJs) {
+                    showStudioToast('पहले नीचे PDF फाइल अपलोड करें, फिर यहाँ से 1-क्लिक में पेस्ट करें!', 'error');
+                    return;
+                }
+                const canvasW = els.pdfCanvas.width;
+                const canvasH = els.pdfCanvas.height;
+                const existingCount = (spState.imagesByPage[spState.currentPage] || []).length;
+                const offset = (existingCount % 5) * 16;
+
+                let initWidth = customProps ? customProps.width : Math.min(165, canvasW * 0.30);
+                let initHeight = customProps ? customProps.height : (initWidth / stamp.aspectRatio);
+                let initX = customProps ? Math.min(canvasW - 30, customProps.x + 22) : Math.max(10, (canvasW - initWidth) / 2 + offset);
+                let initY = customProps ? Math.min(canvasH - 30, customProps.y + 22) : Math.max(10, (canvasH - initHeight) / 2 + offset);
+
+                const newImgObj = {
+                    id: spUid('img_'),
+                    dataUrl: stamp.dataUrl,
+                    mimeType: stamp.mimeType,
+                    x: initX,
+                    y: initY,
+                    width: initWidth,
+                    height: initHeight,
+                    aspectRatio: stamp.aspectRatio
+                };
+
+                if (!spState.imagesByPage[spState.currentPage]) {
+                    spState.imagesByPage[spState.currentPage] = [];
+                }
+                spState.imagesByPage[spState.currentPage].push(newImgObj);
+                spState.selectedImageId = newImgObj.id;
+
+                renderOverlayImages();
+                updateImageToolbar();
+                showStudioToast(`"${stamp.name}" पेज ${spState.currentPage} पर पेस्ट हो गया!`, 'success');
+            }
+
+            // Upload new Stamp / Sign / PNG -> Auto-save to library + paste if PDF open
+            els.uploadStampBtn.addEventListener('click', () => els.imageInput.click());
+            els.clearLibraryBtn.addEventListener('click', () => {
+                spState.savedStamps = [];
+                persistSavedStamps();
+                renderSavedStampsLibrary();
+                showStudioToast('सभी सेव किए गए सील/PNG हटा दिए गए।');
+            });
+
+            els.imageInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                if (!['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
+                    showStudioToast('कृपया PNG या JPG इमेज चुनें!', 'error');
+                    e.target.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const rawDataUrl = ev.target.result;
+                    const tempImg = new Image();
+                    tempImg.onload = () => {
+                        const aspectRatio = tempImg.width / tempImg.height;
+                        // Optimize huge images slightly so localStorage stays lightweight while keeping PNG transparency crisp
+                        let finalDataUrl = rawDataUrl;
+                        if (tempImg.width > 900 || tempImg.height > 900) {
+                            const s = 900 / Math.max(tempImg.width, tempImg.height);
+                            const c = document.createElement('canvas');
+                            c.width = Math.round(tempImg.width * s);
+                            c.height = Math.round(tempImg.height * s);
+                            c.getContext('2d').drawImage(tempImg, 0, 0, c.width, c.height);
+                            finalDataUrl = c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.92);
+                        }
+
+                        const cleanName = file.name.replace(/\.[^/.]+$/, '').slice(0, 22) || 'Seal_Sign';
+                        const newStamp = {
+                            id: spUid('stamp_'),
+                            name: cleanName,
+                            dataUrl: finalDataUrl,
+                            mimeType: file.type,
+                            aspectRatio: aspectRatio
+                        };
+
+                        spState.savedStamps.unshift(newStamp);
+                        persistSavedStamps();
+                        renderSavedStampsLibrary();
+
+                        if (spState.pdfDocJs) {
+                            pasteStampOnCurrentPage(newStamp);
+                        } else {
+                            showStudioToast(`"${cleanName}" लाइब्रेरी में सेव हो गया! अब PDF चुनें और 1-क्लिक में पेस्ट करें।`, 'success');
+                        }
+                    };
+                    tempImg.src = rawDataUrl;
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            // ---- PDF Upload & Rendering ----
+            els.mainUploadBtn.addEventListener('click', (e) => { e.stopPropagation(); els.pdfInput.click(); });
+            els.uploadView.addEventListener('click', () => els.pdfInput.click());
+            els.newPdfBtn.addEventListener('click', () => els.pdfInput.click());
+
+            els.uploadView.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                els.uploadView.classList.add('border-teal-600', 'bg-teal-100/60');
+            });
+            els.uploadView.addEventListener('dragleave', () => {
+                els.uploadView.classList.remove('border-teal-600', 'bg-teal-100/60');
+            });
+            els.uploadView.addEventListener('drop', (e) => {
+                e.preventDefault();
+                els.uploadView.classList.remove('border-teal-600', 'bg-teal-100/60');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePdfFile(e.dataTransfer.files[0]);
+            });
+
+            els.pdfInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    handlePdfFile(e.target.files[0]);
+                    e.target.value = '';
+                }
+            });
+
+            async function handlePdfFile(file) {
+                if (file.type !== 'application/pdf') {
+                    showStudioToast('कृपया केवल सही PDF फाइल चुनें!', 'error');
+                    return;
+                }
+                setSpStatus('<i class="fa-solid fa-spinner fa-spin mr-1"></i> PDF लोड हो रही है...', 'info');
+                try {
+                    spState.originalFileName = file.name.replace(/\.pdf$/i, '') + '_Signed.pdf';
+                    const arrayBuffer = await file.arrayBuffer();
+                    spState.pdfBytes = new Uint8Array(arrayBuffer);
+
+                    const loadingTask = pdfjsLib.getDocument({ data: spState.pdfBytes.slice() });
+                    spState.pdfDocJs = await loadingTask.promise;
+                    spState.totalPages = spState.pdfDocJs.numPages;
+                    spState.currentPage = 1;
+                    spState.imagesByPage = {};
+                    spState.pageCanvasDims = {};
+                    spState.selectedImageId = null;
+
+                    els.uploadView.classList.add('hidden');
+                    els.workspaceContainer.classList.remove('hidden');
+                    els.newPdfBtn.classList.remove('hidden');
+                    els.newPdfBtn.classList.add('inline-flex');
+                    els.applyChangesBtn.disabled = false;
+                    els.totalPagesNum.textContent = spState.totalPages;
+
+                    await renderCurrentPage();
+                    els.status.classList.add('hidden');
+                    showStudioToast('PDF खुल गई! ऊपर सेव किए गए सील/साइन पर क्लिक करके पेस्ट करें।', 'success');
+                } catch (err) {
+                    console.error(err);
+                    setSpStatus('PDF लोड करने में त्रुटि आई (कृपया पासवर्ड-मुक्त PDF चुनें)।', 'error');
+                }
+            }
+
+            async function renderCurrentPage() {
+                if (!spState.pdfDocJs) return;
+                const page = await spState.pdfDocJs.getPage(spState.currentPage);
+                const baseViewport = page.getViewport({ scale: 1 });
+                const maxWidth = Math.min(window.innerWidth - 72, 820);
+                spState.currentScale = Math.min(1.45, Math.max(0.45, maxWidth / baseViewport.width));
+
+                const viewport = page.getViewport({ scale: spState.currentScale });
+                const canvas = els.pdfCanvas;
+                const ctx = canvas.getContext('2d');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+
+                els.pdfPageWrapper.style.width = viewport.width + 'px';
+                els.pdfPageWrapper.style.height = viewport.height + 'px';
+                spState.pageCanvasDims[spState.currentPage] = { w: viewport.width, h: viewport.height };
+
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+                els.currentPageNum.textContent = spState.currentPage;
+                els.prevPageBtn.disabled = spState.currentPage <= 1;
+                els.nextPageBtn.disabled = spState.currentPage >= spState.totalPages;
+
+                renderOverlayImages();
+                updateImageToolbar();
+            }
+
+            els.prevPageBtn.addEventListener('click', async () => {
+                if (spState.currentPage > 1) {
+                    spState.currentPage--;
+                    spState.selectedImageId = null;
+                    await renderCurrentPage();
+                }
+            });
+            els.nextPageBtn.addEventListener('click', async () => {
+                if (spState.currentPage < spState.totalPages) {
+                    spState.currentPage++;
+                    spState.selectedImageId = null;
+                    await renderCurrentPage();
+                }
+            });
+
+            // ---- Image Selection, Resize, Duplicate & All-Pages Stamp ----
+            function getSelectedImageObj() {
+                const list = spState.imagesByPage[spState.currentPage] || [];
+                return list.find(img => img.id === spState.selectedImageId) || null;
+            }
+
+            function updateImageToolbar() {
+                const selected = getSelectedImageObj();
+                if (selected) {
+                    els.imageControls.classList.remove('hidden');
+                    els.noSelectHint.classList.add('hidden');
+                    els.sizeSlider.max = Math.max(400, Math.round(els.pdfCanvas.width));
+                    els.sizeSlider.value = Math.round(selected.width);
+                    els.imgWidthInput.value = Math.round(selected.width);
+                    els.imgHeightInput.value = Math.round(selected.height);
+                } else {
+                    els.imageControls.classList.add('hidden');
+                    els.noSelectHint.classList.remove('hidden');
+                }
+            }
+
+            function applyBoxStyle(imgObj) {
+                const box = document.getElementById(imgObj.id);
+                if (!box) return;
+                box.style.left = imgObj.x + 'px';
+                box.style.top = imgObj.y + 'px';
+                box.style.width = imgObj.width + 'px';
+                box.style.height = imgObj.height + 'px';
+            }
+
+            els.sizeSlider.addEventListener('input', (e) => {
+                const selected = getSelectedImageObj();
+                if (!selected) return;
+                const newWidth = parseFloat(e.target.value);
+                selected.width = newWidth;
+                if (spState.aspectLocked) selected.height = newWidth / selected.aspectRatio;
+                els.imgWidthInput.value = Math.round(selected.width);
+                els.imgHeightInput.value = Math.round(selected.height);
+                applyBoxStyle(selected);
+            });
+
+            els.imgWidthInput.addEventListener('input', (e) => {
+                const selected = getSelectedImageObj();
+                const val = parseFloat(e.target.value);
+                if (!selected || isNaN(val) || val < 10) return;
+                selected.width = Math.min(2000, val);
+                if (spState.aspectLocked) {
+                    selected.height = selected.width / selected.aspectRatio;
+                    els.imgHeightInput.value = Math.round(selected.height);
+                }
+                els.sizeSlider.value = Math.round(selected.width);
+                applyBoxStyle(selected);
+            });
+
+            els.imgHeightInput.addEventListener('input', (e) => {
+                const selected = getSelectedImageObj();
+                const val = parseFloat(e.target.value);
+                if (!selected || isNaN(val) || val < 10) return;
+                selected.height = Math.min(2000, val);
+                if (spState.aspectLocked) {
+                    selected.width = selected.height * selected.aspectRatio;
+                    els.imgWidthInput.value = Math.round(selected.width);
+                }
+                els.sizeSlider.value = Math.round(selected.width);
+                applyBoxStyle(selected);
+            });
+
+            function resizeSelectedBy(delta) {
+                const selected = getSelectedImageObj();
+                if (!selected) return;
+                const newW = Math.max(25, Math.min(els.pdfCanvas.width, selected.width + delta));
+                selected.width = newW;
+                if (spState.aspectLocked) selected.height = newW / selected.aspectRatio;
+                els.sizeSlider.value = Math.round(newW);
+                els.imgWidthInput.value = Math.round(selected.width);
+                els.imgHeightInput.value = Math.round(selected.height);
+                applyBoxStyle(selected);
+            }
+            els.shrinkBtn.addEventListener('click', () => resizeSelectedBy(-18));
+            els.growBtn.addEventListener('click', () => resizeSelectedBy(18));
+
+            els.toggleAspectBtn.addEventListener('click', () => {
+                spState.aspectLocked = !spState.aspectLocked;
+                if (spState.aspectLocked) {
+                    els.toggleAspectBtn.className = 'px-2 py-1 text-xs font-bold bg-teal-600 text-white rounded-lg cursor-pointer';
+                    els.toggleAspectBtn.innerHTML = '<i class="fa-solid fa-lock"></i>';
+                    showStudioToast('Aspect Ratio Locked (सही अनुपात बना रहेगा)');
+                } else {
+                    els.toggleAspectBtn.className = 'px-2 py-1 text-xs font-bold bg-slate-200 text-slate-700 rounded-lg cursor-pointer';
+                    els.toggleAspectBtn.innerHTML = '<i class="fa-solid fa-unlock"></i>';
+                    showStudioToast('Free Resize चालू हो गया');
+                }
+            });
+
+            // Duplicate / Paste Again with Exact Same Size
+            els.duplicateBtn.addEventListener('click', () => {
+                const sel = getSelectedImageObj();
+                if (!sel) return;
+                pasteStampOnCurrentPage(
+                    { name: 'कॉपी', dataUrl: sel.dataUrl, mimeType: sel.mimeType, aspectRatio: sel.aspectRatio },
+                    { x: sel.x, y: sel.y, width: sel.width, height: sel.height }
+                );
+            });
+
+            // Apply Selected Seal/Sign to ALL Pages at the Same Relative Position
+            els.applyAllPagesBtn.addEventListener('click', () => {
+                const sel = getSelectedImageObj();
+                if (!sel || spState.totalPages <= 1) {
+                    showStudioToast('यह PDF केवल 1 पेज की है।', 'info');
+                    return;
+                }
+                const curDims = spState.pageCanvasDims[spState.currentPage] || { w: els.pdfCanvas.width, h: els.pdfCanvas.height };
+                const relX = sel.x / curDims.w;
+                const relY = sel.y / curDims.h;
+                const relW = sel.width / curDims.w;
+                const relH = sel.height / curDims.h;
+
+                for (let p = 1; p <= spState.totalPages; p++) {
+                    if (p === spState.currentPage) continue;
+                    if (!spState.imagesByPage[p]) spState.imagesByPage[p] = [];
+                    const dims = spState.pageCanvasDims[p] || curDims;
+                    spState.imagesByPage[p].push({
+                        id: spUid('img_'),
+                        dataUrl: sel.dataUrl,
+                        mimeType: sel.mimeType,
+                        x: relX * dims.w,
+                        y: relY * dims.h,
+                        width: relW * dims.w,
+                        height: relH * dims.h,
+                        aspectRatio: sel.aspectRatio,
+                        relCoords: { relX, relY, relW, relH }
+                    });
+                }
+                showStudioToast(`यह सील/साइन सभी ${spState.totalPages} पेजों पर लग गया!`, 'success');
+            });
+
+            function deleteImageById(id) {
+                const list = spState.imagesByPage[spState.currentPage];
+                if (!list) return;
+                spState.imagesByPage[spState.currentPage] = list.filter(item => item.id !== id);
+                if (spState.selectedImageId === id) spState.selectedImageId = null;
+                renderOverlayImages();
+                updateImageToolbar();
+            }
+
+            els.deleteImgBtn.addEventListener('click', () => {
+                if (spState.selectedImageId) deleteImageById(spState.selectedImageId);
+            });
+
+            els.imageOverlayLayer.addEventListener('mousedown', (e) => {
+                if (e.target === els.imageOverlayLayer) {
+                    spState.selectedImageId = null;
+                    document.querySelectorAll('.sp-draggable-image').forEach(el => el.classList.remove('selected'));
+                    updateImageToolbar();
+                }
+            });
+
+            function renderOverlayImages() {
+                els.imageOverlayLayer.innerHTML = '';
+                const list = spState.imagesByPage[spState.currentPage] || [];
+                const curW = els.pdfCanvas.width, curH = els.pdfCanvas.height;
+
+                list.forEach(imgObj => {
+                    // Sync relative coords if placed via "Apply All Pages" before this page was rendered
+                    if (imgObj.relCoords) {
+                        imgObj.x = imgObj.relCoords.relX * curW;
+                        imgObj.y = imgObj.relCoords.relY * curH;
+                        imgObj.width = imgObj.relCoords.relW * curW;
+                        imgObj.height = imgObj.relCoords.relH * curH;
+                        delete imgObj.relCoords;
+                    }
+
+                    const box = document.createElement('div');
+                    box.id = imgObj.id;
+                    box.className = 'sp-draggable-image' + (imgObj.id === spState.selectedImageId ? ' selected' : '');
+                    box.style.left = imgObj.x + 'px';
+                    box.style.top = imgObj.y + 'px';
+                    box.style.width = imgObj.width + 'px';
+                    box.style.height = imgObj.height + 'px';
+
+                    const imgEl = document.createElement('img');
+                    imgEl.src = imgObj.dataUrl;
+                    box.appendChild(imgEl);
+
+                    const delBtn = document.createElement('div');
+                    delBtn.className = 'sp-img-delete-btn';
+                    delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    delBtn.title = 'हटाएं';
+                    delBtn.addEventListener('mousedown', (e) => { e.stopPropagation(); deleteImageById(imgObj.id); });
+                    delBtn.addEventListener('touchstart', (e) => { e.stopPropagation(); deleteImageById(imgObj.id); }, { passive: false });
+                    box.appendChild(delBtn);
+
+                    ['se', 'sw', 'ne', 'nw'].forEach(corner => {
+                        const handle = document.createElement('div');
+                        handle.className = `sp-resize-handle sp-handle-${corner}`;
+                        box.appendChild(handle);
+                        attachResizeEvents(handle, box, imgObj, corner);
+                    });
+
+                    attachDragEvents(box, imgObj);
+                    els.imageOverlayLayer.appendChild(box);
+                });
+            }
+
+            function attachDragEvents(box, imgObj) {
+                let isDragging = false, startX, startY, origX, origY;
+                const startDrag = (cx, cy) => {
+                    isDragging = true;
+                    spState.selectedImageId = imgObj.id;
+                    document.querySelectorAll('.sp-draggable-image').forEach(el => el.classList.remove('selected'));
+                    box.classList.add('selected');
+                    updateImageToolbar();
+                    startX = cx; startY = cy; origX = imgObj.x; origY = imgObj.y;
+                };
+                const onMove = (cx, cy) => {
+                    if (!isDragging) return;
+                    imgObj.x = origX + (cx - startX);
+                    imgObj.y = origY + (cy - startY);
+                    applyBoxStyle(imgObj);
+                };
+                const stopDrag = () => {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', mm);
+                    document.removeEventListener('mouseup', mu);
+                    document.removeEventListener('touchmove', tm);
+                    document.removeEventListener('touchend', te);
+                };
+                const mm = (e) => onMove(e.clientX, e.clientY);
+                const mu = () => stopDrag();
+                const tm = (e) => { if (e.touches.length === 1) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); } };
+                const te = () => stopDrag();
+
+                box.addEventListener('mousedown', (e) => {
+                    if (e.target.classList.contains('sp-resize-handle') || e.target.closest('.sp-img-delete-btn')) return;
+                    e.stopPropagation();
+                    startDrag(e.clientX, e.clientY);
+                    document.addEventListener('mousemove', mm);
+                    document.addEventListener('mouseup', mu);
+                });
+                box.addEventListener('touchstart', (e) => {
+                    if (e.target.classList.contains('sp-resize-handle') || e.target.closest('.sp-img-delete-btn')) return;
+                    if (e.touches.length === 1) {
+                        e.stopPropagation();
+                        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+                        document.addEventListener('touchmove', tm, { passive: false });
+                        document.addEventListener('touchend', te);
+                    }
+                }, { passive: false });
+            }
+
+            function attachResizeEvents(handle, box, imgObj, corner) {
+                let isResizing = false, startX, startY, origX, origY, origW, origH;
+                const startResize = (cx, cy) => {
+                    isResizing = true;
+                    startX = cx; startY = cy;
+                    origX = imgObj.x; origY = imgObj.y;
+                    origW = imgObj.width; origH = imgObj.height;
+                };
+                const onResize = (cx, cy) => {
+                    if (!isResizing) return;
+                    const dx = cx - startX, dy = cy - startY;
+                    let newW = origW, newH = origH, newX = origX, newY = origY;
+                    if (corner === 'se') {
+                        newW = Math.max(25, origW + dx);
+                        newH = spState.aspectLocked ? newW / imgObj.aspectRatio : Math.max(25, origH + dy);
+                    } else if (corner === 'sw') {
+                        newW = Math.max(25, origW - dx);
+                        newH = spState.aspectLocked ? newW / imgObj.aspectRatio : Math.max(25, origH + dy);
+                        newX = origX + (origW - newW);
+                    } else if (corner === 'ne') {
+                        newW = Math.max(25, origW + dx);
+                        newH = spState.aspectLocked ? newW / imgObj.aspectRatio : Math.max(25, origH - dy);
+                        newY = origY + (origH - newH);
+                    } else if (corner === 'nw') {
+                        newW = Math.max(25, origW - dx);
+                        newH = spState.aspectLocked ? newW / imgObj.aspectRatio : Math.max(25, origH - dy);
+                        newX = origX + (origW - newW);
+                        newY = origY + (origH - newH);
+                    }
+                    imgObj.width = newW; imgObj.height = newH; imgObj.x = newX; imgObj.y = newY;
+                    applyBoxStyle(imgObj);
+                    els.sizeSlider.value = Math.round(newW);
+                    els.imgWidthInput.value = Math.round(newW);
+                    els.imgHeightInput.value = Math.round(newH);
+                };
+                const stopResize = () => {
+                    isResizing = false;
+                    document.removeEventListener('mousemove', mm);
+                    document.removeEventListener('mouseup', mu);
+                    document.removeEventListener('touchmove', tm);
+                    document.removeEventListener('touchend', te);
+                };
+                const mm = (e) => onResize(e.clientX, e.clientY);
+                const mu = () => stopResize();
+                const tm = (e) => { if (e.touches.length === 1) { e.preventDefault(); onResize(e.touches[0].clientX, e.touches[0].clientY); } };
+                const te = () => stopResize();
+
+                handle.addEventListener('mousedown', (e) => {
+                    e.stopPropagation();
+                    startResize(e.clientX, e.clientY);
+                    document.addEventListener('mousemove', mm);
+                    document.addEventListener('mouseup', mu);
+                });
+                handle.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        e.stopPropagation();
+                        startResize(e.touches[0].clientX, e.touches[0].clientY);
+                        document.addEventListener('touchmove', tm, { passive: false });
+                        document.addEventListener('touchend', te);
+                    }
+                }, { passive: false });
+            }
+
+            // ---- Export & Download Final Signed PDF ----
+            els.applyChangesBtn.addEventListener('click', async () => {
+                if (!spState.pdfBytes) return;
+                setSpStatus('<i class="fa-solid fa-spinner fa-spin mr-1"></i> सील/साइन के साथ आपकी PDF तैयार हो रही है...', 'info');
+                try {
+                    const pdfDoc = await PDFLib.PDFDocument.load(spState.pdfBytes);
+                    const pages = pdfDoc.getPages();
+
+                    for (const [pageNumStr, imgList] of Object.entries(spState.imagesByPage)) {
+                        const pNum = parseInt(pageNumStr, 10);
+                        const pageIndex = pNum - 1;
+                        if (!imgList || imgList.length === 0 || !pages[pageIndex]) continue;
+
+                        const pdfPage = pages[pageIndex];
+                        const { width: pdfW, height: pdfH } = pdfPage.getSize();
+                        const pageDims = spState.pageCanvasDims[pNum] || { w: els.pdfCanvas.width, h: els.pdfCanvas.height };
+                        const ratioX = pdfW / pageDims.w;
+                        const ratioY = pdfH / pageDims.h;
+
+                        for (const imgObj of imgList) {
+                            const imgBytes = await fetch(imgObj.dataUrl).then(r => r.arrayBuffer());
+                            const embeddedImage = imgObj.mimeType === 'image/png'
+                                ? await pdfDoc.embedPng(imgBytes)
+                                : await pdfDoc.embedJpg(imgBytes);
+
+                            let finalW, finalH, finalX, finalY;
+                            if (imgObj.relCoords) {
+                                finalW = imgObj.relCoords.relW * pdfW;
+                                finalH = imgObj.relCoords.relH * pdfH;
+                                finalX = imgObj.relCoords.relX * pdfW;
+                                finalY = pdfH - (imgObj.relCoords.relY * pdfH) - finalH;
+                            } else {
+                                finalW = imgObj.width * ratioX;
+                                finalH = imgObj.height * ratioY;
+                                finalX = imgObj.x * ratioX;
+                                finalY = pdfH - (imgObj.y * ratioY) - finalH;
+                            }
+
+                            pdfPage.drawImage(embeddedImage, { x: finalX, y: finalY, width: finalW, height: finalH });
+                        }
+                    }
+
+                    const outBytes = await pdfDoc.save();
+                    const finalKb = Math.round(outBytes.byteLength / 1024);
+                    triggerBlobDownload(new Blob([outBytes], { type: 'application/pdf' }), spState.originalFileName);
+                    setSpStatus(`<i class="fa-solid fa-circle-check mr-1"></i> सफलता! सील/साइन लगी PDF (${finalKb} KB) डाउनलोड हो गई।`, 'success');
+                    showStudioToast('PDF सफलतापूर्वक डाउनलोड हो गई!', 'success');
+                } catch (err) {
+                    console.error(err);
+                    setSpStatus('PDF डाउनलोड करने में त्रुटि आई, कृपया पुनः प्रयास करें।', 'error');
+                }
+            });
+
+            // Keyboard shortcut: Delete selected seal/photo
+            window.addEventListener('keydown', (e) => {
+                if ((e.key === 'Delete' || e.key === 'Backspace') && spState.selectedImageId) {
+                    const panel = document.getElementById('panel-signpdf');
+                    if (panel && !panel.classList.contains('hidden') && document.activeElement.tagName !== 'INPUT') {
+                        deleteImageById(spState.selectedImageId);
+                    }
+                }
+            });
+
+            // Initialize Saved Library on Load
+            loadSavedStamps();
+        })();
     </script>
 </body>
 </html>
