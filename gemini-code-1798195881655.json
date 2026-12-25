@@ -1,0 +1,10 @@
+{
+  "name": "RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)",
+  "short_name": "Rupesh Computers",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "lang": "hi",
+  "description": "आधार, SBI कियोस्क, ऑनलाइन फॉर्म एवं निःशुल्क डिजिटल टूल्स - चोंगरीबहार व दोकड़ा शाखा (जशपुर, छ.ग.)"
+}
