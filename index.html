@@ -47,7 +47,7 @@
                     <!-- ========================================================= -->
                     <div class="lg:col-span-8 space-y-6">
 
-                        <!-- 1. Premium Smart Welcome Hero Card + Quick Search -->
+                        <!-- 1. Premium Smart Welcome Hero Card -->
                         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-5 sm:p-7 shadow-xl border border-blue-800/60">
                             <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-400/15 blur-2xl"></div>
                             <div class="pointer-events-none absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-cyan-400/15 blur-2xl"></div>
@@ -70,22 +70,8 @@
                                     आधार कार्ड, SBI कियोस्क, आय-जाति-निवास प्रमाण पत्र, धान पंजीयन और 100% विज्ञापन-मुक्त स्मार्ट ऑनलाइन टूल्स—अब एक ही जगह।
                                 </p>
 
-                                <!-- Quick Search Bar for Tools & Portals -->
-                                <div class="mt-4 relative">
-                                    <div class="flex items-center bg-white/95 text-slate-900 rounded-2xl px-3.5 py-2 shadow-lg border border-white/40 focus-within:ring-2 focus-within:ring-amber-400">
-                                        <i class="fa-solid fa-magnifying-glass text-blue-600 text-sm mr-2.5"></i>
-                                        <input type="text" id="quick-site-search" oninput="filterHomeQuickItems(this.value)" placeholder="कोई भी टूल या पोर्टल खोजें (जैसे: आधार, पैन, PDF, फोटो, गैस, धान, खसरा)..." class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 placeholder-slate-400 outline-none" autocomplete="off">
-                                        <button type="button" id="clear-search-btn" onclick="clearHomeQuickSearch()" class="hidden text-slate-400 hover:text-rose-600 px-1.5 transition" title="साफ करें">
-                                            <i class="fa-solid fa-circle-xmark"></i>
-                                        </button>
-                                    </div>
-                                    <div id="search-empty-hint" class="hidden mt-2 text-xs text-amber-200 font-bold bg-black/30 px-3 py-1.5 rounded-xl">
-                                        कोई मिलान नहीं मिला — कृपया दूसरा शब्द लिखें या "सभी सेवाएँ" देखें।
-                                    </div>
-                                </div>
-
                                 <!-- Quick Action Strip -->
-                                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                                <div class="mt-5 flex flex-wrap items-center gap-2.5">
                                     <button type="button" onclick="openPage('services')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-layer-group"></i> सभी सेवाएँ देखें
                                     </button>
@@ -138,7 +124,7 @@
                             </div>
                         </div>
 
-                        <!-- 3. Quick Digital Tools Grid (All 11 Tools Included & Searchable) -->
+                        <!-- 3. Quick Digital Tools Grid (All 11 Tools + Rupesh AI) -->
                         <div class="bg-white/90 border border-slate-200/90 rounded-3xl p-5 shadow-sm">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-slate-100">
                                 <h3 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
@@ -150,7 +136,7 @@
                             </div>
 
                             <div id="quick-tools-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                                <button type="button" data-search="screen share remote desktop स्क्रीन शेयर रिमोट" onclick="openPage('screen-share')" class="searchable-item tool-card relative bg-gradient-to-b from-indigo-50/90 to-white border border-indigo-200 hover:border-indigo-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('screen-share')" class="tool-card relative bg-gradient-to-b from-indigo-50/90 to-white border border-indigo-200 hover:border-indigo-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-desktop text-lg"></i>
@@ -159,7 +145,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">लाइव स्क्रीन कंट्रोल</div>
                                 </button>
 
-                                <button type="button" data-search="file transfer p2p share फ़ाइल फाइल शेयर ट्रांसफर" onclick="openPage('file-transfer')" class="searchable-item tool-card relative bg-gradient-to-b from-sky-50/90 to-white border border-sky-200 hover:border-sky-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('file-transfer')" class="tool-card relative bg-gradient-to-b from-sky-50/90 to-white border border-sky-200 hover:border-sky-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-bolt text-lg"></i>
@@ -168,7 +154,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">बिना साइज लिमिट</div>
                                 </button>
 
-                                <button type="button" data-search="pc scanner system info diagnostic ram speed पीसी डायग्नोस्टिक स्कैनर" onclick="openPage('system-scanner')" class="searchable-item tool-card relative bg-gradient-to-b from-teal-50/90 to-white border border-teal-200 hover:border-teal-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('system-scanner')" class="tool-card relative bg-gradient-to-b from-teal-50/90 to-white border border-teal-200 hover:border-teal-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-stethoscope text-lg"></i>
@@ -177,7 +163,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">हार्डवेयर व स्पीड जाँच</div>
                                 </button>
 
-                                <button type="button" data-search="aadhaar print pvc card आधार प्रिंट कार्ड" onclick="openPage('aadhaar-print')" class="searchable-item tool-card bg-gradient-to-b from-blue-50/80 to-white border border-blue-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('aadhaar-print')" class="tool-card bg-gradient-to-b from-blue-50/80 to-white border border-blue-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-id-card text-lg"></i>
                                     </div>
@@ -185,7 +171,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">तुरंत प्रिंट सेटअप</div>
                                 </button>
 
-                                <button type="button" data-search="passport photo signature ai पासपोर्ट फोटो सिग्नेचर" onclick="openPage('passport-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-cyan-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('passport-tool')" class="tool-card bg-white border border-slate-200 hover:border-cyan-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-id-badge text-lg"></i>
                                     </div>
@@ -193,7 +179,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">AI बैकग्राउंड व साइन</div>
                                 </button>
 
-                                <button type="button" data-search="jpeg to pdf merge compress id card पीडीएफ स्कैनर मर्ज" onclick="openPage('pdf-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-rose-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('pdf-tool')" class="tool-card bg-white border border-slate-200 hover:border-rose-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-file-pdf text-lg"></i>
                                     </div>
@@ -201,7 +187,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">स्कैन, मर्ज व KB कम</div>
                                 </button>
 
-                                <button type="button" data-search="indane lpg gas booking cylinder गैस बुकिंग इंडेन सिलेंडर" onclick="openPage('lpg-booking')" class="searchable-item tool-card bg-gradient-to-b from-orange-50/80 to-white border border-orange-200 hover:border-orange-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('lpg-booking')" class="tool-card bg-gradient-to-b from-orange-50/80 to-white border border-orange-200 hover:border-orange-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-fire-flame-simple text-lg"></i>
                                     </div>
@@ -209,7 +195,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">WhatsApp व मिस्ड कॉल</div>
                                 </button>
 
-                                <button type="button" data-search="dob age calculator panchang जन्मतिथि आयु पंचांग" onclick="openPage('dob-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-purple-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('dob-tool')" class="tool-card bg-white border border-slate-200 hover:border-purple-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-cake-candles text-lg"></i>
                                     </div>
@@ -217,7 +203,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">भर्ती आयु पात्रता</div>
                                 </button>
 
-                                <button type="button" data-search="hindi typing mangal kruti dev voice हिंदी टाइपिंग कृतिदेव" onclick="openPage('hindi-tool')" class="searchable-item tool-card bg-gradient-to-b from-pink-50/80 to-white border border-pink-200 hover:border-pink-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('hindi-tool')" class="tool-card bg-gradient-to-b from-pink-50/80 to-white border border-pink-200 hover:border-pink-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-language text-lg"></i>
                                     </div>
@@ -225,7 +211,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">बोलकर लिखें व बदलें</div>
                                 </button>
 
-                                <button type="button" data-search="barcode qr scanner reader बारकोड रीडर स्कैनर" onclick="openPage('scanner-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-emerald-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('scanner-tool')" class="tool-card bg-white border border-slate-200 hover:border-emerald-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-barcode text-lg"></i>
                                     </div>
@@ -233,7 +219,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">QR व बारकोड जाँच</div>
                                 </button>
 
-                                <button type="button" data-search="shok patra card design शोक पत्र कार्ड डिजाइन" onclick="openPage('card-design')" class="searchable-item tool-card bg-gradient-to-b from-amber-50/80 to-white border border-amber-200 hover:border-amber-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openPage('card-design')" class="tool-card bg-gradient-to-b from-amber-50/80 to-white border border-amber-200 hover:border-amber-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-scroll text-lg"></i>
                                     </div>
@@ -241,7 +227,7 @@
                                     <div class="text-[10px] text-slate-500 mt-0.5">तुरंत कार्ड डिज़ाइन</div>
                                 </button>
 
-                                <button type="button" onclick="openChatWindow()" data-search="ai assistant chatbot मदद सवाल rupesh ai" class="searchable-item tool-card bg-gradient-to-b from-slate-900 to-blue-950 text-white border border-slate-700 hover:border-amber-400 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                <button type="button" onclick="openChatWindow()" class="tool-card bg-gradient-to-b from-slate-900 to-blue-950 text-white border border-slate-700 hover:border-amber-400 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <i class="fa-solid fa-robot text-lg"></i>
                                     </div>
@@ -300,7 +286,7 @@
                     <!-- ========================================================= -->
                     <div class="lg:col-span-4 space-y-5">
 
-                        <!-- 1. Official Government Portals Card (Searchable) -->
+                        <!-- 1. Official Government Portals Card -->
                         <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
                             <h3 class="text-sm font-black text-slate-900 mb-3.5 flex items-center justify-between pb-2.5 border-b border-slate-100">
                                 <span class="flex items-center gap-2">
@@ -309,35 +295,35 @@
                                 <span class="text-[10px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">Direct Portal</span>
                             </h3>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <a data-search="aadhaar status uidai आधार स्टेटस" href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-fingerprint text-blue-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">आधार स्टेटस</div>
                                 </a>
-                                <a data-search="pan card status uti पैन स्टेटस" href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-id-card text-emerald-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">पैन स्टेटस</div>
                                 </a>
-                                <a data-search="sewa setu edistrict aay jati niwas सेवा सेतु आय जाति निवास" href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-file-shield text-indigo-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">सेवा सेतु स्टेटस</div>
                                 </a>
-                                <a data-search="bhuiyan b1 khasra naksha भुइयां खसरा बी-1 जमीन" href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-seedling text-amber-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">बी-1 / खसरा</div>
                                 </a>
-                                <a data-search="dhan kharidi paddy kisan token धान खरीदी किसान" href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-wheat-awn text-orange-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">धान खरीदी</div>
                                 </a>
-                                <a data-search="dcs crop survey agristack डीसीएस गिरदावरी" href="https://cgdcs.agristack.gov.in/crop-survey-cg/#/pages/grievanceRedressal/grievancesurveyDetails" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://cgdcs.agristack.gov.in/crop-survey-cg/#/pages/grievanceRedressal/grievancesurveyDetails" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-laptop-file text-purple-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">DCS पोर्टल</div>
                                 </a>
-                                <a data-search="voter id eci list मतदाता सूची वोटर" href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-address-card text-rose-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">मतदाता सूची</div>
                                 </a>
-                                <a data-search="ration card pds khadya राशन कार्ड" href="https://cg.smartpds.nic.in/login/citizen" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
+                                <a href="https://cg.smartpds.nic.in/login/citizen" target="_blank" rel="noopener noreferrer" class="tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-utensils text-teal-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">राशन कार्ड</div>
                                 </a>
@@ -483,6 +469,31 @@
                             </p>
                         </div>
                     </div>
+
+                    <!-- Upcoming Platform Mention: seWi.in (Service Empowerment with Innovation) -->
+                    <div class="mt-8 relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-7 shadow-lg border border-blue-800/60">
+                        <div class="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-400/15 blur-2xl"></div>
+                        <div class="pointer-events-none absolute -left-10 -bottom-12 w-44 h-44 rounded-full bg-cyan-400/15 blur-2xl"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                            <div class="space-y-1.5">
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-amber-400/15 border border-amber-400/35 text-amber-300 px-3 py-1 rounded-full">
+                                    <i class="fa-solid fa-store"></i> केवल दुकानदारों के लिए स्मार्ट सलूशन
+                                </div>
+                                <h4 class="text-xl sm:text-2xl font-black tracking-tight">
+                                    <span class="text-amber-400">seWi.in</span>
+                                    <span class="text-sm sm:text-base font-bold text-blue-200 block sm:inline sm:ml-1.5">(Service Empowerment with Innovation)</span>
+                                </h4>
+                                <p class="text-xs sm:text-sm text-blue-100/90 max-w-3xl leading-relaxed">
+                                    हम <strong class="text-white">seWi.in</strong> (Service Empowerment with Innovation) के नाम से <strong class="text-amber-300">केवल दुकानदारों के लिए</strong> एक विशेष <strong class="text-white">स्मार्ट सलूशन</strong> प्लेटफ़ॉर्म तैयार कर रहे हैं—जहाँ दुकान संचालन, ग्राहक सेवा और दैनिक डिजिटल कार्यों को तेज़, सरल व आधुनिक बनाने के लिए बेहतरीन टूल्स एक ही जगह उपलब्ध होंगे।
+                                </p>
+                            </div>
+                            <div class="shrink-0">
+                                <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm">
+                                    <i class="fa-solid fa-globe text-amber-400"></i> seWi.in • शीघ्र आ रहा है
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -571,10 +582,10 @@
         <span id="custom-toast-msg"></span>
     </div>
 
-    <!-- Core Home Scripts: Hero Live Status, Instant Search, 2026-2027 Calendar, Meeus Panchang, Auto 365-Day History, Vedic Gochar Rashifal, Safe CSV & Rupesh AI -->
+    <!-- Core Home Scripts: Hero Live Status, 2026-2027 Calendar, Meeus Panchang, Auto 365-Day History, Vedic Gochar Rashifal, Safe CSV & Rupesh AI -->
     <script>
         // =========================================================================
-        // 0. SECURITY, IST TIME & SEARCH HELPERS
+        // 0. SECURITY & IST TIME HELPERS
         // =========================================================================
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({
@@ -635,29 +646,6 @@
                 }
             }
         }
-
-        window.filterHomeQuickItems = function(query) {
-            const q = String(query || '').trim().toLowerCase();
-            const clearBtn = document.getElementById('clear-search-btn');
-            const emptyHint = document.getElementById('search-empty-hint');
-            if (clearBtn) clearBtn.classList.toggle('hidden', !q);
-
-            const items = document.querySelectorAll('.searchable-item');
-            let visibleCount = 0;
-            items.forEach(el => {
-                const hay = ((el.getAttribute('data-search') || '') + ' ' + (el.textContent || '')).toLowerCase();
-                const match = !q || hay.includes(q);
-                el.style.display = match ? '' : 'none';
-                if (match) visibleCount++;
-            });
-            if (emptyHint) emptyHint.classList.toggle('hidden', visibleCount > 0 || !q);
-        };
-
-        window.clearHomeQuickSearch = function() {
-            const inp = document.getElementById('quick-site-search');
-            if (inp) { inp.value = ''; inp.focus(); }
-            filterHomeQuickItems('');
-        };
 
         // =========================================================================
         // 1. LIVE CLOCK, INTERACTIVE 2026-2027 CALENDAR & MEEUS ASTRONOMICAL ENGINE
