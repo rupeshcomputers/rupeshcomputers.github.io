@@ -3,39 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>त्वरित फ़ाइल एवं टेक्स्ट ट्रांसफ़र टूल - P2P File Share</title>
-    <!-- Tailwind CSS CDN -->
+    <title>त्वरित फ़ाइल एवं टेक्स्ट ट्रांसफ़र टूल - P2P File Share | RUPESH COMPUTERS</title>
+    <meta name="description" content="बिना साइज लिमिट के मोबाइल और कंप्यूटर के बीच सुरक्षित डायरेक्ट P2P फ़ाइल, फ़ोटो, PDF एवं टेक्स्ट शेयर टूल - RUPESH COMPUTERS">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- PeerJS for Direct Browser-to-Browser (WebRTC) File & Text Transfer -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <!-- QRCode.js for Instant Mobile Scan Connect -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         body {
-            font-family: 'Inter', 'Poppins', sans-serif;
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
             background: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 45%, #f1f5f9 100%);
         }
-        .card-shadow {
-            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
-        }
-        .dropzone-active {
-            border-color: #2563eb !important;
-            background-color: #eff6ff !important;
-            transform: scale(1.01);
-        }
+        .card-shadow { box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04); }
+        .dropzone-active { border-color: #2563eb !important; background-color: #eff6ff !important; transform: scale(1.01); }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <!-- Common Header Container (RUPESH COMPUTERS Layout) -->
+    <!-- Common Header Container -->
     <div id="site-header"></div>
 
-    <!-- Clean Hero Sub-Bar -->
-    <div class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <!-- Clean Hero Sub-Bar (Fixed: relative z-10 so it never hides under sticky header) -->
+    <div class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 relative z-10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-lg shadow-md shadow-blue-500/25 shrink-0">
@@ -43,7 +35,7 @@
                 </div>
                 <div>
                     <h2 class="text-base sm:text-lg font-black tracking-tight text-slate-900">सुपरफ़ास्ट P2P फ़ाइल एवं टेक्स्ट शेयर</h2>
-                    <p class="text-xs text-slate-500 font-medium">मोबाइल व कंप्यूटर के बीच बिना इंटरनेट डेटा खर्च किए सीधे फ़ाइलें व लिंक भेजें</p>
+                    <p class="text-xs text-slate-500 font-medium">मोबाइल व कंप्यूटर के बीच बिना साइज लिमिट सीधे फ़ाइलें व लिंक भेजें</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -51,7 +43,7 @@
                     <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                     <span>तैयार हो रहा है...</span>
                 </span>
-                <button type="button" onclick="resetPeerSession()" title="नया कोड बनाएं" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 border border-slate-300 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                <button type="button" onclick="resetPeerSession()" title="नया कोड बनाएं" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 border border-slate-300 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-rotate text-blue-600"></i><span>रिफ्रेश</span>
                 </button>
             </div>
@@ -61,7 +53,7 @@
     <!-- Main Content -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow space-y-6">
 
-        <!-- Compact 3-Step Visual Strip -->
+        <!-- Compact 3-Step Strip -->
         <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-white/10">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -74,14 +66,13 @@
                     </div>
                 </div>
                 <span class="text-[11px] font-bold bg-white/10 px-3 py-1 rounded-full text-emerald-300 border border-white/15 shrink-0">
-                    <i class="fa-solid fa-shield-check mr-1"></i>100% सुरक्षित &amp; नो साइज लिमिट
+                    <i class="fa-solid fa-shield-halved mr-1"></i>100% सुरक्षित &amp; नो साइज लिमिट
                 </span>
             </div>
         </div>
 
         <!-- Unified Pairing Section -->
         <div id="pairing-section" class="bg-white rounded-3xl p-5 sm:p-6 card-shadow border border-slate-200/80 space-y-5">
-            <!-- Header & Device Name Bar -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                 <div class="flex items-center gap-2.5">
                     <span class="w-9 h-9 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-base">
@@ -92,12 +83,10 @@
                         <p class="text-xs text-slate-500">QR स्कैन करें या 6-अंकीय कोड डालकर 2 या अधिक डिवाइस आपस में जोड़ें</p>
                     </div>
                 </div>
-                <!-- Device Name Pill -->
                 <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-2xl border border-slate-200 self-start sm:self-auto">
                     <i class="fa-solid fa-tag text-blue-600 text-xs"></i>
-                    <span class="text-[11px] font-bold text-slate-500">मेरा नाम:</span>
-                    <input type="text" id="my-device-name-input" maxlength="20" onchange="updateMyDeviceName(this.value)"
-                        class="w-32 px-2 py-1 text-xs font-extrabold text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600">
+                    <label for="my-device-name-input" class="text-[11px] font-bold text-slate-500">मेरा नाम:</label>
+                    <input type="text" id="my-device-name-input" maxlength="20" onchange="updateMyDeviceName(this.value)" class="w-32 px-2 py-1 text-xs font-extrabold text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600">
                 </div>
             </div>
 
@@ -105,36 +94,27 @@
                 <!-- LEFT BOX: MY QR & 6-DIGIT CODE -->
                 <div class="bg-gradient-to-br from-teal-50/90 to-emerald-50/60 border border-teal-200/90 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
                     <div class="bg-white p-3 rounded-2xl border-2 border-teal-300 shadow-sm shrink-0 text-center">
-                        <div id="qrcode-box" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center text-xs text-slate-400 mx-auto">
-                            QR बन रहा है...
-                        </div>
-                        <span class="block mt-1.5 text-[10px] font-extrabold text-teal-800">
-                            <i class="fa-solid fa-qrcode mr-1"></i>मोबाइल से स्कैन करें
-                        </span>
+                        <div id="qrcode-box" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center text-xs text-slate-400 mx-auto">QR बन रहा है...</div>
+                        <span class="block mt-1.5 text-[10px] font-extrabold text-teal-800"><i class="fa-solid fa-qrcode mr-1"></i>मोबाइल से स्कैन करें</span>
                     </div>
-
                     <div class="flex-grow text-center sm:text-left space-y-3 w-full">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-600 text-white text-[10px] font-extrabold shadow-sm">
-                            <i class="fa-solid fa-broadcast-tower"></i>
-                            <span>इस डिवाइस का कोड</span>
+                            <i class="fa-solid fa-tower-broadcast"></i><span>इस डिवाइस का कोड</span>
                         </span>
                         <div>
                             <p class="text-[11px] font-semibold text-slate-600">दूसरे डिवाइस को जोड़ने के लिए यह कोड बताएं:</p>
                             <div class="mt-1.5 flex items-center justify-center sm:justify-start gap-2">
-                                <span id="my-peer-code" class="text-2xl sm:text-3xl font-black tracking-[0.18em] text-slate-900 font-mono bg-white px-4 py-2 rounded-2xl border-2 border-teal-300 select-all shadow-sm">
-                                    ------
-                                </span>
-                                <button type="button" onclick="copyMyCode()" class="px-3.5 py-3 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white rounded-2xl text-xs font-extrabold transition shadow-sm flex items-center gap-1">
+                                <span id="my-peer-code" class="text-2xl sm:text-3xl font-black tracking-[0.18em] text-slate-900 font-mono bg-white px-4 py-2 rounded-2xl border-2 border-teal-300 select-all shadow-sm">------</span>
+                                <button type="button" onclick="copyMyCode()" class="px-3.5 py-3 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white rounded-2xl text-xs font-extrabold transition shadow-sm flex items-center gap-1 cursor-pointer">
                                     <i class="fa-solid fa-copy"></i><span>कॉपी</span>
                                 </button>
                             </div>
                         </div>
-
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
-                            <button type="button" onclick="copyDirectInviteLink()" class="px-3 py-1.5 bg-white hover:bg-teal-50 text-slate-800 border border-teal-200 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 shadow-xs">
+                            <button type="button" onclick="copyDirectInviteLink()" class="px-3 py-1.5 bg-white hover:bg-teal-50 text-slate-800 border border-teal-200 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-link text-blue-600"></i><span>लिंक शेयर करें</span>
                             </button>
-                            <button type="button" onclick="connectLocalBroadcastTab()" class="px-3 py-1.5 bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 shadow-xs">
+                            <button type="button" onclick="connectLocalBroadcastTab()" class="px-3 py-1.5 bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-window-restore text-amber-600"></i><span>लोकल टैब जोड़ें</span>
                             </button>
                         </div>
@@ -145,18 +125,15 @@
                 <div class="bg-gradient-to-br from-blue-50/90 to-indigo-50/60 border border-blue-200/90 rounded-2xl p-4 sm:p-5 flex flex-col justify-center space-y-3.5">
                     <div>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shadow-sm mb-2">
-                            <i class="fa-solid fa-plug"></i>
-                            <span>दूसरे डिवाइस से जुड़ें</span>
+                            <i class="fa-solid fa-plug"></i><span>दूसरे डिवाइस से जुड़ें</span>
                         </span>
                         <h4 class="text-sm font-extrabold text-slate-900">सामने वाले डिवाइस का 6-अंकीय कोड डालें:</h4>
                         <p class="text-[11px] text-slate-600 mt-0.5">एक बार जुड़ने के बाद आप दोनों तरफ़ से फ़ाइलें और टेक्स्ट भेज सकेंगे।</p>
                     </div>
-
                     <form onsubmit="handleConnectSubmit(event)" class="flex gap-2">
-                        <input type="tel" inputmode="numeric" pattern="[0-9]*" id="target-peer-input" maxlength="6" placeholder="जैसे: 482910"
-                            autocomplete="off"
+                        <input type="tel" inputmode="numeric" pattern="[0-9]*" id="target-peer-input" maxlength="6" placeholder="जैसे: 482910" autocomplete="off"
                             class="flex-grow min-w-0 px-4 py-3 text-lg sm:text-xl text-center font-mono font-black tracking-[0.2em] bg-white border-2 border-blue-300 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-600 text-slate-900">
-                        <button type="submit" id="connect-btn" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5 shrink-0">
+                        <button type="submit" id="connect-btn" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
                             <i class="fa-solid fa-plus"></i><span>जोड़ें</span>
                         </button>
                     </form>
@@ -167,8 +144,7 @@
             <div class="pt-3 border-t border-slate-100">
                 <div class="flex items-center justify-between mb-2.5">
                     <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-nodes text-emerald-600"></i>
-                        <span>जुड़े हुए डिवाइस (Connected Devices):</span>
+                        <i class="fa-solid fa-circle-nodes text-emerald-600"></i><span>जुड़े हुए डिवाइस (Connected Devices):</span>
                     </span>
                     <span id="connected-count-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 जुड़े हैं</span>
                 </div>
@@ -180,10 +156,8 @@
             </div>
         </div>
 
-        <!-- Unified Mobile-Style Chat & File Transfer Workspace -->
+        <!-- Unified Chat & File Transfer Workspace -->
         <div id="drop-zone" class="bg-white rounded-3xl card-shadow border border-slate-200/90 overflow-hidden flex flex-col transition-all duration-200">
-            
-            <!-- Chat Window Top Header -->
             <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-base shadow-md shrink-0">
@@ -197,18 +171,16 @@
                         <p class="text-[11px] text-slate-300">फ़ोटो, PDF, सॉफ़्टवेयर (.exe) या संदेश सीधे यहाँ से भेजें और प्राप्त करें</p>
                     </div>
                 </div>
-
                 <div class="flex items-center gap-2 self-end sm:self-auto">
-                    <button type="button" onclick="document.getElementById('file-picker-input').click()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
+                    <button type="button" onclick="document.getElementById('file-picker-input').click()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm cursor-pointer">
                         <i class="fa-solid fa-paperclip"></i><span>फ़ाइल / सॉफ़्टवेयर भेजें</span>
                     </button>
-                    <button type="button" onclick="clearTransferHistory()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition" title="चैट साफ़ करें">
+                    <button type="button" onclick="clearTransferHistory()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer" title="चैट साफ़ करें">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Recipient Selector Strip -->
             <div class="bg-amber-50/95 border-b border-amber-200/80 px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-extrabold text-amber-950 flex items-center gap-1 shrink-0">
                     <i class="fa-solid fa-bullseye text-amber-600"></i><span>किसे भेजना है:</span>
@@ -218,7 +190,6 @@
                 </div>
             </div>
 
-            <!-- Live Transfer Progress Bars (Send & Receive) -->
             <div id="send-progress-wrapper" class="hidden bg-blue-50 border-b border-blue-200 px-4 sm:px-6 py-2.5 space-y-1">
                 <div class="flex justify-between text-xs font-bold text-blue-900">
                     <span id="send-file-label" class="truncate pr-2">भेजा जा रहा है...</span>
@@ -239,9 +210,8 @@
                 </div>
             </div>
 
-            <!-- Mobile-Style Chat Stream Area -->
             <div id="transfer-history-list" class="space-y-3 h-[360px] sm:h-[420px] overflow-y-auto p-4 sm:p-5 bg-[#efeae2]/70 flex flex-col">
-                <div id="empty-history-msg" class="text-xs text-slate-500 bg-white/95 border border-dashed border-slate-300 rounded-3xl p-6 sm:p-8 text-center my-auto max-w-md mx-auto shadow-xs space-y-2.5">
+                <div id="empty-history-msg" class="text-xs text-slate-500 bg-white/95 border border-dashed border-slate-300 rounded-3xl p-6 sm:p-8 text-center my-auto max-w-md mx-auto shadow-sm space-y-2.5">
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mx-auto">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
@@ -252,33 +222,25 @@
                 </div>
             </div>
 
-            <!-- Mobile-Style Bottom Input & File Attach Bar -->
             <div class="bg-slate-100 border-t border-slate-200 p-3 sm:p-3.5">
                 <input type="file" id="file-picker-input" multiple class="hidden" onchange="handleFilesSelected(this.files)">
                 <div class="flex items-end gap-2">
-                    <!-- Attach File Button -->
                     <button type="button" onclick="document.getElementById('file-picker-input').click()" title="फ़ाइल, फ़ोटो या सॉफ़्टवेयर चुनें"
-                        class="w-11 h-11 rounded-2xl bg-white hover:bg-blue-50 active:scale-95 text-blue-600 border border-slate-300 flex items-center justify-center text-lg transition shrink-0 shadow-xs">
+                        class="w-11 h-11 rounded-2xl bg-white hover:bg-blue-50 active:scale-95 text-blue-600 border border-slate-300 flex items-center justify-center text-lg transition shrink-0 shadow-sm cursor-pointer">
                         <i class="fa-solid fa-paperclip"></i>
                     </button>
-
-                    <!-- Message Input Box -->
-                    <div class="flex-grow bg-white border border-slate-300 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-500/20 rounded-2xl px-3.5 py-2 shadow-xs">
+                    <div class="flex-grow bg-white border border-slate-300 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-500/20 rounded-2xl px-3.5 py-2 shadow-sm">
                         <textarea id="quick-text-input" rows="1" placeholder="संदेश या लिंक लिखें... (या फ़ाइल ड्रैग करें)"
                             onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendTextMessage(); }"
                             class="w-full text-xs sm:text-sm bg-transparent focus:outline-none text-slate-900 resize-none max-h-24 leading-snug"></textarea>
                     </div>
-
-                    <!-- Send Button -->
                     <button type="button" onclick="sendTextMessage()" title="संदेश भेजें"
-                        class="h-11 px-4 sm:px-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold transition shrink-0 flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20">
+                        class="h-11 px-4 sm:px-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold transition shrink-0 flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer">
                         <i class="fa-solid fa-paper-plane"></i><span class="hidden sm:inline">भेजें</span>
                     </button>
                 </div>
             </div>
-
         </div>
-
     </main>
 
     <!-- Toast Notification -->
@@ -287,17 +249,18 @@
         <span id="toast-message">सूचना</span>
     </div>
 
-    <!-- Common Footer Container (RUPESH COMPUTERS Layout) -->
+    <!-- Common Footer Container -->
     <div id="site-footer"></div>
 
-    <!-- आपकी वेबसाइट की tools.js (Header & Footer) फाइल -->
-    <script src="tools.js"></script>
+    <!-- Fixed Script Order: common-layout.js BEFORE tools.js -->
     <script src="common-layout.js"></script>
+    <script src="tools.js"></script>
 
-    <!-- P2P WebRTC File & Text Transfer Logic -->
+    <!-- Secure P2P WebRTC File & Text Transfer Logic (XSS-Safe + Backpressure + Blob Cleanup) -->
     <script>
         const PEER_PREFIX = "rc-p2p-";
-        const CHUNK_SIZE = 32 * 1024; // 32 KB per chunk for reliable WebRTC streaming
+        const CHUNK_SIZE = 32 * 1024;
+        const MAX_WEBRTC_BUFFER = 4 * 1024 * 1024;
 
         let peer = null;
         let myShortCode = "";
@@ -307,6 +270,21 @@
         const peerNames = new Map();
         let selectedRecipients = "ALL";
         const incomingFileBuffers = new Map();
+        const createdBlobUrls = [];
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function revokeAllCreatedBlobs() {
+            while (createdBlobUrls.length) {
+                const u = createdBlobUrls.pop();
+                try { URL.revokeObjectURL(u); } catch (e) {}
+            }
+        }
+        window.addEventListener('beforeunload', revokeAllCreatedBlobs);
 
         function getDefaultDeviceName() {
             const saved = localStorage.getItem('rc_transfer_device_name');
@@ -314,32 +292,6 @@
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
             const rand = Math.floor(10 + Math.random() * 90);
             return isMobile ? `Mobile-${rand}` : `PC-${rand}`;
-        }
-
-        function renderPreviewFallbackLayout() {
-            const headerEl = document.getElementById('site-header');
-            const footerEl = document.getElementById('site-footer');
-            if (headerEl && !headerEl.innerHTML.trim()) {
-                headerEl.innerHTML = `
-                <header class="bg-slate-900 text-white border-b border-slate-800 px-4 py-3">
-                    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center"><i class="fa-solid fa-laptop-code"></i></span>
-                            <div>
-                                <h1 class="text-sm sm:text-base font-black tracking-tight">RUPESH COMPUTERS</h1>
-                                <p class="text-[10px] text-amber-300 font-semibold">चोंगरीबहार & दोकड़ा शाखा</p>
-                            </div>
-                        </div>
-                        <span class="text-[11px] bg-white/10 px-2.5 py-1 rounded-lg text-slate-200">लाइव साइट पर tools.js से पूर्ण नेविगेशन सक्रिय रहेगा</span>
-                    </div>
-                </header>`;
-            }
-            if (footerEl && !footerEl.innerHTML.trim()) {
-                footerEl.innerHTML = `
-                <footer class="bg-slate-950 text-slate-400 text-xs py-5 px-4 mt-8 border-t border-slate-800 text-center">
-                    <p class="text-slate-200 font-bold">RUPESH COMPUTERS • चोंगरीबहार एवं दोकड़ा शाखा</p>
-                </footer>`;
-            }
         }
 
         function showToast(msg) {
@@ -356,7 +308,6 @@
             }, 3000);
         }
 
-        // प्राप्त होने पर हल्की नोटिफ़िकेशन आवाज़
         function playNotificationChime() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -365,8 +316,8 @@
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12); // A5
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
                 gain.gain.setValueAtTime(0.12, ctx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
                 osc.connect(gain);
@@ -377,13 +328,11 @@
         }
 
         function updateMyDeviceName(newName) {
-            const clean = (newName || "").trim() || getDefaultDeviceName();
+            const clean = (newName || "").trim().slice(0, 20) || getDefaultDeviceName();
             myDeviceName = clean;
-            localStorage.setItem('rc_transfer_device_name', clean);
+            try { localStorage.setItem('rc_transfer_device_name', clean); } catch (e) {}
             const inp = document.getElementById('my-device-name-input');
             if (inp) inp.value = clean;
-
-            // सभी जुड़े हुए डिवाइसों को नया नाम बताएं
             for (const conn of activeConnections.values()) {
                 if (conn.open) {
                     conn.send({ type: 'peer-intro', code: myShortCode, name: myDeviceName, knownPeers: getKnownPeersPayload() });
@@ -403,7 +352,13 @@
             return list;
         }
 
-        function copyTextSafe(text) {
+        async function copyTextSafe(text) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+            } catch (e) {}
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
@@ -411,18 +366,13 @@
             document.body.appendChild(ta);
             ta.focus();
             ta.select();
-            try {
-                document.execCommand('copy');
-            } catch (e) {
-                console.error(e);
-            }
+            try { document.execCommand('copy'); } catch (e) {}
             document.body.removeChild(ta);
         }
 
         function formatBytes(bytes) {
             if (!bytes || bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const k = 1024, sizes = ['Bytes', 'KB', 'MB', 'GB'];
             const i = Math.floor(Math.log(bytes) / Math.log(k));
             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
         }
@@ -434,15 +384,16 @@
         function updateStatusPill(state, text) {
             const pill = document.getElementById('connection-status-pill');
             if (!pill) return;
+            const safeTxt = escapeHtml(text);
             if (state === 'ready') {
                 pill.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5";
-                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${text}</span>`;
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${safeTxt}</span>`;
             } else if (state === 'error') {
                 pill.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5";
-                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>${text}</span>`;
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>${safeTxt}</span>`;
             } else {
                 pill.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1.5";
-                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>${text}</span>`;
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>${safeTxt}</span>`;
             }
         }
 
@@ -452,33 +403,26 @@
             box.innerHTML = "";
             const inviteUrl = new URL(window.location.href);
             inviteUrl.searchParams.set('connect', code);
-
             if (typeof QRCode !== 'undefined') {
                 new QRCode(box, {
                     text: inviteUrl.toString(),
-                    width: 136,
-                    height: 136,
-                    colorDark: "#0f172a",
-                    colorLight: "#ffffff",
+                    width: 136, height: 136,
+                    colorDark: "#0f172a", colorLight: "#ffffff",
                     correctLevel: QRCode.CorrectLevel.M
                 });
             } else {
-                box.innerHTML = `<span class="text-sm font-mono font-bold text-slate-600">${code}</span>`;
+                box.textContent = code;
             }
         }
 
         function initPeerConnection() {
-            if (peer) {
-                try { peer.destroy(); } catch (e) {}
-            }
+            if (peer) { try { peer.destroy(); } catch (e) {} }
             activeConnections.clear();
             peerNames.clear();
             selectedRecipients = "ALL";
             renderConnectedPeersUI();
 
-            if (!myDeviceName) {
-                myDeviceName = getDefaultDeviceName();
-            }
+            if (!myDeviceName) myDeviceName = getDefaultDeviceName();
             const nameInp = document.getElementById('my-device-name-input');
             if (nameInp) nameInp.value = myDeviceName;
 
@@ -488,15 +432,13 @@
             renderQRCode(myShortCode);
             updateStatusPill('loading', 'नेटवर्क से जुड़ रहा है...');
 
-            // यदि QR कोड स्कैन करके या लिंक से ?connect=XXXXXX खुला है तो इनपुट बॉक्स में कोड भर दें
             const urlParams = new URLSearchParams(window.location.search);
-            const prefillCode = urlParams.get('connect');
+            const prefillCode = (urlParams.get('connect') || '').replace(/\D/g, '').slice(0, 6);
             if (prefillCode && prefillCode !== myShortCode) {
                 const inp = document.getElementById('target-peer-input');
                 if (inp) inp.value = prefillCode;
             }
 
-            // यदि ब्राउज़र सैंडबॉक्स (Canvas/iFrame) में WebSocket ब्लॉक हो तो सुरक्षित रूप से संभालें
             if (typeof Peer === 'undefined') {
                 updateStatusPill('error', 'ऑफ़लाइन / लोकल मोड सक्रिय');
                 return;
@@ -511,8 +453,6 @@
                             { urls: 'stun:stun.l.google.com:19302' },
                             { urls: 'stun:stun1.l.google.com:19302' },
                             { urls: 'stun:stun2.l.google.com:19302' },
-                            { urls: 'stun:stun3.l.google.com:19302' },
-                            { urls: 'stun:stun4.l.google.com:19302' },
                             { urls: 'stun:global.stun.twilio.com:3478' }
                         ],
                         iceCandidatePoolSize: 10
@@ -521,20 +461,12 @@
 
                 peer.on('open', () => {
                     updateStatusPill('ready', 'ऑनलाइन • शेयर के लिए तैयार');
-
-                    // यदि QR कोड या लिंक में ?connect=XXXXXX हो तो स्वतः कनेक्ट करें
-                    const params = new URLSearchParams(window.location.search);
-                    const autoTarget = params.get('connect');
-                    if (autoTarget && autoTarget !== myShortCode) {
-                        const inp = document.getElementById('target-peer-input');
-                        if (inp) inp.value = autoTarget;
-                        connectToPeerCode(autoTarget);
+                    if (prefillCode && prefillCode !== myShortCode) {
+                        connectToPeerCode(prefillCode);
                     }
                 });
 
-                peer.on('connection', (conn) => {
-                    setupDataConnection(conn);
-                });
+                peer.on('connection', (conn) => setupDataConnection(conn));
 
                 peer.on('disconnected', () => {
                     updateStatusPill('loading', 'पुनः जुड़ रहा है...');
@@ -547,17 +479,15 @@
                     } else if (err.type === 'peer-unavailable') {
                         showToast("यह कोड नहीं मिला! कृपया सामने वाले डिवाइस पर नया कोड रिफ्रेश करके दोबारा डालें।");
                     } else {
-                        updateStatusPill('ready', 'लोकल मोड तैयार (लाइव साइट पर P2P सक्रिय)');
+                        updateStatusPill('error', 'कनेक्शन त्रुटि — रिफ्रेश दबाएं');
                     }
                 });
             } catch (secErr) {
-                // Canvas प्रीव्यू में WebSocket SecurityError को रोकें और लोकल मोड चालू रखें
                 peer = null;
-                updateStatusPill('ready', 'प्रीव्यू लोकल मोड • लाइव साइट पर P2P सक्रिय');
+                updateStatusPill('ready', 'लोकल मोड तैयार');
             }
         }
 
-        // एक ही ब्राउज़र के दो टैब्स या प्रीव्यू में तुरंत टेस्टिंग के लिए BroadcastChannel ब्रिज
         function connectLocalBroadcastTab() {
             if (!('BroadcastChannel' in window)) {
                 showToast("इस ब्राउज़र में लोकल टैब सिंक समर्थित नहीं है।");
@@ -568,14 +498,12 @@
                 localChannel.onmessage = (event) => {
                     const msg = event.data;
                     if (!msg || msg.sender === myShortCode) return;
-
+                    const virtualId = PEER_PREFIX + String(msg.sender).replace(/[^0-9a-zA-Z_-]/g, '');
                     if (msg.type === 'hello') {
-                        const virtualId = PEER_PREFIX + msg.sender;
                         if (!activeConnections.has(virtualId)) {
-                            peerNames.set(virtualId, msg.name || `Tab-${msg.sender}`);
+                            peerNames.set(virtualId, String(msg.name || `Tab-${msg.sender}`).slice(0, 24));
                             activeConnections.set(virtualId, {
-                                peer: virtualId,
-                                open: true,
+                                peer: virtualId, open: true,
                                 send: (pkt) => localChannel.postMessage({ sender: myShortCode, name: myDeviceName, packet: pkt }),
                                 close: () => {}
                             });
@@ -584,8 +512,8 @@
                             showToast(`${peerNames.get(virtualId)} जुड़ गया है!`);
                         }
                     } else if (msg.packet) {
-                        if (msg.name) peerNames.set(PEER_PREFIX + msg.sender, msg.name);
-                        handleIncomingPacket(PEER_PREFIX + msg.sender, msg.packet);
+                        if (msg.name) peerNames.set(virtualId, String(msg.name).slice(0, 24));
+                        handleIncomingPacket(virtualId, msg.packet);
                     }
                 };
             }
@@ -601,7 +529,7 @@
         function handleConnectSubmit(e) {
             e.preventDefault();
             const input = document.getElementById('target-peer-input');
-            const code = (input.value || '').trim().replace(/\s+/g, '');
+            const code = (input.value || '').trim().replace(/\D/g, '');
             if (!code || code.length < 4) {
                 showToast("कृपया सही 6-अंकीय डिवाइस कोड डालें।");
                 return;
@@ -615,7 +543,7 @@
 
         function connectToPeerCode(shortCode) {
             if (!peer || peer.disconnected) {
-                showToast("प्रीव्यू बॉक्स में बाहरी WebSocket ब्लॉक है—लाइव वेबसाइट पर यह कोड सीधे जुड़ेगा।");
+                showToast("नेटवर्क तैयार नहीं है — कृपया ऊपर 'रिफ्रेश' दबाएं।");
                 return;
             }
             const targetFullId = PEER_PREFIX + shortCode;
@@ -628,62 +556,48 @@
             setupDataConnection(conn);
         }
 
+        function cleanupPeerState(fullId) {
+            activeConnections.delete(fullId);
+            peerNames.delete(fullId);
+            if (selectedRecipients instanceof Set) {
+                selectedRecipients.delete(fullId);
+                if (selectedRecipients.size === 0) selectedRecipients = "ALL";
+            }
+            renderConnectedPeersUI();
+        }
+
         function setupDataConnection(conn) {
             conn.on('open', () => {
                 activeConnections.set(conn.peer, conn);
                 const shortId = conn.peer.replace(PEER_PREFIX, '');
-                if (!peerNames.has(conn.peer)) {
-                    peerNames.set(conn.peer, `Device-${shortId}`);
-                }
-
-                // अपना नाम और पहले से जुड़े बाकी कंप्यूटरों की सूची भेजें (Auto-Mesh ताकि चारों आपस में जुड़ जाएं)
-                conn.send({
-                    type: 'peer-intro',
-                    code: myShortCode,
-                    name: myDeviceName,
-                    knownPeers: getKnownPeersPayload()
-                });
-
+                if (!peerNames.has(conn.peer)) peerNames.set(conn.peer, `Device-${shortId}`);
+                conn.send({ type: 'peer-intro', code: myShortCode, name: myDeviceName, knownPeers: getKnownPeersPayload() });
                 renderConnectedPeersUI();
                 showToast(`${peerNames.get(conn.peer)} जुड़ गया है!`);
             });
 
-            conn.on('data', (packet) => {
-                handleIncomingPacket(conn.peer, packet);
-            });
+            conn.on('data', (packet) => handleIncomingPacket(conn.peer, packet));
 
             conn.on('close', () => {
                 const leftName = peerNames.get(conn.peer) || conn.peer.replace(PEER_PREFIX, '');
-                activeConnections.delete(conn.peer);
-                peerNames.delete(conn.peer);
-                if (selectedRecipients instanceof Set) {
-                    selectedRecipients.delete(conn.peer);
-                    if (selectedRecipients.size === 0) selectedRecipients = "ALL";
-                }
-                renderConnectedPeersUI();
+                cleanupPeerState(conn.peer);
                 showToast(`${leftName} डिस्कनेक्ट हो गया।`);
             });
 
-            conn.on('error', () => {
-                activeConnections.delete(conn.peer);
-                peerNames.delete(conn.peer);
-                renderConnectedPeersUI();
-            });
+            conn.on('error', () => cleanupPeerState(conn.peer));
         }
 
         function selectRecipientTarget(targetId) {
             if (targetId === "ALL") {
                 selectedRecipients = "ALL";
+            } else if (selectedRecipients === "ALL") {
+                selectedRecipients = new Set([targetId]);
             } else {
-                if (selectedRecipients === "ALL") {
-                    selectedRecipients = new Set([targetId]);
+                if (selectedRecipients.has(targetId)) {
+                    selectedRecipients.delete(targetId);
+                    if (selectedRecipients.size === 0) selectedRecipients = "ALL";
                 } else {
-                    if (selectedRecipients.has(targetId)) {
-                        selectedRecipients.delete(targetId);
-                        if (selectedRecipients.size === 0) selectedRecipients = "ALL";
-                    } else {
-                        selectedRecipients.add(targetId);
-                    }
+                    selectedRecipients.add(targetId);
                 }
             }
             renderRecipientPills();
@@ -692,6 +606,7 @@
         function renderRecipientPills() {
             const container = document.getElementById('recipient-selector-pills');
             if (!container) return;
+            container.innerHTML = '';
 
             if (activeConnections.size === 0) {
                 container.innerHTML = `<span class="text-xs text-slate-500">डिवाइस जुड़ने के बाद यहाँ नाम दिखेंगे...</span>`;
@@ -699,81 +614,93 @@
             }
 
             const isAll = selectedRecipients === "ALL";
-            let html = `
-                <button type="button" onclick="selectRecipientTarget('ALL')"
-                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border ${isAll ? 'bg-amber-600 text-white border-amber-700 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-100'}">
-                    <i class="fa-solid fa-users"></i><span>सभी को एक साथ (${activeConnections.size})</span>
-                </button>
-            `;
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border cursor-pointer ${isAll ? 'bg-amber-600 text-white border-amber-700 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-100'}`;
+            allBtn.innerHTML = `<i class="fa-solid fa-users"></i><span>सभी को एक साथ (${activeConnections.size})</span>`;
+            allBtn.addEventListener('click', () => selectRecipientTarget('ALL'));
+            container.appendChild(allBtn);
 
             for (const fullId of activeConnections.keys()) {
                 const shortId = fullId.replace(PEER_PREFIX, '');
                 const label = peerNames.get(fullId) || `Device-${shortId}`;
                 const isSelected = !isAll && selectedRecipients instanceof Set && selectedRecipients.has(fullId);
-                html += `
-                    <button type="button" onclick="selectRecipientTarget('${fullId}')"
-                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border ${isSelected ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'bg-white text-slate-800 border-slate-300 hover:bg-blue-50'}">
-                        <i class="fa-solid fa-desktop text-[10px]"></i><span>${label} (${shortId})</span>
-                    </button>
-                `;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border cursor-pointer ${isSelected ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'bg-white text-slate-800 border-slate-300 hover:bg-blue-50'}`;
+                btn.innerHTML = `<i class="fa-solid fa-desktop text-[10px]"></i><span>${escapeHtml(label)} (${escapeHtml(shortId)})</span>`;
+                btn.addEventListener('click', () => selectRecipientTarget(fullId));
+                container.appendChild(btn);
             }
-
-            container.innerHTML = html;
         }
 
         function renderConnectedPeersUI() {
             const listEl = document.getElementById('connected-peers-list');
             const badgeEl = document.getElementById('connected-count-badge');
             badgeEl.textContent = `${activeConnections.size} जुड़े हैं`;
-
             renderRecipientPills();
 
+            listEl.innerHTML = '';
             if (activeConnections.size === 0) {
                 listEl.innerHTML = `
                     <div class="sm:col-span-2 md:col-span-4 text-xs text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-3 text-center">
                         अभी कोई दूसरा डिवाइस जुड़ा नहीं है। बाएं बॉक्स का QR स्कैन करें या दाएं बॉक्स में कोड डालें।
-                    </div>
-                `;
+                    </div>`;
                 return;
             }
 
-            listEl.innerHTML = Array.from(activeConnections.keys()).map(fullId => {
+            for (const fullId of activeConnections.keys()) {
                 const shortId = fullId.replace(PEER_PREFIX, '');
                 const label = peerNames.get(fullId) || `Device-${shortId}`;
-                return `
-                    <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs">
-                        <div class="truncate pr-1">
-                            <div class="font-extrabold text-emerald-950 flex items-center gap-1.5 truncate">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                                <span class="truncate">${label}</span>
-                            </div>
-                            <div class="text-[10px] font-mono text-emerald-700 pl-3.5">कोड: ${shortId}</div>
+                const card = document.createElement('div');
+                card.className = 'flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs';
+                card.innerHTML = `
+                    <div class="truncate pr-1">
+                        <div class="font-extrabold text-emerald-950 flex items-center gap-1.5 truncate">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span class="truncate">${escapeHtml(label)}</span>
                         </div>
-                        <button type="button" onclick="disconnectPeer('${fullId}')" class="text-rose-600 hover:text-rose-800 font-bold text-[11px] shrink-0">
-                            हटाएं
-                        </button>
-                    </div>
-                `;
-            }).join('');
+                        <div class="text-[10px] font-mono text-emerald-700 pl-3.5">कोड: ${escapeHtml(shortId)}</div>
+                    </div>`;
+                const discBtn = document.createElement('button');
+                discBtn.type = 'button';
+                discBtn.className = 'text-rose-600 hover:text-rose-800 font-bold text-[11px] shrink-0 cursor-pointer';
+                discBtn.textContent = 'हटाएं';
+                discBtn.addEventListener('click', () => disconnectPeer(fullId));
+                card.appendChild(discBtn);
+                listEl.appendChild(card);
+            }
         }
 
         function disconnectPeer(fullId) {
             const conn = activeConnections.get(fullId);
             if (conn) {
                 try { conn.close(); } catch (e) {}
-                activeConnections.delete(fullId);
-                renderConnectedPeersUI();
+            }
+            cleanupPeerState(fullId);
+        }
+
+        async function broadcastPacket(packet) {
+            for (const [fullId, conn] of activeConnections.entries()) {
+                const shouldSend = selectedRecipients === "ALL" || (selectedRecipients instanceof Set && selectedRecipients.has(fullId));
+                if (!shouldSend || !conn.open) continue;
+                const dc = conn.dataChannel;
+                if (dc && dc.bufferedAmount > MAX_WEBRTC_BUFFER) {
+                    await new Promise(resolve => {
+                        const wait = () => (!conn.open || dc.bufferedAmount < MAX_WEBRTC_BUFFER / 2) ? resolve() : setTimeout(wait, 25);
+                        wait();
+                    });
+                }
+                if (conn.open) conn.send(packet);
             }
         }
 
-        // फ़ाइलें भेजने का फंक्शन (Chunked Streaming)
         async function handleFilesSelected(fileList) {
             if (!fileList || fileList.length === 0) return;
             if (activeConnections.size === 0) {
                 showToast("पहले दूसरे डिवाइस का कोड डालकर कनेक्ट करें!");
                 return;
             }
-
             const files = Array.from(fileList);
             for (const file of files) {
                 await sendSingleFileToAllPeers(file);
@@ -783,7 +710,7 @@
 
         async function sendSingleFileToAllPeers(file) {
             const transferId = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
-            const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+            const totalChunks = Math.max(1, Math.ceil(file.size / CHUNK_SIZE));
 
             const progWrap = document.getElementById('send-progress-wrapper');
             const progLabel = document.getElementById('send-file-label');
@@ -795,49 +722,36 @@
             progPct.textContent = "0%";
             progBar.style.width = "0%";
 
-            // 1. Metadata भेजें
-            const metaPacket = {
+            await broadcastPacket({
                 type: 'file-meta',
                 transferId,
                 name: file.name,
                 size: file.size,
                 mimeType: file.type || 'application/octet-stream',
                 totalChunks
-            };
-            broadcastPacket(metaPacket);
+            });
 
-            // 2. Chunks पढ़ें और भेजें
-            for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
-                const start = chunkIndex * CHUNK_SIZE;
-                const end = Math.min(file.size, start + CHUNK_SIZE);
-                const slice = file.slice(start, end);
-                const buffer = await slice.arrayBuffer();
-
-                broadcastPacket({
-                    type: 'file-chunk',
-                    transferId,
-                    chunkIndex,
-                    data: buffer
-                });
-
-                const pct = Math.round(((chunkIndex + 1) / totalChunks) * 100);
-                progPct.textContent = `${pct}%`;
-                progBar.style.width = `${pct}%`;
-
-                // ब्राउज़र UI और WebRTC बफर को सांस लेने दें
-                if (chunkIndex % 8 === 0) {
-                    await new Promise(r => setTimeout(r, 8));
+            if (file.size > 0) {
+                for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+                    const start = chunkIndex * CHUNK_SIZE;
+                    const end = Math.min(file.size, start + CHUNK_SIZE);
+                    const buffer = await file.slice(start, end).arrayBuffer();
+                    await broadcastPacket({ type: 'file-chunk', transferId, chunkIndex, data: buffer });
+                    const pct = Math.round(((chunkIndex + 1) / totalChunks) * 100);
+                    progPct.textContent = `${pct}%`;
+                    progBar.style.width = `${pct}%`;
+                    if (chunkIndex % 10 === 0) await new Promise(r => setTimeout(r, 4));
                 }
+            } else {
+                progPct.textContent = "100%";
+                progBar.style.width = "100%";
             }
 
-            // 3. Complete सिग्नल भेजें
-            broadcastPacket({ type: 'file-end', transferId });
+            await broadcastPacket({ type: 'file-end', transferId });
 
             const targetNames = getSelectedTargetNamesLabel();
             addHistoryItem({
-                direction: 'sent',
-                kind: 'file',
-                title: file.name,
+                direction: 'sent', kind: 'file', title: file.name,
                 subtitle: `${formatBytes(file.size)} • भेजा गया → ${targetNames}`
             });
 
@@ -846,72 +760,47 @@
         }
 
         function getSelectedTargetNamesLabel() {
-            if (selectedRecipients === "ALL") {
-                return `सभी डिवाइस (${activeConnections.size})`;
-            }
+            if (selectedRecipients === "ALL") return `सभी डिवाइस (${activeConnections.size})`;
             const names = [];
             for (const id of selectedRecipients) {
-                const shortId = id.replace(PEER_PREFIX, '');
-                names.push(peerNames.get(id) || shortId);
+                names.push(peerNames.get(id) || id.replace(PEER_PREFIX, ''));
             }
             return names.join(', ');
         }
 
-        function sendTextMessage() {
+        async function sendTextMessage() {
             const textarea = document.getElementById('quick-text-input');
             const text = textarea.value.trim();
-            if (!text) {
-                showToast("कृपया भेजने के लिए कोई संदेश या लिंक लिखें।");
-                return;
-            }
-            if (activeConnections.size === 0) {
-                showToast("पहले दूसरे डिवाइस को कनेक्ट करें!");
-                return;
-            }
+            if (!text) { showToast("कृपया भेजने के लिए कोई संदेश या लिंक लिखें।"); return; }
+            if (activeConnections.size === 0) { showToast("पहले दूसरे डिवाइस को कनेक्ट करें!"); return; }
 
-            broadcastPacket({
+            await broadcastPacket({
                 type: 'text-message',
                 senderName: myDeviceName,
                 text,
                 timestamp: new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' })
             });
 
-            addHistoryItem({
-                direction: 'sent',
-                kind: 'text',
-                title: text,
-                subtitle: `भेजा गया → ${getSelectedTargetNamesLabel()}`
-            });
-
+            addHistoryItem({ direction: 'sent', kind: 'text', title: text, subtitle: `भेजा गया → ${getSelectedTargetNamesLabel()}` });
             textarea.value = "";
             showToast("संदेश भेजा गया!");
         }
 
-        function broadcastPacket(packet) {
-            for (const [fullId, conn] of activeConnections.entries()) {
-                const shouldSend = selectedRecipients === "ALL" || (selectedRecipients instanceof Set && selectedRecipients.has(fullId));
-                if (shouldSend && conn.open) {
-                    conn.send(packet);
-                }
-            }
-        }
-
-        // प्राप्त डेटा प्रोसेस करना
         function handleIncomingPacket(senderPeerId, packet) {
             if (!packet || !packet.type) return;
 
-            // Auto-Mesh Peer Discovery: जब कोई नया कंप्यूटर जुड़े तो ग्रुप के बाकी कंप्यूटरों से भी स्वतः जुड़ जाए
             if (packet.type === 'peer-intro') {
                 if (packet.name) {
-                    peerNames.set(senderPeerId, packet.name);
+                    peerNames.set(senderPeerId, String(packet.name).slice(0, 24));
                     renderConnectedPeersUI();
                 }
                 if (Array.isArray(packet.knownPeers) && peer && !peer.disconnected) {
                     for (const kp of packet.knownPeers) {
-                        if (kp.code && kp.code !== myShortCode) {
-                            const kpFullId = PEER_PREFIX + kp.code;
+                        const cleanCode = String(kp.code || '').replace(/\D/g, '').slice(0, 6);
+                        if (cleanCode && cleanCode !== myShortCode) {
+                            const kpFullId = PEER_PREFIX + cleanCode;
                             if (!activeConnections.has(kpFullId)) {
-                                peerNames.set(kpFullId, kp.name || `Device-${kp.code}`);
+                                peerNames.set(kpFullId, String(kp.name || `Device-${cleanCode}`).slice(0, 24));
                                 const meshConn = peer.connect(kpFullId, { reliable: true });
                                 setupDataConnection(meshConn);
                             }
@@ -924,29 +813,30 @@
             const senderLabel = peerNames.get(senderPeerId) || senderPeerId.replace(PEER_PREFIX, '');
 
             if (packet.type === 'text-message') {
+                const sName = String(packet.senderName || senderLabel).slice(0, 24);
                 addHistoryItem({
-                    direction: 'received',
-                    kind: 'text',
-                    title: packet.text,
-                    subtitle: `${packet.senderName || senderLabel} से प्राप्त (${packet.timestamp || 'अभी'})`
+                    direction: 'received', kind: 'text',
+                    title: String(packet.text || ''),
+                    subtitle: `${sName} से प्राप्त (${String(packet.timestamp || 'अभी')})`
                 });
                 playNotificationChime();
-                showToast(`${packet.senderName || senderLabel} से नया संदेश आया!`);
+                showToast(`${sName} से नया संदेश आया!`);
                 return;
             }
 
             if (packet.type === 'file-meta') {
                 incomingFileBuffers.set(packet.transferId, {
-                    meta: packet,
-                    senderLabel,
-                    chunks: [],
-                    receivedBytes: 0
+                    meta: {
+                        name: String(packet.name || 'file'),
+                        size: Number(packet.size) || 0,
+                        mimeType: String(packet.mimeType || 'application/octet-stream')
+                    },
+                    senderLabel, chunks: [], receivedBytes: 0
                 });
-                const rWrap = document.getElementById('receive-progress-wrapper');
                 document.getElementById('receive-file-label').textContent = `${senderLabel} से आ रही है: ${packet.name}`;
                 document.getElementById('receive-percent-label').textContent = "0%";
                 document.getElementById('receive-progress-bar').style.width = "0%";
-                rWrap.classList.remove('hidden');
+                document.getElementById('receive-progress-wrapper').classList.remove('hidden');
                 return;
             }
 
@@ -955,7 +845,7 @@
                 if (!entry) return;
                 entry.chunks.push(packet.data);
                 entry.receivedBytes += packet.data.byteLength || 0;
-                const pct = Math.min(100, Math.round((entry.receivedBytes / entry.meta.size) * 100));
+                const pct = entry.meta.size > 0 ? Math.min(100, Math.round((entry.receivedBytes / entry.meta.size) * 100)) : 100;
                 document.getElementById('receive-percent-label').textContent = `${pct}%`;
                 document.getElementById('receive-progress-bar').style.width = `${pct}%`;
                 return;
@@ -966,16 +856,16 @@
                 if (!entry) return;
                 const blob = new Blob(entry.chunks, { type: entry.meta.mimeType });
                 const downloadUrl = URL.createObjectURL(blob);
+                createdBlobUrls.push(downloadUrl);
 
                 addHistoryItem({
-                    direction: 'received',
-                    kind: 'file',
+                    direction: 'received', kind: 'file',
                     title: entry.meta.name,
                     subtitle: `${formatBytes(entry.meta.size)} • ${entry.senderLabel} से प्राप्त`,
-                    downloadUrl,
-                    mimeType: entry.meta.mimeType
+                    downloadUrl, mimeType: entry.meta.mimeType
                 });
                 playNotificationChime();
+
                 const autoLink = document.createElement('a');
                 autoLink.href = downloadUrl;
                 autoLink.download = entry.meta.name;
@@ -984,85 +874,89 @@
                 document.body.removeChild(autoLink);
 
                 incomingFileBuffers.delete(packet.transferId);
-                setTimeout(() => {
-                    document.getElementById('receive-progress-wrapper').classList.add('hidden');
-                }, 1500);
+                setTimeout(() => document.getElementById('receive-progress-wrapper').classList.add('hidden'), 1500);
                 showToast(`फ़ाइल "${entry.meta.name}" प्राप्त हो गई!`);
             }
         }
 
+        // XSS-Safe Chat Bubble Renderer (DOM nodes & escaped strings only)
         function addHistoryItem(item) {
             const list = document.getElementById('transfer-history-list');
-            const emptyMsg = document.getElementById('empty-history-msg');
-            if (emptyMsg) emptyMsg.remove();
+            document.getElementById('empty-history-msg')?.remove();
 
             const isReceived = item.direction === 'received';
             const timeNow = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
 
-            // Mobile Chat Bubble Alignment (Sent = Right Blue Bubble, Received = Left White Bubble)
             const rowWrap = document.createElement('div');
             rowWrap.className = `flex w-full ${isReceived ? 'justify-start' : 'justify-end'}`;
 
             const bubble = document.createElement('div');
             bubble.className = isReceived
-                ? "max-w-[85%] sm:max-w-[78%] bg-white text-slate-800 border border-slate-200/90 rounded-2xl rounded-tl-none px-3.5 py-2.5 shadow-xs space-y-1.5"
+                ? "max-w-[85%] sm:max-w-[78%] bg-white text-slate-800 border border-slate-200/90 rounded-2xl rounded-tl-none px-3.5 py-2.5 shadow-sm space-y-1.5"
                 : "max-w-[85%] sm:max-w-[78%] bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 shadow-sm space-y-1.5";
 
-            let actionHtml = "";
-            let previewHtml = "";
-            if (item.kind === 'file' && item.downloadUrl) {
-                if (item.mimeType && item.mimeType.startsWith('image/')) {
-                    previewHtml = `
-                        <div class="overflow-hidden rounded-xl border ${isReceived ? 'border-slate-200 bg-slate-50' : 'border-white/20 bg-white/10'} p-1">
-                            <img src="${item.downloadUrl}" alt="${item.title}" class="max-h-40 w-auto mx-auto rounded-lg object-contain">
-                        </div>
-                    `;
-                }
-                actionHtml = `
-                    <a href="${item.downloadUrl}" download="${item.title}" class="inline-flex items-center gap-1.5 px-3 py-1.5 ${isReceived ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white text-blue-700 hover:bg-blue-50'} rounded-xl text-[11px] font-extrabold transition shadow-xs">
-                        <i class="fa-solid fa-download"></i><span>डाउनलोड करें</span>
-                    </a>
-                `;
-            } else if (item.kind === 'text') {
-                const escaped = item.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                actionHtml = `
-                    <button type="button" onclick="copyTextSafe('${escaped}'); showToast('संदेश कॉपी हो गया!');" class="inline-flex items-center gap-1 px-2.5 py-1 ${isReceived ? 'bg-slate-100 hover:bg-slate-200 text-slate-800' : 'bg-white/20 hover:bg-white/30 text-white'} rounded-lg text-[10px] font-bold transition">
-                        <i class="fa-solid fa-copy"></i><span>कॉपी करें</span>
-                    </button>
-                `;
+            const subDiv = document.createElement('div');
+            subDiv.className = `flex items-center justify-between gap-3 text-[10px] font-bold ${isReceived ? 'text-emerald-700' : 'text-blue-100'}`;
+            subDiv.textContent = item.subtitle;
+            bubble.appendChild(subDiv);
+
+            if (item.kind === 'file' && item.downloadUrl && item.mimeType && item.mimeType.startsWith('image/')) {
+                const imgWrap = document.createElement('div');
+                imgWrap.className = `overflow-hidden rounded-xl border ${isReceived ? 'border-slate-200 bg-slate-50' : 'border-white/20 bg-white/10'} p-1`;
+                const img = document.createElement('img');
+                img.src = item.downloadUrl;
+                img.alt = item.title;
+                img.className = 'max-h-40 w-auto mx-auto rounded-lg object-contain';
+                imgWrap.appendChild(img);
+                bubble.appendChild(imgWrap);
             }
 
-            const headerColor = isReceived ? "text-emerald-700" : "text-blue-100";
-            const contentBoxClass = item.kind === 'file'
-                ? (isReceived ? "bg-slate-50 border border-slate-200/80 text-slate-900 p-2 rounded-xl flex items-center gap-2" : "bg-white/15 border border-white/20 text-white p-2 rounded-xl flex items-center gap-2")
-                : "text-xs sm:text-[13px] leading-relaxed break-words whitespace-pre-wrap font-medium";
+            const bodyDiv = document.createElement('div');
+            if (item.kind === 'file') {
+                bodyDiv.className = isReceived
+                    ? "bg-slate-50 border border-slate-200/80 text-slate-900 p-2 rounded-xl flex items-center gap-2"
+                    : "bg-white/15 border border-white/20 text-white p-2 rounded-xl flex items-center gap-2";
+                bodyDiv.innerHTML = `<i class="fa-solid fa-file-lines text-base shrink-0"></i><span class="text-xs font-bold break-all">${escapeHtml(item.title)}</span>`;
+            } else {
+                bodyDiv.className = "text-xs sm:text-[13px] leading-relaxed break-words whitespace-pre-wrap font-medium";
+                bodyDiv.textContent = item.title;
+            }
+            bubble.appendChild(bodyDiv);
 
-            const titleContent = item.kind === 'file'
-                ? `<i class="fa-solid fa-file-lines text-base shrink-0"></i><span class="text-xs font-bold break-all">${item.title}</span>`
-                : item.title;
+            const footDiv = document.createElement('div');
+            footDiv.className = 'flex items-center justify-between gap-2 pt-0.5';
 
-            bubble.innerHTML = `
-                <div class="flex items-center justify-between gap-3 text-[10px] font-bold ${headerColor}">
-                    <span>${item.subtitle}</span>
-                </div>
-                ${previewHtml}
-                <div class="${contentBoxClass}">
-                    ${titleContent}
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-0.5">
-                    <div>${actionHtml}</div>
-                    <span class="text-[10px] ${isReceived ? 'text-slate-400' : 'text-blue-100'} font-medium ml-auto flex items-center gap-1">
-                        ${timeNow} ${!isReceived ? '<i class="fa-solid fa-check-double text-sky-200"></i>' : ''}
-                    </span>
-                </div>
-            `;
+            const actionWrap = document.createElement('div');
+            if (item.kind === 'file' && item.downloadUrl) {
+                const dl = document.createElement('a');
+                dl.href = item.downloadUrl;
+                dl.download = item.title;
+                dl.className = `inline-flex items-center gap-1.5 px-3 py-1.5 ${isReceived ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white text-blue-700 hover:bg-blue-50'} rounded-xl text-[11px] font-extrabold transition shadow-sm`;
+                dl.innerHTML = '<i class="fa-solid fa-download"></i><span>डाउनलोड करें</span>';
+                actionWrap.appendChild(dl);
+            } else if (item.kind === 'text') {
+                const cp = document.createElement('button');
+                cp.type = 'button';
+                cp.className = `inline-flex items-center gap-1 px-2.5 py-1 ${isReceived ? 'bg-slate-100 hover:bg-slate-200 text-slate-800' : 'bg-white/20 hover:bg-white/30 text-white'} rounded-lg text-[10px] font-bold transition cursor-pointer`;
+                cp.innerHTML = '<i class="fa-solid fa-copy"></i><span>कॉपी करें</span>';
+                cp.addEventListener('click', () => { copyTextSafe(item.title); showToast('संदेश कॉपी हो गया!'); });
+                actionWrap.appendChild(cp);
+            }
+            footDiv.appendChild(actionWrap);
 
+            const timeSpan = document.createElement('span');
+            timeSpan.className = `text-[10px] ${isReceived ? 'text-slate-400' : 'text-blue-100'} font-medium ml-auto flex items-center gap-1`;
+            timeSpan.innerHTML = `${escapeHtml(timeNow)} ${!isReceived ? '<i class="fa-solid fa-check-double text-sky-200"></i>' : ''}`;
+            footDiv.appendChild(timeSpan);
+
+            bubble.appendChild(footDiv);
             rowWrap.appendChild(bubble);
             list.appendChild(rowWrap);
             list.scrollTop = list.scrollHeight;
         }
 
         function clearTransferHistory() {
+            revokeAllCreatedBlobs();
             const list = document.getElementById('transfer-history-list');
             list.innerHTML = `
                 <div id="empty-history-msg" class="text-xs text-slate-400 bg-white/90 border border-dashed border-slate-300 rounded-2xl p-8 text-center my-auto">
@@ -1071,8 +965,7 @@
                     </div>
                     <p class="font-bold text-slate-600">अभी तक कोई चैट या फ़ाइल नहीं है</p>
                     <p class="text-[11px] mt-1">भेजी गई फ़ाइलें दाईं ओर (नीले बबल में) और प्राप्त फ़ाइलें बाईं ओर (सफ़ेद बबल में) दिखेंगी।</p>
-                </div>
-            `;
+                </div>`;
         }
 
         function copyMyCode() {
@@ -1089,42 +982,19 @@
             showToast("डायरेक्ट कनेक्शन लिंक कॉपी हो गया!");
         }
 
-        // Drag and Drop Events
         const dropZone = document.getElementById('drop-zone');
         if (dropZone) {
-            ['dragenter', 'dragover'].forEach(evtName => {
-                dropZone.addEventListener(evtName, (e) => {
-                    e.preventDefault();
-                    dropZone.classList.add('dropzone-active');
-                });
-            });
-            ['dragleave', 'drop'].forEach(evtName => {
-                dropZone.addEventListener(evtName, (e) => {
-                    e.preventDefault();
-                    dropZone.classList.remove('dropzone-active');
-                });
-            });
-            dropZone.addEventListener('drop', (e) => {
-                if (e.dataTransfer && e.dataTransfer.files) {
-                    handleFilesSelected(e.dataTransfer.files);
-                }
-            });
+            ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.add('dropzone-active'); }));
+            ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.remove('dropzone-active'); }));
+            dropZone.addEventListener('drop', e => { if (e.dataTransfer?.files) handleFilesSelected(e.dataTransfer.files); });
         }
 
         function initApp() {
-            if (typeof injectCommonLayout === 'function') {
-                injectCommonLayout();
-            } else {
-                renderPreviewFallbackLayout();
-            }
+            if (typeof injectCommonLayout === 'function') injectCommonLayout();
             initPeerConnection();
         }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initApp);
-        } else {
-            initApp();
-        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
     </script>
 </body>
 </html>
