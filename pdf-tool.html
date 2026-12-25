@@ -561,30 +561,50 @@
                                 </div>
                             </div>
 
-                            <!-- Page Navigation -->
-                            <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-sm">
-                                <button type="button" id="sp-prevPageBtn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="पिछला पेज">
-                                    <i class="fa-solid fa-chevron-left"></i>
-                                </button>
-                                <span class="text-xs sm:text-sm font-bold text-slate-700 px-1.5 min-w-[85px] text-center">
-                                    पेज <span id="sp-currentPageNum" class="font-black text-teal-700">1</span> / <span id="sp-totalPagesNum">1</span>
-                                </span>
-                                <button type="button" id="sp-nextPageBtn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="अगला पेज">
-                                    <i class="fa-solid fa-chevron-right"></i>
-                                </button>
+                            <!-- Zoom & Page Navigation -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Zoom Controls -->
+                                <div class="flex items-center gap-1 bg-white px-2 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                                    <button type="button" id="sp-zoomFitBtn" title="पूरा पेज एक साथ देखें" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-black transition cursor-pointer">
+                                        पूरा पेज
+                                    </button>
+                                    <button type="button" id="sp-zoomWidthBtn" title="पेज बड़ा (फुल चौड़ाई) देखें" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition cursor-pointer">
+                                        बड़ा देखें
+                                    </button>
+                                    <button type="button" id="sp-zoomOutBtn" title="ज़ूम आउट (-)" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black transition cursor-pointer">
+                                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                                    </button>
+                                    <span id="sp-zoomLabel" class="text-[11px] font-black text-slate-700 min-w-[38px] text-center">100%</span>
+                                    <button type="button" id="sp-zoomInBtn" title="ज़ूम इन (+)" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black transition cursor-pointer">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Page Navigation -->
+                                <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                                    <button type="button" id="sp-prevPageBtn" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="पिछला पेज">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <span class="text-xs font-bold text-slate-700 px-1 min-w-[72px] text-center">
+                                        पेज <span id="sp-currentPageNum" class="font-black text-teal-700">1</span> / <span id="sp-totalPagesNum">1</span>
+                                    </span>
+                                    <button type="button" id="sp-nextPageBtn" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="अगला पेज">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Interactive Canvas Area -->
-                        <div class="sp-workspace-bg rounded-2xl border border-slate-300 p-4 sm:p-6 overflow-auto max-h-[75vh] flex flex-col items-center">
+                        <!-- Interactive Canvas Area (Full PDF Visible — No Cramped Height Cut-off) -->
+                        <div id="sp-workspaceArea" class="sp-workspace-bg rounded-2xl border border-slate-300 p-4 sm:p-6 overflow-x-auto flex flex-col items-center">
                             <div class="mb-3 bg-white/95 border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm text-[11px] sm:text-xs text-slate-600 flex items-center gap-1.5">
                                 <i class="fa-solid fa-lightbulb text-amber-500"></i>
-                                <span><b>टिप:</b> सील/फोटो को माउस या उंगली से खींचकर सही जगह रखें और कोने के डॉट से छोटा-बड़ा करें।</span>
+                                <span><b>टिप:</b> पूरा PDF पेज नीचे साफ दिख रहा है — सील/फोटो को खींचकर सही जगह रखें और कोने के डॉट से छोटा-बड़ा करें।</span>
                             </div>
 
-                            <div id="sp-pdfPageWrapper" class="sp-pdf-page-wrapper rounded-sm overflow-hidden">
+                            <div id="sp-pdfPageWrapper" class="sp-pdf-page-wrapper rounded-sm shrink-0">
                                 <canvas id="sp-pdfCanvas" class="block"></canvas>
-                                <div id="sp-imageOverlayLayer" class="absolute inset-0 overflow-hidden"></div>
+                                <div id="sp-imageOverlayLayer" class="absolute inset-0"></div>
                             </div>
                         </div>
                     </div>
@@ -1226,7 +1246,8 @@
                 pdfDocJs: null,
                 currentPage: 1,
                 totalPages: 0,
-                currentScale: 1.3,
+                zoomMode: 'fit-page', // 'fit-page' | 'fit-width' | 'custom'
+                currentScale: 1.0,
                 pageCanvasDims: {}, // { pageNum: { w, h } }
                 imagesByPage: {},   // { pageNum: [ { id, dataUrl, mimeType, x, y, width, height, aspectRatio } ] }
                 selectedImageId: null,
@@ -1243,6 +1264,7 @@
                 newPdfBtn: document.getElementById('sp-newPdfBtn'),
                 applyChangesBtn: document.getElementById('sp-applyChangesBtn'),
                 workspaceContainer: document.getElementById('sp-workspaceContainer'),
+                workspaceArea: document.getElementById('sp-workspaceArea'),
                 pdfPageWrapper: document.getElementById('sp-pdfPageWrapper'),
                 pdfCanvas: document.getElementById('sp-pdfCanvas'),
                 imageOverlayLayer: document.getElementById('sp-imageOverlayLayer'),
@@ -1261,6 +1283,11 @@
                 duplicateBtn: document.getElementById('sp-duplicateBtn'),
                 applyAllPagesBtn: document.getElementById('sp-applyAllPagesBtn'),
                 deleteImgBtn: document.getElementById('sp-deleteImgBtn'),
+                zoomFitBtn: document.getElementById('sp-zoomFitBtn'),
+                zoomWidthBtn: document.getElementById('sp-zoomWidthBtn'),
+                zoomOutBtn: document.getElementById('sp-zoomOutBtn'),
+                zoomInBtn: document.getElementById('sp-zoomInBtn'),
+                zoomLabel: document.getElementById('sp-zoomLabel'),
                 prevPageBtn: document.getElementById('sp-prevPageBtn'),
                 nextPageBtn: document.getElementById('sp-nextPageBtn'),
                 currentPageNum: document.getElementById('sp-currentPageNum'),
@@ -1400,6 +1427,7 @@
 
                 renderOverlayImages();
                 updateImageToolbar();
+                els.pdfPageWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 showStudioToast(`"${stamp.name}" पेज ${spState.currentPage} पर पेस्ट हो गया!`, 'success');
             }
 
@@ -1469,15 +1497,17 @@
 
             els.uploadView.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                els.uploadView.classList.add('border-teal-600', 'bg-teal-100/60');
+                els.uploadView.classList.add('border-teal-600', 'bg-teal-50');
             });
             els.uploadView.addEventListener('dragleave', () => {
-                els.uploadView.classList.remove('border-teal-600', 'bg-teal-100/60');
+                els.uploadView.classList.remove('border-teal-600', 'bg-teal-50');
             });
             els.uploadView.addEventListener('drop', (e) => {
                 e.preventDefault();
-                els.uploadView.classList.remove('border-teal-600', 'bg-teal-100/60');
-                if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePdfFile(e.dataTransfer.files[0]);
+                els.uploadView.classList.remove('border-teal-600', 'bg-teal-50');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handlePdfFile(e.dataTransfer.files[0]);
+                }
             });
 
             els.pdfInput.addEventListener('change', (e) => {
@@ -1488,13 +1518,15 @@
             });
 
             async function handlePdfFile(file) {
-                if (file.type !== 'application/pdf') {
-                    showStudioToast('कृपया केवल सही PDF फाइल चुनें!', 'error');
+                const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+                if (!isPdf) {
+                    showStudioToast('कृपया केवल सही PDF फाइल ही अपलोड करें!', 'error');
                     return;
                 }
+
                 setSpStatus('<i class="fa-solid fa-spinner fa-spin mr-1"></i> PDF लोड हो रही है...', 'info');
                 try {
-                    spState.originalFileName = file.name.replace(/\.pdf$/i, '') + '_Signed.pdf';
+                    spState.originalFileName = (file.name || 'Document').replace(/\.pdf$/i, '') + '_Signed.pdf';
                     const arrayBuffer = await file.arrayBuffer();
                     spState.pdfBytes = new Uint8Array(arrayBuffer);
 
@@ -1502,6 +1534,7 @@
                     spState.pdfDocJs = await loadingTask.promise;
                     spState.totalPages = spState.pdfDocJs.numPages;
                     spState.currentPage = 1;
+                    spState.zoomMode = 'fit-page';
                     spState.imagesByPage = {};
                     spState.pageCanvasDims = {};
                     spState.selectedImageId = null;
@@ -1509,27 +1542,63 @@
                     els.uploadView.classList.add('hidden');
                     els.workspaceContainer.classList.remove('hidden');
                     els.newPdfBtn.classList.remove('hidden');
-                    els.newPdfBtn.classList.add('inline-flex');
+                    els.newPdfBtn.classList.add('flex');
                     els.applyChangesBtn.disabled = false;
                     els.totalPagesNum.textContent = spState.totalPages;
 
                     await renderCurrentPage();
                     els.status.classList.add('hidden');
-                    showStudioToast('PDF खुल गई! ऊपर सेव किए गए सील/साइन पर क्लिक करके पेस्ट करें।', 'success');
+                    showStudioToast(`PDF (${spState.totalPages} पेज) लोड हो गई! अब ऊपर से सील/साइन पेस्ट करें।`, 'success');
                 } catch (err) {
                     console.error(err);
-                    setSpStatus('PDF लोड करने में त्रुटि आई (कृपया पासवर्ड-मुक्त PDF चुनें)।', 'error');
+                    setSpStatus('PDF लोड करने में समस्या आई (यदि फाइल पासवर्ड-लॉक है तो पहले अनलॉक करें)।', 'error');
+                    showStudioToast('PDF लोड करने में समस्या आई।', 'error');
                 }
+            }
+
+            function updateZoomButtonsUI() {
+                if (!els.zoomFitBtn || !els.zoomWidthBtn) return;
+                const activeCls = 'px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-black transition cursor-pointer';
+                const normalCls = 'px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition cursor-pointer';
+                els.zoomFitBtn.className = spState.zoomMode === 'fit-page' ? activeCls : normalCls;
+                els.zoomWidthBtn.className = spState.zoomMode === 'fit-width' ? activeCls : normalCls;
+                if (els.zoomLabel) els.zoomLabel.textContent = Math.round(spState.currentScale * 100) + '%';
             }
 
             async function renderCurrentPage() {
                 if (!spState.pdfDocJs) return;
                 const page = await spState.pdfDocJs.getPage(spState.currentPage);
                 const baseViewport = page.getViewport({ scale: 1 });
-                const maxWidth = Math.min(window.innerWidth - 72, 820);
-                spState.currentScale = Math.min(1.45, Math.max(0.45, maxWidth / baseViewport.width));
+
+                const availW = Math.max(280, (els.workspaceArea ? els.workspaceArea.clientWidth - 48 : window.innerWidth - 80));
+                const availH = Math.max(460, window.innerHeight - 220);
+
+                if (spState.zoomMode === 'fit-page') {
+                    const scaleW = Math.min(availW, 920) / baseViewport.width;
+                    const scaleH = availH / baseViewport.height;
+                    spState.currentScale = Math.min(1.45, Math.max(0.45, Math.min(scaleW, scaleH)));
+                } else if (spState.zoomMode === 'fit-width') {
+                    spState.currentScale = Math.min(1.65, Math.max(0.5, Math.min(availW, 960) / baseViewport.width));
+                }
 
                 const viewport = page.getViewport({ scale: spState.currentScale });
+                const oldDims = spState.pageCanvasDims[spState.currentPage];
+
+                // If user zoomed in/out on a page that already has seals, rescale their positions smoothly
+                if (oldDims && oldDims.w > 0 && oldDims.h > 0 && (oldDims.w !== viewport.width || oldDims.h !== viewport.height)) {
+                    const sx = viewport.width / oldDims.w;
+                    const sy = viewport.height / oldDims.h;
+                    const existingImgs = spState.imagesByPage[spState.currentPage] || [];
+                    existingImgs.forEach(imgObj => {
+                        if (!imgObj.relCoords) {
+                            imgObj.x *= sx;
+                            imgObj.y *= sy;
+                            imgObj.width *= sx;
+                            imgObj.height *= sy;
+                        }
+                    });
+                }
+
                 const canvas = els.pdfCanvas;
                 const ctx = canvas.getContext('2d');
                 canvas.width = viewport.width;
@@ -1545,9 +1614,29 @@
                 els.prevPageBtn.disabled = spState.currentPage <= 1;
                 els.nextPageBtn.disabled = spState.currentPage >= spState.totalPages;
 
+                updateZoomButtonsUI();
                 renderOverlayImages();
                 updateImageToolbar();
             }
+
+            els.zoomFitBtn.addEventListener('click', () => {
+                spState.zoomMode = 'fit-page';
+                renderCurrentPage();
+            });
+            els.zoomWidthBtn.addEventListener('click', () => {
+                spState.zoomMode = 'fit-width';
+                renderCurrentPage();
+            });
+            els.zoomInBtn.addEventListener('click', () => {
+                spState.zoomMode = 'custom';
+                spState.currentScale = Math.min(2.2, +(spState.currentScale + 0.15).toFixed(2));
+                renderCurrentPage();
+            });
+            els.zoomOutBtn.addEventListener('click', () => {
+                spState.zoomMode = 'custom';
+                spState.currentScale = Math.max(0.4, +(spState.currentScale - 0.15).toFixed(2));
+                renderCurrentPage();
+            });
 
             els.prevPageBtn.addEventListener('click', async () => {
                 if (spState.currentPage > 1) {
