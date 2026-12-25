@@ -4,18 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI पासपोर्ट फोटो स्टूडियो व सिग्नेचर टूल - RUPESH COMPUTERS</title>
+    <meta name="description" content="A4 स्कैन से एक साथ AI पासपोर्ट फोटो, बैकग्राउंड रिमूवर, डिजिटल सिग्नेचर, सटीक KB डाउनलोड, PSD व मल्टी-कस्टमर प्रिंट शीट - RUPESH COMPUTERS">
     <meta name="theme-color" content="#1e3a8a">
-    <link rel="manifest" id="pwa-manifest-link">
+    <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        .bot-float { animation: float 3s ease-in-out infinite; }
+        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
         .checkerboard {
             background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
                               linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
@@ -24,36 +21,30 @@
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
         }
-        #a4-crop-canvas {
-            touch-action: none;
-            cursor: crosshair;
-        }
+        #a4-crop-canvas { touch-action: none; cursor: crosshair; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Common Header & Navigation (Loaded from common-layout.js) -->
+    <!-- Common Header & Navigation -->
     <div id="site-header"></div>
 
-    <!-- MAIN PAGE CONTENT (passport-tool.html) -->
+    <!-- MAIN PAGE CONTENT -->
     <main class="min-h-[70vh]">
         <section id="passport-tool" class="page-section page-fade py-8 sm:py-12 bg-gradient-to-b from-cyan-50/70 via-slate-50 to-slate-100">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Page Header -->
+
                 <div class="text-center max-w-3xl mx-auto mb-8">
                     <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-800 bg-cyan-100 border border-cyan-200 px-3.5 py-1 rounded-full mb-3">
                         <i class="fa-solid fa-wand-magic-sparkles text-cyan-600"></i> CSC ऑल-इन-वन A4 स्कैन एवं AI स्टूडियो
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-black text-slate-900">एक साथ AI पासपोर्ट फोटो व सिग्नेचर मेकर</h2>
                     <p class="mt-2 text-slate-600 text-xs sm:text-base">
-                        A4 स्कैन पेपर या मोबाइल फोटो को <b>सिर्फ एक बार अपलोड</b> करें — उसी पेज से फोटो और सिग्नेचर दोनों को क्रॉप करें और <b>एक ही क्लिक</b> में दोनों तैयार पाएं!
+                        A4 स्कैन पेपर या मोबाइल फोटो को <b>सिर्फ एक बार अपलोड</b> करें — उसी पेज से फोटो और सिग्नेचर दोनों क्रॉप करें और <b>एक ही क्लिक</b> में दोनों तैयार पाएं!
                     </p>
                 </div>
 
-                <!-- ========================================================= -->
-                <!-- STEP 1: UNIFIED A4 SCAN / PHOTO UPLOAD & DUAL CROPPER     -->
-                <!-- ========================================================= -->
+                <!-- STEP 1: UNIFIED UPLOAD & DUAL CROPPER -->
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm mb-8">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
                         <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
@@ -61,70 +52,59 @@
                             A4 स्कैन या फोटो अपलोड करें — फिर फोटो और सिग्नेचर क्रॉप करें
                         </h3>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="document.getElementById('unified-scan-input').click()" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow-sm transition flex items-center gap-1.5">
+                            <button type="button" onclick="document.getElementById('unified-scan-input').click()" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-upload"></i> नई फाइल / A4 स्कैन चुनें
                             </button>
-                            <button type="button" id="btn-rotate-scan" onclick="rotateSourceImage()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                            <button type="button" id="btn-rotate-scan" onclick="rotateSourceImage()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-rotate-right"></i> 90° घुमाएं
                             </button>
-                            <button type="button" id="btn-reset-view" onclick="resetZoomAndTilt()" class="hidden bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                            <button type="button" id="btn-reset-view" onclick="resetZoomAndTilt()" class="hidden bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-arrows-rotate"></i> ज़ूम/एंगल रीसेट
                             </button>
                         </div>
                         <input type="file" id="unified-scan-input" accept="image/*" class="hidden" onchange="handleUnifiedUpload(event)">
                     </div>
 
-                    <!-- Initial Dropzone (Shown before upload) -->
                     <div id="unified-dropzone" class="border-2 border-dashed border-cyan-300 bg-cyan-50/40 rounded-2xl p-8 sm:p-12 text-center hover:bg-cyan-50 transition cursor-pointer" onclick="document.getElementById('unified-scan-input').click()">
                         <i class="fa-solid fa-file-image text-5xl text-cyan-600 mb-3"></i>
                         <h4 class="font-black text-slate-800 text-base sm:text-lg">A4 स्कैन फॉर्म या ग्राहक की फोटो यहाँ अपलोड करें</h4>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
-                            आप पूरे A4 फॉर्म का स्कैन अपलोड कर सकते हैं — अंदर से फोटो और सिग्नेचर दोनों को अलग-अलग क्रॉप करने की सुविधा मिलेगी।
-                        </p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">आप पूरे A4 फॉर्म का स्कैन अपलोड कर सकते हैं — अंदर से फोटो और सिग्नेचर दोनों को अलग-अलग क्रॉप करने की सुविधा मिलेगी।</p>
                     </div>
 
-                    <!-- Interactive Cropper Workspace (Shown after upload) -->
                     <div id="cropper-workspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        
-                        <!-- Left 7 Cols: Interactive Canvas Cropper with Zoom & Fine Straighten -->
                         <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-3 sm:p-4 text-center space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-                                <span id="crop-mode-badge" class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 px-2.5 py-1 rounded-lg font-bold">
+                                <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 px-2.5 py-1 rounded-lg font-bold">
                                     <i class="fa-solid fa-crop-simple"></i> बॉक्स खींचें या कोनों से एडजस्ट करें
                                 </span>
                                 <span class="text-[11px] text-slate-400">ज़ूम करके छोटे हिस्से को सटीक काटें</span>
                             </div>
 
-                            <!-- Zoom & Fine Angle (Straighten) Toolbar -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-800/90 border border-slate-700 rounded-xl p-2.5 text-left">
-                                <!-- Zoom Control -->
                                 <div>
                                     <div class="flex items-center justify-between text-[11px] font-bold text-cyan-300 mb-1">
                                         <span><i class="fa-solid fa-magnifying-glass-plus"></i> ज़ूम (Zoom):</span>
                                         <span id="crop-zoom-label" class="bg-slate-900 px-2 py-0.5 rounded text-white">100%</span>
                                     </div>
                                     <div class="flex items-center gap-1.5">
-                                        <button type="button" onclick="adjustCropZoom(-25)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0" title="Zoom Out">-</button>
+                                        <button type="button" onclick="adjustCropZoom(-25)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0 cursor-pointer">-</button>
                                         <input type="range" id="crop-zoom-slider" min="100" max="350" step="10" value="100" oninput="setCropZoom(this.value)" class="w-full accent-cyan-400 cursor-pointer">
-                                        <button type="button" onclick="adjustCropZoom(25)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0" title="Zoom In">+</button>
+                                        <button type="button" onclick="adjustCropZoom(25)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0 cursor-pointer">+</button>
                                     </div>
                                 </div>
-
-                                <!-- Fine Tilt / Straighten Control -->
                                 <div>
                                     <div class="flex items-center justify-between text-[11px] font-bold text-amber-300 mb-1">
                                         <span><i class="fa-solid fa-compass-drafting"></i> तिरछा सीधा करें (Angle):</span>
                                         <span id="crop-tilt-label" class="bg-slate-900 px-2 py-0.5 rounded text-white">0°</span>
                                     </div>
                                     <div class="flex items-center gap-1.5">
-                                        <button type="button" onclick="adjustCropTilt(-1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0" title="-1° बाएँ घुमाएं">-1°</button>
+                                        <button type="button" onclick="adjustCropTilt(-1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0 cursor-pointer">-1°</button>
                                         <input type="range" id="crop-tilt-slider" min="-45" max="45" step="0.5" value="0" oninput="setCropTilt(this.value)" class="w-full accent-amber-400 cursor-pointer">
-                                        <button type="button" onclick="adjustCropTilt(1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0" title="+1° दाएँ घुमाएं">+1°</button>
+                                        <button type="button" onclick="adjustCropTilt(1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black text-xs flex items-center justify-center shrink-0 cursor-pointer">+1°</button>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Scrollable Zoom Viewport -->
                             <div id="crop-scroll-container" class="overflow-auto max-h-[500px] bg-slate-950 rounded-xl p-3 border border-slate-800 select-none text-center">
                                 <div class="inline-block">
                                     <canvas id="a4-crop-canvas" class="block rounded shadow-lg"></canvas>
@@ -132,40 +112,29 @@
                             </div>
                         </div>
 
-                        <!-- Right 5 Cols: Crop Action Buttons & Cropped Previews -->
                         <div class="lg:col-span-5 space-y-4">
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                                <p class="text-xs font-extrabold text-slate-700">
-                                    <i class="fa-solid fa-hand-pointer text-blue-600"></i> बाईं ओर के चित्र पर बॉक्स सेट करें और नीचे बटन दबाएं:
-                                </p>
+                                <p class="text-xs font-extrabold text-slate-700"><i class="fa-solid fa-hand-pointer text-blue-600"></i> बाईं ओर के चित्र पर बॉक्स सेट करें और नीचे बटन दबाएं:</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    <button type="button" onclick="captureCropAsPhoto()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white font-black py-3 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="captureCropAsPhoto()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white font-black py-3 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
                                         <i class="fa-solid fa-user-check"></i> 1️⃣ फोटो क्रॉप करें
                                     </button>
-                                    <button type="button" onclick="captureCropAsSign()" class="bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 text-white font-black py-3 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="captureCropAsSign()" class="bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 text-white font-black py-3 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
                                         <i class="fa-solid fa-signature"></i> 2️⃣ सिग्नेचर क्रॉप करें
                                     </button>
                                 </div>
                                 <div class="flex flex-wrap gap-2 pt-1">
-                                    <button type="button" onclick="setQuickAspectBox('photo')" class="text-[11px] font-bold bg-white hover:bg-cyan-50 text-cyan-800 border border-cyan-200 px-2.5 py-1 rounded-lg transition">
-                                        पासपोर्ट अनुपात बॉक्स (3.5×4.5)
-                                    </button>
-                                    <button type="button" onclick="setQuickAspectBox('sign')" class="text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-lg transition">
-                                        सिग्नेचर अनुपात बॉक्स (चौड़ा)
-                                    </button>
-                                    <button type="button" onclick="useFullImageAsPhoto()" class="text-[11px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1 rounded-lg transition">
-                                        पूरी फोटो सीधे लें
-                                    </button>
+                                    <button type="button" onclick="setQuickAspectBox('photo')" class="text-[11px] font-bold bg-white hover:bg-cyan-50 text-cyan-800 border border-cyan-200 px-2.5 py-1 rounded-lg transition cursor-pointer">पासपोर्ट अनुपात (3.5×4.5)</button>
+                                    <button type="button" onclick="setQuickAspectBox('sign')" class="text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-lg transition cursor-pointer">सिग्नेचर अनुपात (चौड़ा)</button>
+                                    <button type="button" onclick="useFullImageAsPhoto()" class="text-[11px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1 rounded-lg transition cursor-pointer">पूरी फोटो सीधे लें</button>
                                 </div>
                             </div>
 
-                            <!-- Cropped Previews Side-by-Side -->
                             <div class="grid grid-cols-2 gap-3">
-                                <!-- Cropped Photo Box -->
                                 <div class="bg-white border-2 border-cyan-200 rounded-2xl p-3 text-center">
                                     <div class="flex items-center justify-between mb-1.5">
                                         <span class="text-[11px] font-black text-cyan-800">चयनित फोटो</span>
-                                        <button type="button" id="clear-cropped-photo" onclick="clearCroppedItem('photo')" class="hidden text-[10px] text-rose-600 hover:underline font-bold">हटाएं</button>
+                                        <button type="button" id="clear-cropped-photo" onclick="clearCroppedItem('photo')" class="hidden text-[10px] text-rose-600 hover:underline font-bold cursor-pointer">हटाएं</button>
                                     </div>
                                     <div id="cropped-photo-empty" class="h-28 flex flex-col items-center justify-center text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
                                         <i class="fa-regular fa-image text-xl mb-1"></i>
@@ -173,12 +142,10 @@
                                     </div>
                                     <img id="cropped-photo-preview" class="hidden h-28 mx-auto rounded-lg object-contain border border-slate-200 shadow-sm" alt="Cropped Photo">
                                 </div>
-
-                                <!-- Cropped Sign Box -->
                                 <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3 text-center">
                                     <div class="flex items-center justify-between mb-1.5">
                                         <span class="text-[11px] font-black text-indigo-800">चयनित सिग्नेचर</span>
-                                        <button type="button" id="clear-cropped-sign" onclick="clearCroppedItem('sign')" class="hidden text-[10px] text-rose-600 hover:underline font-bold">हटाएं</button>
+                                        <button type="button" id="clear-cropped-sign" onclick="clearCroppedItem('sign')" class="hidden text-[10px] text-rose-600 hover:underline font-bold cursor-pointer">हटाएं</button>
                                     </div>
                                     <div id="cropped-sign-empty" class="h-28 flex flex-col items-center justify-center text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
                                         <i class="fa-solid fa-pen-nib text-xl mb-1"></i>
@@ -191,9 +158,7 @@
                     </div>
                 </div>
 
-                <!-- ========================================================= -->
-                <!-- STEP 2: AI SETTINGS & ONE-CLICK GENERATE BOTH             -->
-                <!-- ========================================================= -->
+                <!-- STEP 2: AI SETTINGS & ONE-CLICK GENERATE BOTH -->
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm mb-8">
                     <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 pb-4 mb-5 border-b border-slate-100">
                         <span class="w-7 h-7 rounded-full bg-amber-500 text-slate-950 text-xs flex items-center justify-center">2</span>
@@ -201,7 +166,6 @@
                     </h3>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <!-- Photo Settings (Left 7 Cols) -->
                         <div class="lg:col-span-7 bg-cyan-50/40 border border-cyan-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
                             <div class="text-xs font-black text-cyan-900 uppercase tracking-wider flex items-center gap-1.5">
                                 <i class="fa-solid fa-id-badge text-cyan-600"></i> पासपोर्ट फोटो AI सेटिंग्स
@@ -210,27 +174,17 @@
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 mb-2">बैकग्राउंड का रंग (Background Color):</label>
                                 <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                                    <button type="button" onclick="selectBgColor('keep', 'Original', this)" class="bg-opt-btn bg-slate-800 text-amber-300 text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm">
-                                        मूल रखें
-                                    </button>
-                                    <button type="button" onclick="selectBgColor('#2563eb', 'Royal Blue', this)" class="bg-opt-btn ring-2 ring-offset-2 ring-blue-600 bg-blue-600 text-white text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm">
-                                        नीला (Blue)
-                                    </button>
-                                    <button type="button" onclick="selectBgColor('#38bdf8', 'Light Sky Blue', this)" class="bg-opt-btn bg-sky-400 text-slate-950 text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm">
-                                        आसमानी
-                                    </button>
-                                    <button type="button" onclick="selectBgColor('#ffffff', 'Pure White', this)" class="bg-opt-btn bg-white border border-slate-300 text-slate-800 text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm">
-                                        सफेद (White)
-                                    </button>
-                                    <button type="button" onclick="selectBgColor('#dc2626', 'Red', this)" class="bg-opt-btn bg-red-600 text-white text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm">
-                                        लाल (Red)
-                                    </button>
+                                    <button type="button" onclick="selectBgColor('keep', 'Original', this)" class="bg-opt-btn bg-slate-800 text-amber-300 text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm cursor-pointer">मूल रखें</button>
+                                    <button type="button" onclick="selectBgColor('#2563eb', 'Royal Blue', this)" class="bg-opt-btn ring-2 ring-offset-2 ring-blue-600 bg-blue-600 text-white text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm cursor-pointer">नीला (Blue)</button>
+                                    <button type="button" onclick="selectBgColor('#38bdf8', 'Light Sky Blue', this)" class="bg-opt-btn bg-sky-400 text-slate-950 text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm cursor-pointer">आसमानी</button>
+                                    <button type="button" onclick="selectBgColor('#ffffff', 'Pure White', this)" class="bg-opt-btn bg-white border border-slate-300 text-slate-800 text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm cursor-pointer">सफेद (White)</button>
+                                    <button type="button" onclick="selectBgColor('#dc2626', 'Red', this)" class="bg-opt-btn bg-red-600 text-white text-[11px] font-bold py-2 px-1.5 rounded-xl shadow-sm cursor-pointer">लाल (Red)</button>
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-extrabold text-slate-700 mb-1">✨ AI फोटो क्वालिटी:</label>
+                                    <label for="ai-enhance-mode" class="block text-xs font-extrabold text-slate-700 mb-1">✨ AI फोटो क्वालिटी:</label>
                                     <select id="ai-enhance-mode" class="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-bold bg-white outline-none focus:ring-2 focus:ring-cyan-500">
                                         <option value="studio-glow">AI स्टूडियो लाइटिंग + स्किन स्मूदनिंग</option>
                                         <option value="hd-sharp">HD क्लियर व शार्प (धुंधली फोटो साफ)</option>
@@ -246,7 +200,6 @@
                                 </div>
                             </div>
 
-                            <!-- Optional Name & Date -->
                             <div class="pt-2 border-t border-cyan-200/60">
                                 <label class="flex items-center gap-2 cursor-pointer text-xs font-extrabold text-slate-800">
                                     <input type="checkbox" id="enable-name-date" onchange="toggleNameDateFields()" class="w-4 h-4 rounded text-cyan-600">
@@ -254,27 +207,24 @@
                                 </label>
                                 <div id="name-date-fields" class="hidden grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5">
                                     <input type="text" id="photo-person-name" placeholder="नाम (उदा: RUPESH PRASAD)" class="border border-slate-300 rounded-xl p-2 text-xs font-bold uppercase bg-white">
-                                    <input type="text" id="photo-dop-text" placeholder="तारीख (उदा: DOP: 20-11-2026)" class="border border-slate-300 rounded-xl p-2 text-xs font-bold bg-white">
+                                    <input type="text" id="photo-dop-text" placeholder="तारीख (स्वतः आज की तारीख)" class="border border-slate-300 rounded-xl p-2 text-xs font-bold bg-white">
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Signature Settings (Right 5 Cols) -->
                         <div class="lg:col-span-5 bg-indigo-50/40 border border-indigo-200/80 rounded-2xl p-4 sm:p-5 space-y-3.5">
                             <div class="text-xs font-black text-indigo-900 uppercase tracking-wider flex items-center gap-1.5">
                                 <i class="fa-solid fa-signature text-indigo-600"></i> डिजिटल सिग्नेचर AI सेटिंग्स
                             </div>
-
                             <div>
-                                <label class="block text-xs font-extrabold text-slate-700 mb-1">इंक (स्याही) का रंग:</label>
+                                <label for="sign-ink-color" class="block text-xs font-extrabold text-slate-700 mb-1">इंक (स्याही) का रंग:</label>
                                 <select id="sign-ink-color" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-bold bg-white">
                                     <option value="black">गहरा काला (Pure Jet Black - Best)</option>
                                     <option value="blue">गहरा नीला (Royal Blue Ink)</option>
                                 </select>
                             </div>
-
                             <div>
-                                <label class="block text-xs font-extrabold text-slate-700 mb-1">सिग्नेचर फॉर्म साइज प्रीसेट:</label>
+                                <label for="sign-preset-select" class="block text-xs font-extrabold text-slate-700 mb-1">सिग्नेचर फॉर्म साइज प्रीसेट:</label>
                                 <select id="sign-preset-select" onchange="applySignPreset()" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-bold bg-white">
                                     <option value="standard">स्टैंडर्ड (300 × 100 px | 300 DPI | 20 KB)</option>
                                     <option value="pan-nsdl">PAN कार्ड NSDL (200 × 50 px | 200 DPI | 15 KB)</option>
@@ -283,18 +233,17 @@
                                     <option value="custom">कस्टम साइज</option>
                                 </select>
                             </div>
-
                             <div class="grid grid-cols-4 gap-1.5">
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-600">चौड़ाई px</label>
+                                    <label for="sign-width-px" class="block text-[10px] font-bold text-slate-600">चौड़ाई px</label>
                                     <input type="number" id="sign-width-px" value="300" min="50" max="2500" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold bg-white text-center">
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-600">ऊँचाई px</label>
+                                    <label for="sign-height-px" class="block text-[10px] font-bold text-slate-600">ऊँचाई px</label>
                                     <input type="number" id="sign-height-px" value="100" min="20" max="1200" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold bg-white text-center">
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-600">DPI</label>
+                                    <label for="sign-dpi-select" class="block text-[10px] font-bold text-slate-600">DPI</label>
                                     <select id="sign-dpi-select" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold bg-white text-center">
                                         <option value="300" selected>300</option>
                                         <option value="600">600</option>
@@ -302,22 +251,20 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-indigo-700">फिक्स KB (Exact)</label>
+                                    <label for="sign-target-kb" class="block text-[10px] font-bold text-indigo-700">फिक्स KB</label>
                                     <input type="number" id="sign-target-kb" value="20" min="5" max="500" onchange="if(uploadedSignBase64) runSignatureProcessor()" class="w-full border-2 border-indigo-300 rounded-lg p-1.5 text-xs font-black bg-white text-center text-indigo-900">
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- MASTER ONE-CLICK PROCESS BUTTON -->
                     <div class="mt-6">
-                        <button type="button" id="btn-process-both" onclick="processBothPhotoAndSign()" class="w-full bg-gradient-to-r from-cyan-600 via-blue-700 to-indigo-800 hover:from-cyan-700 hover:to-indigo-900 text-white font-black py-4 rounded-2xl text-sm sm:text-base shadow-xl shadow-blue-500/25 transition flex items-center justify-center gap-2.5">
+                        <button type="button" id="btn-process-both" onclick="processBothPhotoAndSign()" class="w-full bg-gradient-to-r from-cyan-600 via-blue-700 to-indigo-800 hover:from-cyan-700 hover:to-indigo-900 text-white font-black py-4 rounded-2xl text-sm sm:text-base shadow-xl shadow-blue-500/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
                             <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-lg"></i>
                             ✨ AI से फोटो और सिग्नेचर दोनों एक साथ बनाएं
                         </button>
                     </div>
 
-                    <!-- Master Loader -->
                     <div id="master-ai-loader" class="hidden mt-5 py-8 text-center bg-slate-50 rounded-2xl border border-cyan-200">
                         <div class="w-11 h-11 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2.5"></div>
                         <p class="text-sm font-black text-slate-800">AI आपकी फोटो और सिग्नेचर दोनों तैयार कर रहा है...</p>
@@ -325,12 +272,8 @@
                     </div>
                 </div>
 
-                <!-- ========================================================= -->
-                <!-- STEP 3: SIDE-BY-SIDE FINAL RESULTS (PHOTO + SIGNATURE)    -->
-                <!-- ========================================================= -->
+                <!-- STEP 3: FINAL RESULTS (PHOTO + SIGNATURE) -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
-                    
-                    <!-- Left 7 Cols: Final Passport Photo + Print Sheet -->
                     <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-black text-slate-900 flex items-center gap-2 mb-4">
@@ -347,11 +290,10 @@
                                     <div class="p-2 checkerboard rounded-xl border border-slate-300 inline-block mb-3">
                                         <img id="final-single-passport-img" class="w-36 h-44 object-cover border-2 border-slate-900 shadow-md" alt="Final Passport Photo">
                                     </div>
-                                    
-                                    <!-- Photo Size Preset + Custom Width, Height & KB Controls -->
+
                                     <div class="w-full bg-white border border-slate-200 rounded-2xl p-3 mb-2.5 text-left space-y-2.5">
                                         <div>
-                                            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">ऑनलाइन फॉर्म साइज प्रीसेट (Photo Size):</label>
+                                            <label for="photo-preset-select" class="block text-[11px] font-extrabold text-slate-700 mb-1">ऑनलाइन फॉर्म साइज प्रीसेट (Photo Size):</label>
                                             <select id="photo-preset-select" onchange="applyPhotoPreset()" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-bold bg-slate-50">
                                                 <option value="standard">स्टैंडर्ड पासपोर्ट (413 × 531 px | 300 DPI | 50 KB)</option>
                                                 <option value="pan-nsdl">PAN कार्ड NSDL (200 × 200 px | 200 DPI | 20 KB)</option>
@@ -362,15 +304,15 @@
                                         </div>
                                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">चौड़ाई px:</label>
+                                                <label for="photo-width-px" class="block text-[10px] font-bold text-slate-600 mb-0.5">चौड़ाई px:</label>
                                                 <input type="number" id="photo-width-px" value="413" min="50" max="2000" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold bg-white text-center">
                                             </div>
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">ऊँचाई px:</label>
+                                                <label for="photo-height-px" class="block text-[10px] font-bold text-slate-600 mb-0.5">ऊँचाई px:</label>
                                                 <input type="number" id="photo-height-px" value="531" min="50" max="2500" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold bg-white text-center">
                                             </div>
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">DPI:</label>
+                                                <label for="photo-dpi-select" class="block text-[10px] font-bold text-slate-600 mb-0.5">DPI:</label>
                                                 <select id="photo-dpi-select" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold bg-white text-center">
                                                     <option value="300" selected>300 DPI</option>
                                                     <option value="200">200 DPI</option>
@@ -379,31 +321,30 @@
                                                 </select>
                                             </div>
                                             <div>
-                                                <label class="block text-[10px] font-bold text-emerald-700 mb-0.5">फिक्स KB (Exact):</label>
+                                                <label for="passport-single-kb" class="block text-[10px] font-bold text-emerald-700 mb-0.5">फिक्स KB:</label>
                                                 <input type="number" id="passport-single-kb" value="50" min="10" max="1000" class="w-full border-2 border-emerald-400 rounded-lg p-1.5 text-xs font-black bg-white text-center text-emerald-900">
                                             </div>
                                         </div>
                                         <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                                            <button type="button" onclick="downloadSinglePassportWithKb()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                                            <button type="button" onclick="downloadSinglePassportWithKb()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                                                 <i class="fa-solid fa-download"></i> सटीक KB फोटो JPG डाउनलोड
                                             </button>
-                                            <button type="button" onclick="downloadSinglePassportPsd()" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                                            <button type="button" onclick="downloadSinglePassportPsd()" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                                                 <i class="fa-solid fa-file-pen"></i> Photoshop (.PSD)
                                             </button>
                                         </div>
                                     </div>
 
-                                    <button type="button" onclick="addCurrentPhotoToMultiBatch()" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-black px-3 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="addCurrentPhotoToMultiBatch()" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-black px-3 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                                         <i class="fa-solid fa-user-plus"></i> + A4 मल्टी-कस्टमर शीट में जोड़ें
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Print Sheet Settings -->
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">पेपर और फोटो की संख्या:</label>
+                                        <label for="studio-sheet-layout" class="block text-[11px] font-bold text-slate-700 mb-1">पेपर और फोटो की संख्या:</label>
                                         <select id="studio-sheet-layout" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-bold bg-white">
                                             <option value="a4-6">A4 पेपर — 6 फोटो (1 पंक्ति)</option>
                                             <option value="a4-5">A4 पेपर — 5 फोटो (1 पंक्ति)</option>
@@ -416,44 +357,41 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">फोटो बॉर्डर (कटिंग के लिए):</label>
+                                        <label for="studio-border-style" class="block text-[11px] font-bold text-slate-700 mb-1">फोटो बॉर्डर (कटिंग के लिए):</label>
                                         <select id="studio-border-style" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-bold bg-white">
                                             <option value="thin-black">पतला काला बॉर्डर (Best for Cutting)</option>
                                             <option value="white-gap">बिना बॉर्डर (केवल सफेद गैप)</option>
                                         </select>
                                     </div>
                                 </div>
-                                <button type="button" onclick="buildPrintSheetFromFinalPhoto()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                <button type="button" onclick="buildPrintSheetFromFinalPhoto()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
                                     <i class="fa-solid fa-print text-amber-400"></i> प्रिंट-रेडी फोटो शीट तैयार करें
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Sheet Output Preview -->
                         <div id="studio-sheet-output" class="hidden mt-4 pt-4 border-t border-slate-200 text-center">
                             <img id="studio-sheet-preview-img" class="mx-auto max-h-52 rounded-xl border border-slate-300 shadow mb-3" alt="Print Sheet">
                             <div class="flex flex-wrap justify-center gap-2">
                                 <a id="studio-sheet-download-jpg" download="Rupesh_CSC_Passport_Sheet.jpg" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition inline-flex items-center gap-1.5">
                                     <i class="fa-solid fa-image"></i> JPG शीट डाउनलोड
                                 </a>
-                                <button type="button" onclick="downloadSheetAsPsd('studio-sheet-preview-img', 'Rupesh_CSC_Passport_Sheet.psd')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition inline-flex items-center gap-1.5">
+                                <button type="button" onclick="downloadSheetAsPsd('studio-sheet-preview-img', 'Rupesh_CSC_Passport_Sheet.psd')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition inline-flex items-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-file-pen"></i> Photoshop (.PSD)
                                 </button>
-                                <button type="button" onclick="printSheetDirectly()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs shadow transition inline-flex items-center gap-1.5">
+                                <button type="button" onclick="printSheetDirectly()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs shadow transition inline-flex items-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-print"></i> सीधे प्रिंट करें
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right 5 Cols: Final Cleaned Digital Signature -->
                     <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-black text-slate-900 flex items-center gap-2 mb-4">
                                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">4</span>
                                 तैयार डिजिटल सिग्नेचर
                             </h3>
-
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center min-h-[260px] flex flex-col items-center justify-center">
                                 <div id="sign-result-empty" class="text-slate-400">
                                     <i class="fa-solid fa-signature text-4xl mb-2"></i>
@@ -464,7 +402,6 @@
                                         <img id="final-sign-preview" class="max-h-32 mx-auto border border-slate-300 bg-white shadow-sm" alt="Cleaned Signature">
                                     </div>
                                     <p id="final-sign-meta" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-4"></p>
-                                    
                                     <div class="flex flex-col sm:flex-row justify-center gap-2.5 w-full">
                                         <a id="download-sign-jpg" download="Rupesh_CSC_Signature.jpg" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-4 py-2.5 rounded-xl text-xs shadow transition inline-flex items-center justify-center gap-1.5">
                                             <i class="fa-solid fa-download"></i> सिग्नेचर JPG डाउनलोड
@@ -476,14 +413,13 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="mt-4 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 leading-relaxed">
                             <b>💡 तेज़ कार्य टिप:</b> एक ही A4 स्कैन से क्रॉप की गई फोटो और सिग्नेचर दोनों एक साथ डाउनलोड के लिए तैयार हो जाते हैं—अलग-अलग अपलोड करने की आवश्यकता नहीं है।
                         </div>
                     </div>
                 </div>
 
-                <!-- Multi-Customer Batch A4 Sheet Section (For 4-6 Customers Together) -->
+                <!-- Multi-Customer Batch A4 Sheet Section -->
                 <div id="multi-customer-batch-card" class="bg-white border-2 border-amber-300 rounded-3xl p-6 sm:p-8 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
                         <div>
@@ -493,7 +429,7 @@
                             <h3 class="text-xl font-black text-slate-900">एक ही A4 पेपर पर कई ग्राहकों की पासपोर्ट फोटो प्रिंट करें</h3>
                             <p class="text-xs text-slate-600 mt-0.5">ऊपर से प्रत्येक ग्राहक की फोटो तैयार करें और <b>"+ A4 मल्टी-कस्टमर शीट में जोड़ें"</b> दबाते जाएं।</p>
                         </div>
-                        <button type="button" onclick="clearMultiBatchList()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-3.5 py-2 rounded-xl text-xs transition self-start sm:self-center">
+                        <button type="button" onclick="clearMultiBatchList()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-3.5 py-2 rounded-xl text-xs transition self-start sm:self-center cursor-pointer">
                             <i class="fa-solid fa-trash-can"></i> पूरी लिस्ट खाली करें
                         </button>
                     </div>
@@ -501,21 +437,18 @@
                     <div id="multi-batch-empty" class="py-8 text-center text-slate-400">
                         <i class="fa-solid fa-layer-group text-3xl mb-2 text-amber-400"></i>
                         <p class="text-xs sm:text-sm font-bold text-slate-600">अभी मल्टी-कस्टमर शीट में कोई ग्राहक नहीं जोड़ा गया है।</p>
-                        <p class="text-xs text-slate-400 mt-1">ऊपर AI पासपोर्ट फोटो बनाएं और उसे इस शीट में जोड़ें (एक A4 शीट पर अधिकतम 6 ग्राहकों की अलग-अलग पंक्तियाँ बन सकती हैं)।</p>
                     </div>
 
                     <div id="multi-batch-content" class="hidden mt-5 space-y-5">
                         <div id="multi-batch-items" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-
                         <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                             <div class="text-xs font-bold text-slate-700">
                                 कुल जोड़े गए ग्राहक: <span id="multi-batch-count" class="text-blue-700 font-black text-sm">0</span> / 6 पंक्तियाँ (A4 पेपर)
                             </div>
-                            <button type="button" onclick="generateMultiCustomerA4Sheet()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+                            <button type="button" onclick="generateMultiCustomerA4Sheet()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2 cursor-pointer">
                                 <i class="fa-solid fa-file-invoice"></i> सभी ग्राहकों की संयुक्त A4 शीट बनाएं
                             </button>
                         </div>
-
                         <div id="multi-batch-output" class="hidden pt-4 border-t border-slate-200 text-center">
                             <h4 class="text-sm font-black text-slate-800 mb-3">संयुक्त मल्टी-कस्टमर A4 प्रिंट शीट तैयार है:</h4>
                             <img id="multi-batch-preview-img" class="mx-auto max-h-80 rounded-xl border border-slate-300 shadow mb-4" alt="Multi Customer A4 Sheet">
@@ -523,163 +456,28 @@
                                 <a id="multi-batch-download-jpg" download="Rupesh_CSC_Multi_Customer_A4.jpg" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-2">
                                     <i class="fa-solid fa-download"></i> संयुक्त A4 शीट (JPG)
                                 </a>
-                                <button type="button" onclick="downloadSheetAsPsd('multi-batch-preview-img', 'Rupesh_CSC_Multi_Customer_A4.psd')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-2">
+                                <button type="button" onclick="downloadSheetAsPsd('multi-batch-preview-img', 'Rupesh_CSC_Multi_Customer_A4.psd')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-2 cursor-pointer">
                                     <i class="fa-solid fa-file-pen"></i> Photoshop (.PSD)
                                 </button>
-                                <button type="button" onclick="printMultiBatchDirectly()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-2">
+                                <button type="button" onclick="printMultiBatchDirectly()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition inline-flex items-center gap-2 cursor-pointer">
                                     <i class="fa-solid fa-print"></i> सीधे A4 प्रिंट करें
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
     </main>
 
     <!-- Common Footer -->
-    <footer id="contact-footer" class="bg-slate-950 text-slate-300 py-12 border-t-4 border-amber-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-white text-xl font-black mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-laptop-code text-amber-400"></i> RUPESH COMPUTERS
-                </h3>
-                <p class="text-sm mb-3">सभी डिजिटल, बैंकिंग एवं ऑनलाइन सेवाओं का एक मात्र विश्वसनीय केंद्र।</p>
-                <p class="text-xs text-slate-300 mb-3">
-                    <i class="fa-solid fa-envelope text-amber-400 mr-1"></i>
-                    <a href="mailto:help@rupeshcomputers.in" class="hover:text-amber-300 underline" target="_blank" rel="noopener noreferrer">help@rupeshcomputers.in</a>
-                </p>
-                <div class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg mb-4">
-                    <i class="fa-regular fa-clock"></i> सोम - शनि: 10:00 AM - 06:00 PM (रविवार बंद)
-                </div>
-
-                <!-- Live Visitor Counter Box -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 max-w-xs flex items-center justify-between shadow-inner">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div>
-                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">कुल विज़िटर्स (Visitors)</div>
-                            <div id="visitor-count" class="text-base font-black text-amber-400 tracking-wider">14</div>
-                        </div>
-                    </div>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                </div>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> चोंगरीबहार शाखा
-                </h4>
-                <p class="text-sm mb-1.5">मुख्य मार्ग, चोंगरीबहार</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:6264531630" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">6264531630</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:chongribahar@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">chongribahar@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/916264531630" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Chongribahar" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> दोकड़ा शाखा
-                </h4>
-                <p class="text-sm mb-1.5">ग्राम - दोकड़ा (मुख्य मार्ग)</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:9713926390" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">9713926390</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:dokda@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">dokda@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/919713926390" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Dokda" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Disclaimer & Credits -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs pb-16 sm:pb-4">
-            <p class="text-slate-400 mb-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800 inline-block max-w-2xl">
-                ⚠️ <b>अस्वीकरण (Disclaimer):</b> इस वेबसाइट पर दी गई सभी सरकारी लिंक और जानकारी केवल सुविधा के लिए हैं। किसी भी त्रुटि या अद्यतन जानकारी के लिए संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से पुष्टि अवश्य करें।
-            </p>
-            <p class="text-slate-400 mb-1">© 2026 Rupesh Computers (Chongribahar &amp; Dokda). All rights reserved.</p>
-            <p class="text-amber-400 font-bold tracking-wide">Website Created &amp; Designed by: अविनाश प्रसाद &amp; रूपेश प्रसाद</p>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <!-- Mobile Bottom Bar -->
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 px-3 shadow-lg sm:hidden flex justify-around items-center">
-        <a id="mobile-call-btn" href="tel:6264531630" class="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
-            <i class="fa-solid fa-phone"></i> कॉल करें
-        </a>
-        <a id="mobile-wa-btn" href="https://wa.me/916264531630" target="_blank" class="flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-        </a>
-        <button onclick="openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Gemini AI
-        </button>
-    </div>
-
-    <!-- AI Chatbot -->
-    <div id="chatbot-container" class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end">
-        <div id="chat-window" class="hidden w-[92vw] sm:w-[385px] bg-white rounded-3xl shadow-2xl border border-slate-200/80 mb-3 overflow-hidden flex-col transition-all origin-bottom-right backdrop-blur-xl">
-            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white p-4 flex justify-between items-center shadow-md">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex items-center justify-center shadow-lg font-bold">
-                        <i class="fa-solid fa-robot text-lg"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-black text-sm tracking-wide flex items-center gap-1.5">
-                            रूपेश AI असिस्टेंट
-                            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">✨ Gemini AI</span>
-                        </h4>
-                        <p class="text-[10px] text-amber-300 font-medium flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> स्मार्ट दस्तावेज एवं योजना गाइड
-                        </p>
-                    </div>
-                </div>
-                <button onclick="toggleChat()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-            
-            <div id="chat-messages" class="h-[320px] overflow-y-auto p-4 space-y-3 bg-slate-50/70 text-sm">
-                <div class="flex gap-2.5">
-                    <div class="w-7 h-7 rounded-xl bg-slate-900 shrink-0 flex items-center justify-center mt-1 shadow-sm">
-                        <i class="fa-solid fa-wand-magic-sparkles text-xs text-amber-400"></i>
-                    </div>
-                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-xs leading-relaxed">
-                        नमस्ते! 🙏 मैं <b>रूपेश कंप्यूटर्स (Gemini AI)</b> असिस्टेंट हूँ। आप मुझसे किसी भी प्रमाण पत्र के दस्तावेज, सरकारी योजना, Indane गैस बुकिंग या डिजिटल टूल के बारे में कोई भी सवाल पूछ सकते हैं:
-                        <div class="mt-3 flex flex-col gap-1.5">
-                            <button onclick="handleQuickAction('lpg')" class="text-left bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-fire-flame-simple text-orange-600"></i> Indane गैस बुकिंग व पेमेंट नियम
-                            </button>
-                            <button onclick="handleQuickAction('privacy')" class="text-left bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-shield-halved text-emerald-600"></i> डेटा सुरक्षा व विज्ञापन-मुक्त (No Ads)
-                            </button>
-                            <button onclick="handleQuickAction('pwa')" class="text-left bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-mobile-screen-button text-amber-600"></i> मोबाइल में ऐप इंस्टॉल कैसे करें?
-                            </button>
-                            <button onclick="handleQuickAction('aadhaar')" class="text-left bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-fingerprint text-blue-600"></i> आधार / पैन / सेवा सेतु स्टेटस लिंक
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="p-3 border-t border-slate-200 bg-white shadow-inner">
-                <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex gap-2">
-                    <input type="text" id="chat-input" placeholder="अपना सवाल यहाँ लिखें..." class="flex-1 border border-slate-300 rounded-full px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 bg-slate-50" required="" autocomplete="off">
-                    <button type="submit" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-900 to-blue-900 text-white flex items-center justify-center hover:scale-105 transition shrink-0 shadow-md">
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <button onclick="toggleChat()" id="chat-toggle-btn" class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-tr from-slate-900 via-blue-900 to-amber-500 hover:scale-110 text-white rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.5)] flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 bot-float ring-4 ring-white/90 group">
-            <i class="fa-solid fa-robot group-hover:rotate-12 transition-transform text-amber-300"></i>
-        </button>
+        <a id="mobile-call-btn" href="tel:6264531630" class="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow"><i class="fa-solid fa-phone"></i> कॉल करें</a>
+        <a id="mobile-wa-btn" href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <button type="button" onclick="if(typeof openChatWindow==='function') openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow"><i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Rupesh AI</button>
     </div>
 
     <!-- Toast Notification -->
@@ -688,32 +486,24 @@
         <span id="custom-toast-msg"></span>
     </div>
 
-    <!-- Unified A4 Scan Cropper + AI Passport Photo & Signature Studio Logic -->
     <script>
-        let rawUploadedScanImg = null; // Unrotated original uploaded image
-        let sourceScanImg = null; // Active image (after 90° + fine angle rotation)
-        let baseRotateDeg = 0; // 0, 90, 180, 270
-        let fineTiltDeg = 0; // -45 to +45 degrees
-        let cropZoomPercent = 100; // 100% to 350%
-        let cropBox = { x: 40, y: 40, w: 180, h: 220 }; // In canvas base (100%) coordinates
+        let rawUploadedScanImg = null, sourceScanImg = null;
+        let baseRotateDeg = 0, fineTiltDeg = 0, cropZoomPercent = 100;
+        let cropBox = { x: 40, y: 40, w: 180, h: 220 };
         let dragState = { active: false, mode: null, startX: 0, startY: 0, origBox: null };
 
-        let uploadedPhotoBase64 = null;
-        let uploadedPhotoMime = 'image/jpeg';
-        let selectedBgHex = '#2563eb';
-        let selectedBgName = 'Royal Blue';
-        let finalSinglePassportDataUrl = null;
+        let uploadedPhotoBase64 = null, uploadedPhotoMime = 'image/jpeg';
+        let selectedBgHex = '#2563eb', finalSinglePassportDataUrl = null;
         let multiCustomerBatch = [];
+        let uploadedSignBase64 = null, uploadedSignMime = 'image/jpeg';
+        let cachedSegmenter = null;
 
-        let uploadedSignBase64 = null;
-        let uploadedSignMime = 'image/jpeg';
+        function getTodayDopString() {
+            const d = new Date();
+            return `DOP: ${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+        }
 
-        // Helper: Show Toast
         function notifyUser(msg) {
-            if (typeof showToast === 'function') {
-                showToast(msg);
-                return;
-            }
             const toast = document.getElementById('custom-toast');
             const msgEl = document.getElementById('custom-toast-msg');
             if (toast && msgEl) {
@@ -721,25 +511,17 @@
                 toast.classList.remove('hidden');
                 toast.classList.add('flex');
                 clearTimeout(window._toastTimer);
-                window._toastTimer = setTimeout(() => {
-                    toast.classList.add('hidden');
-                    toast.classList.remove('flex');
-                }, 3500);
+                window._toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 3500);
             }
         }
 
-        // =========================================================================
-        // 1. UNIFIED A4 SCAN / PHOTO UPLOAD & INTERACTIVE CROPPER
-        // =========================================================================
         function handleUnifiedUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    // Cap max dimension to 2200px for crisp A4 scan quality & smooth performance
                     const maxDim = 2200;
                     if (img.width > maxDim || img.height > maxDim) {
                         const scale = maxDim / Math.max(img.width, img.height);
@@ -762,26 +544,20 @@
         function initCropperWithImage(img) {
             rawUploadedScanImg = img;
             sourceScanImg = img;
-            baseRotateDeg = 0;
-            fineTiltDeg = 0;
-            cropZoomPercent = 100;
-
-            const zoomSlider = document.getElementById('crop-zoom-slider');
-            const tiltSlider = document.getElementById('crop-tilt-slider');
-            if (zoomSlider) zoomSlider.value = 100;
-            if (tiltSlider) tiltSlider.value = 0;
+            baseRotateDeg = 0; fineTiltDeg = 0; cropZoomPercent = 100;
+            document.getElementById('crop-zoom-slider').value = 100;
+            document.getElementById('crop-tilt-slider').value = 0;
             document.getElementById('crop-zoom-label').textContent = '100%';
             document.getElementById('crop-tilt-label').textContent = '0°';
 
             document.getElementById('unified-dropzone').classList.add('hidden');
             const ws = document.getElementById('cropper-workspace');
-            ws.classList.remove('hidden');
-            ws.classList.add('grid');
+            ws.classList.remove('hidden'); ws.classList.add('grid');
             document.getElementById('btn-rotate-scan').classList.remove('hidden');
             document.getElementById('btn-reset-view').classList.remove('hidden');
 
             setupCropCanvas();
-            notifyUser('फाइल लोड हो गई! ज़रूरत हो तो नीचे से ज़ूम या तिरछा सीधा करें, फिर फोटो और सिग्नेचर क्रॉप करें।');
+            notifyUser('फाइल लोड हो गई! बॉक्स सेट करके फोटो और सिग्नेचर क्रॉप करें।');
         }
 
         function rebuildTransformedSourceImage(preserveBox = true) {
@@ -789,74 +565,32 @@
             const totalDeg = (baseRotateDeg + fineTiltDeg) % 360;
             if (totalDeg === 0) {
                 sourceScanImg = rawUploadedScanImg;
-                if (!preserveBox) setupCropCanvas();
-                else applyZoomAndRedraw();
+                if (!preserveBox) setupCropCanvas(); else applyZoomAndRedraw();
                 return;
             }
-
             const rad = (totalDeg * Math.PI) / 180;
-            const absCos = Math.abs(Math.cos(rad));
-            const absSin = Math.abs(Math.sin(rad));
-            const w = rawUploadedScanImg.width;
-            const h = rawUploadedScanImg.height;
-            const newW = Math.round(w * absCos + h * absSin);
-            const newH = Math.round(w * absSin + h * absCos);
-
+            const w = rawUploadedScanImg.width, h = rawUploadedScanImg.height;
+            const newW = Math.round(w * Math.abs(Math.cos(rad)) + h * Math.abs(Math.sin(rad)));
+            const newH = Math.round(w * Math.abs(Math.sin(rad)) + h * Math.abs(Math.cos(rad)));
             const c = document.createElement('canvas');
-            c.width = newW;
-            c.height = newH;
+            c.width = newW; c.height = newH;
             const ctx = c.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, newW, newH);
-            ctx.translate(newW / 2, newH / 2);
-            ctx.rotate(rad);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, newW, newH);
+            ctx.translate(newW / 2, newH / 2); ctx.rotate(rad);
             ctx.drawImage(rawUploadedScanImg, -w / 2, -h / 2);
-
             const transformed = new Image();
-            transformed.onload = () => {
-                sourceScanImg = transformed;
-                if (!preserveBox) setupCropCanvas();
-                else applyZoomAndRedraw();
-            };
+            transformed.onload = () => { sourceScanImg = transformed; if (!preserveBox) setupCropCanvas(); else applyZoomAndRedraw(); };
             transformed.src = c.toDataURL('image/jpeg', 0.95);
         }
 
-        function rotateSourceImage() {
-            if (!rawUploadedScanImg) return;
-            baseRotateDeg = (baseRotateDeg + 90) % 360;
-            rebuildTransformedSourceImage(false);
-            notifyUser('इमेज 90° घुमा दी गई है।');
-        }
-
-        function setCropTilt(degVal) {
-            fineTiltDeg = parseFloat(degVal) || 0;
-            document.getElementById('crop-tilt-label').textContent = fineTiltDeg + '°';
-            rebuildTransformedSourceImage(true);
-        }
-
-        function adjustCropTilt(delta) {
-            const next = Math.max(-45, Math.min(45, Math.round((fineTiltDeg + delta) * 10) / 10));
-            document.getElementById('crop-tilt-slider').value = next;
-            setCropTilt(next);
-        }
-
-        function setCropZoom(zoomVal) {
-            cropZoomPercent = parseInt(zoomVal, 10) || 100;
-            document.getElementById('crop-zoom-label').textContent = cropZoomPercent + '%';
-            applyZoomAndRedraw();
-        }
-
-        function adjustCropZoom(delta) {
-            const next = Math.max(100, Math.min(350, cropZoomPercent + delta));
-            document.getElementById('crop-zoom-slider').value = next;
-            setCropZoom(next);
-        }
-
+        function rotateSourceImage() { if (!rawUploadedScanImg) return; baseRotateDeg = (baseRotateDeg + 90) % 360; rebuildTransformedSourceImage(false); notifyUser('इमेज 90° घुमा दी गई है।'); }
+        function setCropTilt(degVal) { fineTiltDeg = parseFloat(degVal) || 0; document.getElementById('crop-tilt-label').textContent = fineTiltDeg + '°'; rebuildTransformedSourceImage(true); }
+        function adjustCropTilt(delta) { const next = Math.max(-45, Math.min(45, Math.round((fineTiltDeg + delta) * 10) / 10)); document.getElementById('crop-tilt-slider').value = next; setCropTilt(next); }
+        function setCropZoom(zoomVal) { cropZoomPercent = parseInt(zoomVal, 10) || 100; document.getElementById('crop-zoom-label').textContent = cropZoomPercent + '%'; applyZoomAndRedraw(); }
+        function adjustCropZoom(delta) { const next = Math.max(100, Math.min(350, cropZoomPercent + delta)); document.getElementById('crop-zoom-slider').value = next; setCropZoom(next); }
         function resetZoomAndTilt() {
             if (!rawUploadedScanImg) return;
-            baseRotateDeg = 0;
-            fineTiltDeg = 0;
-            cropZoomPercent = 100;
+            baseRotateDeg = 0; fineTiltDeg = 0; cropZoomPercent = 100;
             document.getElementById('crop-zoom-slider').value = 100;
             document.getElementById('crop-tilt-slider').value = 0;
             document.getElementById('crop-zoom-label').textContent = '100%';
@@ -868,155 +602,103 @@
         function applyZoomAndRedraw() {
             const canvas = document.getElementById('a4-crop-canvas');
             if (!canvas || !sourceScanImg) return;
-            const maxDisplayW = 640;
-            const maxDisplayH = 470;
-            const baseScale = Math.min(maxDisplayW / sourceScanImg.width, maxDisplayH / sourceScanImg.height, 1);
+            const baseScale = Math.min(640 / sourceScanImg.width, 470 / sourceScanImg.height, 1);
             const zoomFactor = cropZoomPercent / 100;
-            const dispW = Math.round(sourceScanImg.width * baseScale * zoomFactor);
-            const dispH = Math.round(sourceScanImg.height * baseScale * zoomFactor);
-
-            canvas.style.width = dispW + 'px';
-            canvas.style.height = dispH + 'px';
+            canvas.style.width = Math.round(sourceScanImg.width * baseScale * zoomFactor) + 'px';
+            canvas.style.height = Math.round(sourceScanImg.height * baseScale * zoomFactor) + 'px';
             drawCropCanvas();
         }
 
         function setupCropCanvas() {
             const canvas = document.getElementById('a4-crop-canvas');
             if (!canvas || !sourceScanImg) return;
-
-            const maxDisplayW = 640;
-            const maxDisplayH = 470;
-            const baseScale = Math.min(maxDisplayW / sourceScanImg.width, maxDisplayH / sourceScanImg.height, 1);
-            const baseW = Math.round(sourceScanImg.width * baseScale);
-            const baseH = Math.round(sourceScanImg.height * baseScale);
-
-            canvas.width = baseW;
-            canvas.height = baseH;
-            const zoomFactor = cropZoomPercent / 100;
-            canvas.style.width = Math.round(baseW * zoomFactor) + 'px';
-            canvas.style.height = Math.round(baseH * zoomFactor) + 'px';
-
-            // Default initial crop box centered
+            const baseScale = Math.min(640 / sourceScanImg.width, 470 / sourceScanImg.height, 1);
+            canvas.width = Math.round(sourceScanImg.width * baseScale);
+            canvas.height = Math.round(sourceScanImg.height * baseScale);
+            applyZoomAndRedraw();
             const bw = Math.min(Math.round(canvas.width * 0.38), 180);
             const bh = Math.min(Math.round(bw * 1.28), Math.round(canvas.height * 0.6));
-            cropBox = {
-                x: Math.round((canvas.width - bw) / 2),
-                y: Math.round((canvas.height - bh) / 2),
-                w: bw,
-                h: bh
-            };
+            cropBox = { x: Math.round((canvas.width - bw) / 2), y: Math.round((canvas.height - bh) / 2), w: bw, h: bh };
             drawCropCanvas();
         }
 
         function setQuickAspectBox(type) {
             const canvas = document.getElementById('a4-crop-canvas');
             if (!canvas || !sourceScanImg) return;
-            if (type === 'photo') {
-                const bw = Math.min(Math.round(canvas.width * 0.35), 170);
-                const bh = Math.min(Math.round(bw * 1.285), Math.round(canvas.height * 0.7));
-                cropBox = {
-                    x: Math.round((canvas.width - bw) / 2),
-                    y: Math.round((canvas.height - bh) / 2),
-                    w: bw,
-                    h: bh
-                };
-            } else {
-                const bw = Math.min(Math.round(canvas.width * 0.48), 240);
-                const bh = Math.min(Math.round(bw * 0.38), Math.round(canvas.height * 0.35));
-                cropBox = {
-                    x: Math.round((canvas.width - bw) / 2),
-                    y: Math.round((canvas.height - bh) / 2),
-                    w: bw,
-                    h: bh
-                };
-            }
+            const bw = type === 'photo' ? Math.min(Math.round(canvas.width * 0.35), 170) : Math.min(Math.round(canvas.width * 0.48), 240);
+            const bh = type === 'photo' ? Math.min(Math.round(bw * 1.285), Math.round(canvas.height * 0.7)) : Math.min(Math.round(bw * 0.38), Math.round(canvas.height * 0.35));
+            cropBox = { x: Math.round((canvas.width - bw) / 2), y: Math.round((canvas.height - bh) / 2), w: bw, h: bh };
             drawCropCanvas();
         }
 
+        // Fixed: Renders dark outer mask using 4 fillRect() calls so crop frame stands out clearly on white scans
         function drawCropCanvas() {
             const canvas = document.getElementById('a4-crop-canvas');
             if (!canvas || !sourceScanImg) return;
             const ctx = canvas.getContext('2d');
-
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(sourceScanImg, 0, 0, canvas.width, canvas.height);
 
-            // Darken outside area
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-            // Crop frame border (scales inversely with zoom so it stays crisp and thin)
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.52)';
+            ctx.fillRect(0, 0, canvas.width, cropBox.y);
+            ctx.fillRect(0, cropBox.y + cropBox.h, canvas.width, canvas.height - (cropBox.y + cropBox.h));
+            ctx.fillRect(0, cropBox.y, cropBox.x, cropBox.h);
+            ctx.fillRect(cropBox.x + cropBox.w, cropBox.y, canvas.width - (cropBox.x + cropBox.w), cropBox.h);
+
             const zoomFactor = cropZoomPercent / 100;
             ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = Math.max(0.6, 1.4 / zoomFactor);
+            ctx.lineWidth = Math.max(0.8, 1.6 / zoomFactor);
             ctx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
 
-            // Rule of thirds guide lines
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.lineWidth = Math.max(0.4, 0.8 / zoomFactor);
             ctx.beginPath();
-            ctx.moveTo(cropBox.x + cropBox.w / 3, cropBox.y);
-            ctx.lineTo(cropBox.x + cropBox.w / 3, cropBox.y + cropBox.h);
-            ctx.moveTo(cropBox.x + (cropBox.w * 2) / 3, cropBox.y);
-            ctx.lineTo(cropBox.x + (cropBox.w * 2) / 3, cropBox.y + cropBox.h);
-            ctx.moveTo(cropBox.x, cropBox.y + cropBox.h / 3);
-            ctx.lineTo(cropBox.x + cropBox.w, cropBox.y + cropBox.h / 3);
-            ctx.moveTo(cropBox.x, cropBox.y + (cropBox.h * 2) / 3);
-            ctx.lineTo(cropBox.x + cropBox.w, cropBox.y + (cropBox.h * 2) / 3);
+            ctx.moveTo(cropBox.x + cropBox.w / 3, cropBox.y); ctx.lineTo(cropBox.x + cropBox.w / 3, cropBox.y + cropBox.h);
+            ctx.moveTo(cropBox.x + (cropBox.w * 2) / 3, cropBox.y); ctx.lineTo(cropBox.x + (cropBox.w * 2) / 3, cropBox.y + cropBox.h);
+            ctx.moveTo(cropBox.x, cropBox.y + cropBox.h / 3); ctx.lineTo(cropBox.x + cropBox.w, cropBox.y + cropBox.h / 3);
+            ctx.moveTo(cropBox.x, cropBox.y + (cropBox.h * 2) / 3); ctx.lineTo(cropBox.x + cropBox.w, cropBox.y + (cropBox.h * 2) / 3);
             ctx.stroke();
 
-            // Sleek, tiny corner & edge handles (scaled down on zoom so photo/sign edges stay 100% visible)
             const handles = getCropHandles();
-            const handleRadius = Math.max(1.8, 4 / zoomFactor);
-            ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+            const handleRadius = Math.max(2.2, 4.2 / zoomFactor);
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.95)';
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = Math.max(0.5, 1 / zoomFactor);
             Object.entries(handles).forEach(([key, pt]) => {
-                // Hide middle handles when crop box is very small so they never crowd the image
                 const isMid = key === 'tm' || key === 'bm' || key === 'ml' || key === 'mr';
                 if (isMid && (cropBox.w < 45 || cropBox.h < 45)) return;
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, handleRadius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, handleRadius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             });
         }
 
         function getCropHandles() {
             return {
-                tl: { x: cropBox.x, y: cropBox.y },
-                tm: { x: cropBox.x + cropBox.w / 2, y: cropBox.y },
-                tr: { x: cropBox.x + cropBox.w, y: cropBox.y },
-                mr: { x: cropBox.x + cropBox.w, y: cropBox.y + cropBox.h / 2 },
-                br: { x: cropBox.x + cropBox.w, y: cropBox.y + cropBox.h },
-                bm: { x: cropBox.x + cropBox.w / 2, y: cropBox.y + cropBox.h },
-                bl: { x: cropBox.x, y: cropBox.y + cropBox.h },
-                ml: { x: cropBox.x, y: cropBox.y + cropBox.h / 2 }
+                tl: { x: cropBox.x, y: cropBox.y }, tm: { x: cropBox.x + cropBox.w / 2, y: cropBox.y },
+                tr: { x: cropBox.x + cropBox.w, y: cropBox.y }, mr: { x: cropBox.x + cropBox.w, y: cropBox.y + cropBox.h / 2 },
+                br: { x: cropBox.x + cropBox.w, y: cropBox.y + cropBox.h }, bm: { x: cropBox.x + cropBox.w / 2, y: cropBox.y + cropBox.h },
+                bl: { x: cropBox.x, y: cropBox.y + cropBox.h }, ml: { x: cropBox.x, y: cropBox.y + cropBox.h / 2 }
             };
         }
 
         function getCanvasPointerPos(e) {
             const canvas = document.getElementById('a4-crop-canvas');
             const rect = canvas.getBoundingClientRect();
-            const clientX = (e.touches && e.touches.length) ? e.touches[0].clientX : e.clientX;
-            const clientY = (e.touches && e.touches.length) ? e.touches[0].clientY : e.clientY;
-            const x = ((clientX - rect.left) / rect.width) * canvas.width;
-            const y = ((clientY - rect.top) / rect.height) * canvas.height;
+            const clientX = e.touches?.length ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches?.length ? e.touches[0].clientY : e.clientY;
             return {
-                x: Math.max(0, Math.min(canvas.width, x)),
-                y: Math.max(0, Math.min(canvas.height, y))
+                x: Math.max(0, Math.min(canvas.width, ((clientX - rect.left) / rect.width) * canvas.width)),
+                y: Math.max(0, Math.min(canvas.height, ((clientY - rect.top) / rect.height) * canvas.height))
             };
         }
 
+        // Fixed: Zoom-aware hit radius
         function hitTestCropHandle(pos) {
             const handles = getCropHandles();
-            const hitRadius = 15;
-            let bestKey = null;
-            let bestDist = Infinity;
+            const hitRadius = Math.max(6, 15 / (cropZoomPercent / 100));
+            let bestKey = null, bestDist = Infinity;
             for (const [key, pt] of Object.entries(handles)) {
                 const dist = Math.hypot(pos.x - pt.x, pos.y - pt.y);
-                if (dist <= hitRadius && dist < bestDist) {
-                    bestDist = dist;
-                    bestKey = key;
-                }
+                if (dist <= hitRadius && dist < bestDist) { bestDist = dist; bestKey = key; }
             }
             return bestKey;
         }
@@ -1025,193 +707,110 @@
             const canvas = document.getElementById('a4-crop-canvas');
             if (!canvas) return;
             const handle = hitTestCropHandle(pos);
-            const cursorMap = {
-                tl: 'nwse-resize', br: 'nwse-resize',
-                tr: 'nesw-resize', bl: 'nesw-resize',
-                tm: 'ns-resize', bm: 'ns-resize',
-                ml: 'ew-resize', mr: 'ew-resize'
-            };
-            if (handle) {
-                canvas.style.cursor = cursorMap[handle];
-            } else if (
-                pos.x >= cropBox.x && pos.x <= cropBox.x + cropBox.w &&
-                pos.y >= cropBox.y && pos.y <= cropBox.y + cropBox.h
-            ) {
-                canvas.style.cursor = 'move';
-            } else {
-                canvas.style.cursor = 'crosshair';
-            }
+            const cursorMap = { tl:'nwse-resize', br:'nwse-resize', tr:'nesw-resize', bl:'nesw-resize', tm:'ns-resize', bm:'ns-resize', ml:'ew-resize', mr:'ew-resize' };
+            if (handle) canvas.style.cursor = cursorMap[handle];
+            else if (pos.x >= cropBox.x && pos.x <= cropBox.x + cropBox.w && pos.y >= cropBox.y && pos.y <= cropBox.y + cropBox.h) canvas.style.cursor = 'move';
+            else canvas.style.cursor = 'crosshair';
         }
 
         function onCropPointerDown(e) {
-            if (!sourceScanImg) return;
-            if (e.button !== undefined && e.button !== 0) return; // Left click only
+            if (!sourceScanImg || (e.button !== undefined && e.button !== 0)) return;
             const pos = getCanvasPointerPos(e);
             const handle = hitTestCropHandle(pos);
-
-            if (handle) {
-                dragState = { active: true, mode: handle, startX: pos.x, startY: pos.y, origBox: { ...cropBox } };
-                e.preventDefault();
-                return;
-            }
-
-            if (
-                pos.x >= cropBox.x && pos.x <= cropBox.x + cropBox.w &&
-                pos.y >= cropBox.y && pos.y <= cropBox.y + cropBox.h
-            ) {
+            if (handle) { dragState = { active: true, mode: handle, startX: pos.x, startY: pos.y, origBox: { ...cropBox } }; e.preventDefault(); return; }
+            if (pos.x >= cropBox.x && pos.x <= cropBox.x + cropBox.w && pos.y >= cropBox.y && pos.y <= cropBox.y + cropBox.h) {
                 dragState = { active: true, mode: 'move', startX: pos.x, startY: pos.y, origBox: { ...cropBox } };
-                e.preventDefault();
             } else {
-                dragState = {
-                    active: true,
-                    mode: 'new',
-                    startX: pos.x,
-                    startY: pos.y,
-                    origBox: { x: pos.x, y: pos.y, w: 12, h: 12 }
-                };
+                dragState = { active: true, mode: 'new', startX: pos.x, startY: pos.y, origBox: { x: pos.x, y: pos.y, w: 12, h: 12 } };
                 cropBox = { x: pos.x, y: pos.y, w: 12, h: 12 };
                 drawCropCanvas();
-                e.preventDefault();
             }
+            e.preventDefault();
         }
 
         function onCropPointerMove(e) {
             if (!sourceScanImg) return;
             const canvas = document.getElementById('a4-crop-canvas');
             const pos = getCanvasPointerPos(e);
-
-            if (!dragState.active) {
-                if (e.target === canvas) updateCropCursor(pos);
-                return;
-            }
-
-            const dx = pos.x - dragState.startX;
-            const dy = pos.y - dragState.startY;
-            const orig = dragState.origBox;
-            const minSize = 20;
-            const m = dragState.mode;
-
+            if (!dragState.active) { if (e.target === canvas) updateCropCursor(pos); return; }
+            const dx = pos.x - dragState.startX, dy = pos.y - dragState.startY, orig = dragState.origBox, minSize = 20, m = dragState.mode;
             if (m === 'move') {
                 cropBox.x = Math.max(0, Math.min(orig.x + dx, canvas.width - orig.w));
                 cropBox.y = Math.max(0, Math.min(orig.y + dy, canvas.height - orig.h));
             } else if (m === 'new') {
                 cropBox.x = Math.min(dragState.startX, pos.x);
                 cropBox.y = Math.min(dragState.startY, pos.y);
-                cropBox.w = Math.max(minSize, Math.abs(pos.x - dragState.startX));
-                cropBox.h = Math.max(minSize, Math.abs(pos.y - dragState.startY));
-                if (cropBox.x + cropBox.w > canvas.width) cropBox.w = canvas.width - cropBox.x;
-                if (cropBox.y + cropBox.h > canvas.height) cropBox.h = canvas.height - cropBox.y;
+                cropBox.w = Math.min(canvas.width - cropBox.x, Math.max(minSize, Math.abs(pos.x - dragState.startX)));
+                cropBox.h = Math.min(canvas.height - cropBox.y, Math.max(minSize, Math.abs(pos.y - dragState.startY)));
             } else {
-                // Edge & Corner resizing
-                if (m.includes('r')) {
-                    cropBox.w = Math.max(minSize, Math.min(orig.w + dx, canvas.width - orig.x));
-                }
-                if (m.includes('l')) {
-                    const newX = Math.max(0, Math.min(orig.x + dx, orig.x + orig.w - minSize));
-                    cropBox.w = (orig.x + orig.w) - newX;
-                    cropBox.x = newX;
-                }
-                if (m.includes('b')) {
-                    cropBox.h = Math.max(minSize, Math.min(orig.h + dy, canvas.height - orig.y));
-                }
-                if (m.includes('t')) {
-                    const newY = Math.max(0, Math.min(orig.y + dy, orig.y + orig.h - minSize));
-                    cropBox.h = (orig.y + orig.h) - newY;
-                    cropBox.y = newY;
-                }
+                if (m.includes('r')) cropBox.w = Math.max(minSize, Math.min(orig.w + dx, canvas.width - orig.x));
+                if (m.includes('l')) { const nx = Math.max(0, Math.min(orig.x + dx, orig.x + orig.w - minSize)); cropBox.w = (orig.x + orig.w) - nx; cropBox.x = nx; }
+                if (m.includes('b')) cropBox.h = Math.max(minSize, Math.min(orig.h + dy, canvas.height - orig.y));
+                if (m.includes('t')) { const ny = Math.max(0, Math.min(orig.y + dy, orig.y + orig.h - minSize)); cropBox.h = (orig.y + orig.h) - ny; cropBox.y = ny; }
             }
-
             drawCropCanvas();
             e.preventDefault();
         }
 
-        function onCropPointerUp() {
-            dragState.active = false;
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
+            const dopInput = document.getElementById('photo-dop-text');
+            if (dopInput) dopInput.placeholder = `तारीख (उदा: ${getTodayDopString()})`;
             const canvas = document.getElementById('a4-crop-canvas');
             if (canvas) {
                 canvas.addEventListener('mousedown', onCropPointerDown);
                 window.addEventListener('mousemove', onCropPointerMove);
-                window.addEventListener('mouseup', onCropPointerUp);
-
+                window.addEventListener('mouseup', () => { dragState.active = false; });
                 canvas.addEventListener('touchstart', onCropPointerDown, { passive: false });
                 window.addEventListener('touchmove', onCropPointerMove, { passive: false });
-                window.addEventListener('touchend', onCropPointerUp);
+                window.addEventListener('touchend', () => { dragState.active = false; });
             }
         });
 
-        // Extract high-resolution cropped region from original sourceScanImg
         function extractHighResCropDataUrl() {
             const canvas = document.getElementById('a4-crop-canvas');
-            const scaleX = sourceScanImg.width / canvas.width;
-            const scaleY = sourceScanImg.height / canvas.height;
-
-            const sx = Math.round(cropBox.x * scaleX);
-            const sy = Math.round(cropBox.y * scaleY);
-            const sw = Math.max(20, Math.round(cropBox.w * scaleX));
-            const sh = Math.max(20, Math.round(cropBox.h * scaleY));
-
+            const sx = Math.round(cropBox.x * (sourceScanImg.width / canvas.width));
+            const sy = Math.round(cropBox.y * (sourceScanImg.height / canvas.height));
+            const sw = Math.max(20, Math.round(cropBox.w * (sourceScanImg.width / canvas.width)));
+            const sh = Math.max(20, Math.round(cropBox.h * (sourceScanImg.height / canvas.height)));
             const out = document.createElement('canvas');
-            out.width = sw;
-            out.height = sh;
+            out.width = sw; out.height = sh;
             out.getContext('2d').drawImage(sourceScanImg, sx, sy, sw, sh, 0, 0, sw, sh);
             return out.toDataURL('image/jpeg', 0.95);
         }
 
         function captureCropAsPhoto() {
-            if (!sourceScanImg) {
-                notifyUser('पहले A4 स्कैन या फोटो अपलोड करें!');
-                return;
-            }
+            if (!sourceScanImg) { notifyUser('पहले A4 स्कैन या फोटो अपलोड करें!'); return; }
             const croppedUrl = extractHighResCropDataUrl();
             uploadedPhotoBase64 = croppedUrl.split(',')[1];
-            uploadedPhotoMime = 'image/jpeg';
-
             document.getElementById('cropped-photo-empty').classList.add('hidden');
             const prev = document.getElementById('cropped-photo-preview');
-            prev.src = croppedUrl;
-            prev.classList.remove('hidden');
+            prev.src = croppedUrl; prev.classList.remove('hidden');
             document.getElementById('clear-cropped-photo').classList.remove('hidden');
-
-            // Automatically switch crop box to signature aspect ratio for fast workflow
             setQuickAspectBox('sign');
-            notifyUser('1️⃣ पासपोर्ट फोटो क्रॉप हो गई! अब सिग्नेचर पर बॉक्स रखकर "2️⃣ सिग्नेचर क्रॉप करें" दबाएं।');
+            notifyUser('1️⃣ पासपोर्ट फोटो क्रॉप हो गई! अब सिग्नेचर क्रॉप करें या सीधे प्रोसेस करें।');
         }
 
         function captureCropAsSign() {
-            if (!sourceScanImg) {
-                notifyUser('पहले A4 स्कैन या फोटो अपलोड करें!');
-                return;
-            }
+            if (!sourceScanImg) { notifyUser('पहले A4 स्कैन या फोटो अपलोड करें!'); return; }
             const croppedUrl = extractHighResCropDataUrl();
             uploadedSignBase64 = croppedUrl.split(',')[1];
-            uploadedSignMime = 'image/jpeg';
-
             document.getElementById('cropped-sign-empty').classList.add('hidden');
             const prev = document.getElementById('cropped-sign-preview');
-            prev.src = croppedUrl;
-            prev.classList.remove('hidden');
+            prev.src = croppedUrl; prev.classList.remove('hidden');
             document.getElementById('clear-cropped-sign').classList.remove('hidden');
-
-            notifyUser('2️⃣ सिग्नेचर भी क्रॉप हो गया! अब नीचे "AI से फोटो और सिग्नेचर दोनों एक साथ बनाएं" दबाएं।');
+            notifyUser('2️⃣ सिग्नेचर क्रॉप हो गया! अब नीचे AI बटन दबाएं।');
         }
 
         function useFullImageAsPhoto() {
             if (!sourceScanImg) return;
             const c = document.createElement('canvas');
-            c.width = sourceScanImg.width;
-            c.height = sourceScanImg.height;
+            c.width = sourceScanImg.width; c.height = sourceScanImg.height;
             c.getContext('2d').drawImage(sourceScanImg, 0, 0);
             const fullUrl = c.toDataURL('image/jpeg', 0.95);
             uploadedPhotoBase64 = fullUrl.split(',')[1];
-            uploadedPhotoMime = 'image/jpeg';
-
             document.getElementById('cropped-photo-empty').classList.add('hidden');
             const prev = document.getElementById('cropped-photo-preview');
-            prev.src = fullUrl;
-            prev.classList.remove('hidden');
+            prev.src = fullUrl; prev.classList.remove('hidden');
             document.getElementById('clear-cropped-photo').classList.remove('hidden');
             notifyUser('पूरी फोटो पासपोर्ट के लिए चुन ली गई है।');
         }
@@ -1230,209 +829,136 @@
             }
         }
 
-        // =========================================================================
-        // 2. AI STUDIO SETTINGS & MASTER ONE-CLICK PROCESSOR
-        // =========================================================================
         function selectBgColor(hex, name, btnEl) {
             selectedBgHex = hex;
-            selectedBgName = name;
-            document.querySelectorAll('.bg-opt-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-offset-2', 'ring-blue-600');
-            });
+            document.querySelectorAll('.bg-opt-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-blue-600'));
             btnEl.classList.add('ring-2', 'ring-offset-2', 'ring-blue-600');
         }
 
         function toggleNameDateFields() {
             const checked = document.getElementById('enable-name-date').checked;
             const fields = document.getElementById('name-date-fields');
-            if (checked) {
-                fields.classList.remove('hidden');
-                fields.classList.add('grid');
-            } else {
-                fields.classList.add('hidden');
-                fields.classList.remove('grid');
-            }
+            fields.classList.toggle('hidden', !checked);
+            fields.classList.toggle('grid', checked);
         }
 
         async function processBothPhotoAndSign() {
             if (!uploadedPhotoBase64 && !uploadedSignBase64) {
-                notifyUser('कृपया पहले A4 स्कैन से कम से कम फोटो या सिग्नेचर क्रॉप करें!');
+                notifyUser('कृपया पहले कम से कम फोटो या सिग्नेचर क्रॉप करें!');
                 return;
             }
-
             const loader = document.getElementById('master-ai-loader');
             const btn = document.getElementById('btn-process-both');
-            loader.classList.remove('hidden');
-            btn.disabled = true;
-            btn.classList.add('opacity-60');
-
+            loader.classList.remove('hidden'); btn.disabled = true; btn.classList.add('opacity-60');
             try {
-                // Process Photo if cropped
                 if (uploadedPhotoBase64) {
-                    const enhanceMode = document.getElementById('ai-enhance-mode').value;
-                    const studioPhotoUrl = await runFreeAiStudioEngine(uploadedPhotoBase64, uploadedPhotoMime, selectedBgHex, enhanceMode);
+                    const studioPhotoUrl = await runFreeAiStudioEngine(uploadedPhotoBase64, uploadedPhotoMime, selectedBgHex, document.getElementById('ai-enhance-mode').value);
                     await finalizeSinglePassportCanvas(studioPhotoUrl);
                 }
-
-                // Process Signature if cropped
-                if (uploadedSignBase64) {
-                    await runSignatureProcessor();
-                }
-
-                if (uploadedPhotoBase64 && uploadedSignBase64) {
-                    notifyUser('🎉 शानदार! पासपोर्ट फोटो और डिजिटल सिग्नेचर दोनों एक साथ तैयार हो गए हैं!');
-                } else if (uploadedPhotoBase64) {
-                    notifyUser('✨ AI पासपोर्ट फोटो तैयार हो गई है!');
-                } else {
-                    notifyUser('✨ डिजिटल सिग्नेचर तैयार हो गया है!');
-                }
+                if (uploadedSignBase64) await runSignatureProcessor();
+                notifyUser(uploadedPhotoBase64 && uploadedSignBase64 ? '🎉 पासपोर्ट फोटो और सिग्नेचर दोनों तैयार हैं!' : '✨ प्रोसेसिंग पूरी हो गई!');
             } catch (err) {
                 notifyUser('प्रोसेसिंग में समस्या आई, कृपया पुनः प्रयास करें।');
             } finally {
-                loader.classList.add('hidden');
-                btn.disabled = false;
-                btn.classList.remove('opacity-60');
+                loader.classList.add('hidden'); btn.disabled = false; btn.classList.remove('opacity-60');
             }
         }
 
-        // 100% Free Client-Side AI Background Removal & Studio Enhancement (No Dress Overlay)
+        async function getCachedSelfieSegmenter() {
+            if (typeof SelfieSegmentation === 'undefined') return null;
+            if (!cachedSegmenter) {
+                cachedSegmenter = new SelfieSegmentation({
+                    locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+                });
+                cachedSegmenter.setOptions({ modelSelection: 1 });
+                if (typeof cachedSegmenter.initialize === 'function') await cachedSegmenter.initialize();
+            }
+            return cachedSegmenter;
+        }
+
         async function runFreeAiStudioEngine(base64Data, mimeType, bgHex, enhanceMode = 'studio-glow') {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.crossOrigin = 'anonymous';
                 img.onload = async function() {
-                    const w = img.width;
-                    const h = img.height;
+                    const w = img.width, h = img.height;
                     const outCanvas = document.createElement('canvas');
-                    outCanvas.width = w;
-                    outCanvas.height = h;
+                    outCanvas.width = w; outCanvas.height = h;
                     const outCtx = outCanvas.getContext('2d');
 
                     const fgCanvas = document.createElement('canvas');
-                    fgCanvas.width = w;
-                    fgCanvas.height = h;
+                    fgCanvas.width = w; fgCanvas.height = h;
                     const fgCtx = fgCanvas.getContext('2d');
-                    const brightnessPercent = parseInt(document.getElementById('ai-brightness-slider')?.value, 10) || 115;
-                    const bFactor = brightnessPercent / 100;
+                    const bFactor = (parseInt(document.getElementById('ai-brightness-slider')?.value, 10) || 115) / 100;
 
                     if (enhanceMode === 'studio-glow') {
                         fgCtx.filter = `brightness(${(bFactor * 1.04).toFixed(2)}) contrast(1.06) saturate(1.05)`;
-                        fgCtx.drawImage(img, 0, 0, w, h);
-                        fgCtx.filter = 'none';
+                        fgCtx.drawImage(img, 0, 0, w, h); fgCtx.filter = 'none';
                         liftDarkShadowsGamma(fgCtx, w, h, bFactor);
-
                         const softCanvas = document.createElement('canvas');
-                        softCanvas.width = w;
-                        softCanvas.height = h;
+                        softCanvas.width = w; softCanvas.height = h;
                         const softCtx = softCanvas.getContext('2d');
                         softCtx.filter = 'blur(2.5px) brightness(1.10)';
                         softCtx.drawImage(fgCanvas, 0, 0);
-                        fgCtx.save();
-                        fgCtx.globalAlpha = 0.25;
-                        fgCtx.globalCompositeOperation = 'screen';
-                        fgCtx.drawImage(softCanvas, 0, 0);
-                        fgCtx.restore();
-
-                        const grad = fgCtx.createRadialGradient(w * 0.5, h * 0.38, w * 0.08, w * 0.5, h * 0.45, w * 0.65);
-                        grad.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
-                        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        fgCtx.fillStyle = grad;
-                        fgCtx.fillRect(0, 0, w, h);
+                        fgCtx.save(); fgCtx.globalAlpha = 0.25; fgCtx.globalCompositeOperation = 'screen';
+                        fgCtx.drawImage(softCanvas, 0, 0); fgCtx.restore();
                     } else if (enhanceMode === 'hd-sharp') {
                         fgCtx.filter = `brightness(${bFactor.toFixed(2)}) contrast(1.14) saturate(1.04)`;
-                        fgCtx.drawImage(img, 0, 0, w, h);
-                        fgCtx.filter = 'none';
+                        fgCtx.drawImage(img, 0, 0, w, h); fgCtx.filter = 'none';
                         liftDarkShadowsGamma(fgCtx, w, h, bFactor);
                         applyUnsharpMask(fgCtx, w, h, 0.45);
                     } else {
                         fgCtx.filter = `brightness(${bFactor.toFixed(2)})`;
-                        fgCtx.drawImage(img, 0, 0, w, h);
-                        fgCtx.filter = 'none';
+                        fgCtx.drawImage(img, 0, 0, w, h); fgCtx.filter = 'none';
                     }
 
                     if (!bgHex || bgHex === 'keep') {
                         outCtx.drawImage(fgCanvas, 0, 0);
-                        resolve(outCanvas.toDataURL('image/png'));
-                        return;
+                        resolve(outCanvas.toDataURL('image/png')); return;
                     }
 
-                    // Google MediaPipe SelfieSegmentation AI
-                    if (typeof SelfieSegmentation !== 'undefined') {
-                        try {
-                            const segmenter = new SelfieSegmentation({
-                                locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
-                            });
-                            segmenter.setOptions({ modelSelection: 1 });
-                            if (typeof segmenter.initialize === 'function') {
-                                await segmenter.initialize();
-                            }
-
+                    try {
+                        const segmenter = await getCachedSelfieSegmenter();
+                        if (segmenter) {
                             const segMask = await new Promise((segResolve, segReject) => {
                                 const timer = setTimeout(() => segReject(new Error('Timeout')), 12000);
-                                segmenter.onResults((results) => {
-                                    clearTimeout(timer);
-                                    segResolve(results.segmentationMask);
-                                });
+                                segmenter.onResults((results) => { clearTimeout(timer); segResolve(results.segmentationMask); });
                                 segmenter.send({ image: img }).catch(segReject);
                             });
-
                             if (segMask) {
-                                outCtx.fillStyle = bgHex;
-                                outCtx.fillRect(0, 0, w, h);
-
+                                outCtx.fillStyle = bgHex; outCtx.fillRect(0, 0, w, h);
                                 const smoothMask = document.createElement('canvas');
-                                smoothMask.width = w;
-                                smoothMask.height = h;
+                                smoothMask.width = w; smoothMask.height = h;
                                 const smCtx = smoothMask.getContext('2d');
-                                smCtx.filter = 'blur(1.6px)';
-                                smCtx.drawImage(segMask, 0, 0, w, h);
-                                smCtx.filter = 'none';
-
+                                smCtx.filter = 'blur(1.6px)'; smCtx.drawImage(segMask, 0, 0, w, h); smCtx.filter = 'none';
                                 const maskCanvas = document.createElement('canvas');
-                                maskCanvas.width = w;
-                                maskCanvas.height = h;
+                                maskCanvas.width = w; maskCanvas.height = h;
                                 const maskCtx = maskCanvas.getContext('2d');
                                 maskCtx.drawImage(fgCanvas, 0, 0, w, h);
                                 maskCtx.globalCompositeOperation = 'destination-in';
                                 maskCtx.drawImage(smoothMask, 0, 0, w, h);
-
                                 outCtx.drawImage(maskCanvas, 0, 0);
-                                resolve(outCanvas.toDataURL('image/png'));
-                                return;
+                                resolve(outCanvas.toDataURL('image/png')); return;
                             }
-                        } catch (e) {
-                            // Fall through to local flood-fill
                         }
-                    }
+                    } catch (e) {}
 
-                    // Local Edge Flood-Fill Background Replacement
-                    const imgData = fgCtx.getImageData(0, 0, w, h);
-                    const d = imgData.data;
-                    const bgR = (d[0] + d[(w - 1) * 4]) / 2;
-                    const bgG = (d[1] + d[(w - 1) * 4 + 1]) / 2;
-                    const bgB = (d[2] + d[(w - 1) * 4 + 2]) / 2;
-                    const targetR = parseInt(bgHex.slice(1, 3), 16);
-                    const targetG = parseInt(bgHex.slice(3, 5), 16);
-                    const targetB = parseInt(bgHex.slice(5, 7), 16);
-
-                    const visited = new Uint8Array(w * h);
-                    const queue = new Int32Array(w * h);
+                    // Local Edge Flood-Fill Fallback
+                    const imgData = fgCtx.getImageData(0, 0, w, h), d = imgData.data;
+                    const bgR = (d[0] + d[(w - 1) * 4]) / 2, bgG = (d[1] + d[(w - 1) * 4 + 1]) / 2, bgB = (d[2] + d[(w - 1) * 4 + 2]) / 2;
+                    const targetR = parseInt(bgHex.slice(1, 3), 16), targetG = parseInt(bgHex.slice(3, 5), 16), targetB = parseInt(bgHex.slice(5, 7), 16);
+                    const visited = new Uint8Array(w * h), queue = new Int32Array(w * h);
                     let head = 0, tail = 0;
                     const pushIfBg = (x, y) => {
                         if (x < 0 || x >= w || y < 0 || y >= h) return;
-                        const pos = y * w + x;
-                        if (visited[pos]) return;
+                        const pos = y * w + x; if (visited[pos]) return;
                         const idx = pos * 4;
-                        if (Math.hypot(d[idx] - bgR, d[idx + 1] - bgG, d[idx + 2] - bgB) < 68) {
-                            visited[pos] = 1;
-                            queue[tail++] = pos;
-                        }
+                        if (Math.hypot(d[idx] - bgR, d[idx + 1] - bgG, d[idx + 2] - bgB) < 68) { visited[pos] = 1; queue[tail++] = pos; }
                     };
                     for (let x = 0; x < w; x++) pushIfBg(x, 0);
                     for (let y = 0; y < Math.floor(h * 0.78); y++) { pushIfBg(0, y); pushIfBg(w - 1, y); }
                     while (head < tail) {
-                        const pos = queue[head++];
-                        const idx = pos * 4;
+                        const pos = queue[head++], idx = pos * 4;
                         d[idx] = targetR; d[idx + 1] = targetG; d[idx + 2] = targetB;
                         const x = pos % w, y = (pos - x) / w;
                         pushIfBg(x + 1, y); pushIfBg(x - 1, y); pushIfBg(x, y + 1); pushIfBg(x, y - 1);
@@ -1445,110 +971,71 @@
         }
 
         function liftDarkShadowsGamma(ctx, w, h, bFactor = 1.15) {
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const d = imgData.data;
+            const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data;
             const gamma = bFactor > 1 ? Math.max(0.62, 1 / (1 + (bFactor - 1) * 0.65)) : 1.0;
             const lut = new Uint8ClampedArray(256);
-            for (let i = 0; i < 256; i++) {
-                lut[i] = Math.min(255, Math.round(255 * Math.pow(i / 255, gamma)));
-            }
-            for (let i = 0; i < d.length; i += 4) {
-                d[i] = lut[d[i]];
-                d[i + 1] = lut[d[i + 1]];
-                d[i + 2] = lut[d[i + 2]];
-            }
+            for (let i = 0; i < 256; i++) lut[i] = Math.min(255, Math.round(255 * Math.pow(i / 255, gamma)));
+            for (let i = 0; i < d.length; i += 4) { d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]]; }
             ctx.putImageData(imgData, 0, 0);
         }
 
         function applyUnsharpMask(ctx, w, h, amount = 0.4) {
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const src = imgData.data;
-            const out = new Uint8ClampedArray(src);
-            const mix = amount;
+            const imgData = ctx.getImageData(0, 0, w, h), src = imgData.data, out = new Uint8ClampedArray(src);
             for (let y = 1; y < h - 1; y++) {
                 for (let x = 1; x < w - 1; x++) {
                     const idx = (y * w + x) * 4;
                     for (let c = 0; c < 3; c++) {
-                        const sharp = 5 * src[idx + c]
-                            - src[idx - 4 + c]
-                            - src[idx + 4 + c]
-                            - src[idx - w * 4 + c]
-                            - src[idx + w * 4 + c];
-                        out[idx + c] = src[idx + c] * (1 - mix) + sharp * mix;
+                        const sharp = 5 * src[idx + c] - src[idx - 4 + c] - src[idx + 4 + c] - src[idx - w * 4 + c] - src[idx + w * 4 + c];
+                        out[idx + c] = src[idx + c] * (1 - amount) + sharp * amount;
                     }
                 }
             }
-            imgData.data.set(out);
-            ctx.putImageData(imgData, 0, 0);
+            imgData.data.set(out); ctx.putImageData(imgData, 0, 0);
         }
 
         function finalizeSinglePassportCanvas(imageUrl) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = function() {
-                    const targetW = 413;
-                    const targetH = 531;
+                    const targetW = 413, targetH = 531;
                     const canvas = document.createElement('canvas');
-                    canvas.width = targetW;
-                    canvas.height = targetH;
+                    canvas.width = targetW; canvas.height = targetH;
                     const ctx = canvas.getContext('2d');
-
                     ctx.fillStyle = (selectedBgHex && selectedBgHex !== 'keep') ? selectedBgHex : '#ffffff';
                     ctx.fillRect(0, 0, targetW, targetH);
 
                     const addNameDate = document.getElementById('enable-name-date').checked;
                     const stripH = addNameDate ? 68 : 0;
                     const photoAreaH = targetH - stripH;
-
-                    const srcRatio = img.width / img.height;
-                    const dstRatio = targetW / photoAreaH;
+                    const srcRatio = img.width / img.height, dstRatio = targetW / photoAreaH;
                     let drawW, drawH, offsetX, offsetY;
-
                     if (srcRatio > dstRatio) {
-                        drawH = photoAreaH;
-                        drawW = img.width * (photoAreaH / img.height);
-                        offsetX = (targetW - drawW) / 2;
-                        offsetY = 0;
+                        drawH = photoAreaH; drawW = img.width * (photoAreaH / img.height);
+                        offsetX = (targetW - drawW) / 2; offsetY = 0;
                     } else {
-                        drawW = targetW;
-                        drawH = img.height * (targetW / img.width);
-                        offsetX = 0;
-                        offsetY = (photoAreaH - drawH) * 0.25;
+                        drawW = targetW; drawH = img.height * (targetW / img.width);
+                        offsetX = 0; offsetY = (photoAreaH - drawH) * 0.25;
                     }
-
                     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
                     if (addNameDate) {
                         const personName = (document.getElementById('photo-person-name').value || '').trim().toUpperCase();
-                        const dopText = (document.getElementById('photo-dop-text').value || '').trim();
-
-                        ctx.fillStyle = '#ffffff';
-                        ctx.fillRect(0, photoAreaH, targetW, stripH);
-
-                        ctx.strokeStyle = '#0f172a';
-                        ctx.lineWidth = 2;
-                        ctx.beginPath();
-                        ctx.moveTo(0, photoAreaH);
-                        ctx.lineTo(targetW, photoAreaH);
-                        ctx.stroke();
-
-                        ctx.fillStyle = '#000000';
-                        ctx.textAlign = 'center';
+                        const dopText = (document.getElementById('photo-dop-text').value || '').trim() || getTodayDopString();
+                        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, photoAreaH, targetW, stripH);
+                        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+                        ctx.beginPath(); ctx.moveTo(0, photoAreaH); ctx.lineTo(targetW, photoAreaH); ctx.stroke();
+                        ctx.fillStyle = '#000000'; ctx.textAlign = 'center';
                         ctx.font = 'bold 21px Inter, Arial, sans-serif';
                         ctx.fillText(personName || 'NAME', targetW / 2, photoAreaH + 28, targetW - 20);
-
                         ctx.font = 'bold 18px Inter, Arial, sans-serif';
-                        ctx.fillText(dopText || 'DOP: 20-11-2026', targetW / 2, photoAreaH + 54, targetW - 20);
+                        ctx.fillText(dopText, targetW / 2, photoAreaH + 54, targetW - 20);
                     }
 
                     finalSinglePassportDataUrl = canvas.toDataURL('image/jpeg', 0.96);
-
                     document.getElementById('single-passport-empty').classList.add('hidden');
                     const readyDiv = document.getElementById('single-passport-ready');
-                    readyDiv.classList.remove('hidden');
-                    readyDiv.classList.add('flex');
+                    readyDiv.classList.remove('hidden'); readyDiv.classList.add('flex');
                     document.getElementById('final-single-passport-img').src = finalSinglePassportDataUrl;
-
                     resolve();
                 };
                 img.src = imageUrl;
@@ -1556,129 +1043,97 @@
         }
 
         function setJpegDpiHeader(jpegDataUrl, dpi = 300) {
-            const base64 = jpegDataUrl.split(',')[1];
-            const binary = atob(base64);
+            const binary = atob(jpegDataUrl.split(',')[1]);
             const bytes = new Uint8Array(binary.length);
             for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-
             if (bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF && bytes[3] === 0xE0) {
                 bytes[13] = 1;
-                bytes[14] = (dpi >> 8) & 0xFF;
-                bytes[15] = dpi & 0xFF;
-                bytes[16] = (dpi >> 8) & 0xFF;
-                bytes[17] = dpi & 0xFF;
+                bytes[14] = (dpi >> 8) & 0xFF; bytes[15] = dpi & 0xFF;
+                bytes[16] = (dpi >> 8) & 0xFF; bytes[17] = dpi & 0xFF;
             }
-            let outBinary = '';
-            for (let i = 0; i < bytes.length; i++) outBinary += String.fromCharCode(bytes[i]);
-            return 'data:image/jpeg;base64,' + btoa(outBinary);
+            let outBin = '';
+            for (let i = 0; i < bytes.length; i += 8192) outBin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+            return 'data:image/jpeg;base64,' + btoa(outBin);
         }
 
-        // Convert DataURL to exact byte size (Binary Search Quality + Standard JPEG APP0/Comment Byte Padding)
+        // Fixed: Handles 65537-byte boundary cleanly & warns if image exceeds target KB even at min quality
         function createExactKbJpeg(canvas, targetKb, dpi = 300) {
             const targetBytes = Math.max(2048, Math.round(targetKb * 1024));
-
-            // Binary search for highest JPEG quality whose byte length <= targetBytes
-            let low = 0.05;
-            let high = 1.0;
-            let bestUrl = canvas.toDataURL('image/jpeg', low);
-
+            let low = 0.05, high = 1.0, bestUrl = canvas.toDataURL('image/jpeg', low);
             for (let step = 0; step < 12; step++) {
                 const mid = (low + high) / 2;
                 const testUrl = canvas.toDataURL('image/jpeg', mid);
-                const base64Len = testUrl.length - 'data:image/jpeg;base64,'.length;
-                const byteLen = Math.floor((base64Len * 3) / 4);
-                if (byteLen <= targetBytes) {
-                    bestUrl = testUrl;
-                    low = mid;
-                } else {
-                    high = mid;
-                }
+                const byteLen = Math.floor(((testUrl.length - 'data:image/jpeg;base64,'.length) * 3) / 4);
+                if (byteLen <= targetBytes) { bestUrl = testUrl; low = mid; } else { high = mid; }
             }
-
-            // Set DPI in APP0 header first
             bestUrl = setJpegDpiHeader(bestUrl, dpi);
-
-            // Decode to raw Uint8Array to pad exact remaining bytes via valid JPEG COM (0xFF 0xFE) segment
-            const base64 = bestUrl.split(',')[1];
-            const binary = atob(base64);
+            const binary = atob(bestUrl.split(',')[1]);
             const rawBytes = new Uint8Array(binary.length);
             for (let i = 0; i < binary.length; i++) rawBytes[i] = binary.charCodeAt(i);
 
             const diff = targetBytes - rawBytes.length;
             let finalBytes = rawBytes;
-
             if (diff >= 4 && rawBytes[0] === 0xFF && rawBytes[1] === 0xD8) {
-                // Insert JPEG Comment (COM) marker right after SOI (0xFF 0xD8) to hit exact byte count
                 let remaining = diff;
                 const chunks = [new Uint8Array([0xFF, 0xD8])];
-
                 while (remaining >= 4) {
-                    const chunkTotal = Math.min(remaining, 65535);
-                    const payloadLen = chunkTotal - 2; // includes 2 length bytes
+                    const chunkTotal = remaining > 65535 ? ((remaining - 65535 >= 4) ? 65535 : remaining - 4) : remaining;
+                    const payloadLen = chunkTotal - 2;
                     const seg = new Uint8Array(chunkTotal);
-                    seg[0] = 0xFF;
-                    seg[1] = 0xFE; // JPEG COM marker
-                    seg[2] = (payloadLen >> 8) & 0xFF;
-                    seg[3] = payloadLen & 0xFF;
+                    seg[0] = 0xFF; seg[1] = 0xFE;
+                    seg[2] = (payloadLen >> 8) & 0xFF; seg[3] = payloadLen & 0xFF;
                     chunks.push(seg);
                     remaining -= chunkTotal;
                 }
-
                 chunks.push(rawBytes.slice(2));
-                const totalLen = chunks.reduce((acc, arr) => acc + arr.length, 0);
+                const totalLen = chunks.reduce((acc, a) => acc + a.length, 0);
                 finalBytes = new Uint8Array(totalLen);
                 let pos = 0;
-                for (const c of chunks) {
-                    finalBytes.set(c, pos);
-                    pos += c.length;
-                }
+                for (const c of chunks) { finalBytes.set(c, pos); pos += c.length; }
             }
 
-            // Convert finalBytes back to DataURL and Blob
             let outBin = '';
-            const blockSize = 8192;
-            for (let i = 0; i < finalBytes.length; i += blockSize) {
-                outBin += String.fromCharCode.apply(null, finalBytes.subarray(i, i + blockSize));
-            }
-            const exactDataUrl = 'data:image/jpeg;base64,' + btoa(outBin);
-            const exactKb = (finalBytes.length / 1024).toFixed(2);
-            return { dataUrl: exactDataUrl, byteSize: finalBytes.length, exactKb };
+            for (let i = 0; i < finalBytes.length; i += 8192) outBin += String.fromCharCode.apply(null, finalBytes.subarray(i, i + 8192));
+            return {
+                dataUrl: 'data:image/jpeg;base64,' + btoa(outBin),
+                byteSize: finalBytes.length,
+                exactKb: (finalBytes.length / 1024).toFixed(2),
+                overflow: finalBytes.length > targetBytes
+            };
         }
 
         function applyPhotoPreset() {
-            const preset = document.getElementById('photo-preset-select').value;
-            const wEl = document.getElementById('photo-width-px');
-            const hEl = document.getElementById('photo-height-px');
-            const dpiEl = document.getElementById('photo-dpi-select');
-            const kbEl = document.getElementById('passport-single-kb');
-
-            if (preset === 'standard') {
-                wEl.value = 413; hEl.value = 531; dpiEl.value = '300'; kbEl.value = 50;
-            } else if (preset === 'pan-nsdl') {
-                wEl.value = 200; hEl.value = 200; dpiEl.value = '200'; kbEl.value = 20;
-            } else if (preset === 'pan-uti') {
-                wEl.value = 213; hEl.value = 213; dpiEl.value = '300'; kbEl.value = 30;
-            } else if (preset === 'ssc') {
-                wEl.value = 200; hEl.value = 230; dpiEl.value = '300'; kbEl.value = 40;
+            const p = document.getElementById('photo-preset-select').value;
+            const map = { standard:[413,531,'300',50], 'pan-nsdl':[200,200,'200',20], 'pan-uti':[213,213,'300',30], ssc:[200,230,'300',40] };
+            if (map[p]) {
+                document.getElementById('photo-width-px').value = map[p][0];
+                document.getElementById('photo-height-px').value = map[p][1];
+                document.getElementById('photo-dpi-select').value = map[p][2];
+                document.getElementById('passport-single-kb').value = map[p][3];
             }
         }
 
-        function compressDataUrlToTargetKb(dataUrl, targetKb, customW = null, customH = null, dpi = 300) {
+        // Fixed: Aspect-ratio preserving center-crop (cover) so 200x200 PAN photos never stretch faces
+        function compressDataUrlToTargetKb(dataUrl, targetKb, customW = null, customH = null, dpi = 300, useCoverCrop = true) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = function() {
-                    const outW = customW || img.width;
-                    const outH = customH || img.height;
+                    const outW = customW || img.width, outH = customH || img.height;
                     const canvas = document.createElement('canvas');
-                    canvas.width = outW;
-                    canvas.height = outH;
+                    canvas.width = outW; canvas.height = outH;
                     const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, outW, outH);
-                    ctx.drawImage(img, 0, 0, outW, outH);
+                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, outW, outH);
 
-                    const exactRes = createExactKbJpeg(canvas, targetKb, dpi);
-                    resolve(exactRes);
+                    if (useCoverCrop) {
+                        const srcRatio = img.width / img.height, dstRatio = outW / outH;
+                        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                        if (srcRatio > dstRatio) { sw = img.height * dstRatio; sx = (img.width - sw) / 2; }
+                        else { sh = img.width / dstRatio; sy = (img.height - sh) * 0.2; }
+                        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+                    } else {
+                        ctx.drawImage(img, 0, 0, outW, outH);
+                    }
+                    resolve(createExactKbJpeg(canvas, targetKb, dpi));
                 };
                 img.src = dataUrl;
             });
@@ -1690,156 +1145,92 @@
             const targetH = parseInt(document.getElementById('photo-height-px').value, 10) || 531;
             const dpi = parseInt(document.getElementById('photo-dpi-select').value, 10) || 300;
             const targetKb = parseFloat(document.getElementById('passport-single-kb').value) || 50;
-
-            const res = await compressDataUrlToTargetKb(finalSinglePassportDataUrl, targetKb, targetW, targetH, dpi);
+            const res = await compressDataUrlToTargetKb(finalSinglePassportDataUrl, targetKb, targetW, targetH, dpi, true);
             const link = document.createElement('a');
             link.href = res.dataUrl;
-            link.download = `Rupesh_CSC_Photo_${targetW}x${targetH}_${dpi}DPI_${targetKb}KB.jpg`;
+            link.download = `Rupesh_CSC_Photo_${targetW}x${targetH}_${dpi}DPI_${Math.round(parseFloat(res.exactKb))}KB.jpg`;
             link.click();
-            notifyUser(`पासपोर्ट फोटो (${targetW}×${targetH} px | ${dpi} DPI | सटीक ${res.exactKb} KB) डाउनलोड हो गई!`);
+            notifyUser(res.overflow
+                ? `फोटो ${res.exactKb} KB बनी (इस रेज़ोल्यूशन पर न्यूनतम संभव साइज) — अधिक कम करने हेतु px घटाएं।`
+                : `पासपोर्ट फोटो (${targetW}×${targetH} px | ${dpi} DPI | सटीक ${res.exactKb} KB) डाउनलोड हो गई!`);
         }
 
         function createPsdBlobFromImage(imgElement, customW = null, customH = null) {
             const w = customW || imgElement.naturalWidth || imgElement.width;
             const h = customH || imgElement.naturalHeight || imgElement.height;
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
             ctx.drawImage(imgElement, 0, 0, w, h);
-
-            const rgba = ctx.getImageData(0, 0, w, h).data;
-            const pixelCount = w * h;
-
-            const totalSize = 26 + 4 + 4 + 4 + 2 + pixelCount * 3;
-            const buffer = new ArrayBuffer(totalSize);
-            const view = new DataView(buffer);
-            const bytes = new Uint8Array(buffer);
-            let offset = 0;
-
-            bytes.set([0x38, 0x42, 0x50, 0x53], offset); offset += 4;
-            view.setUint16(offset, 1, false); offset += 2;
-            offset += 6;
-            view.setUint16(offset, 3, false); offset += 2;
-            view.setUint32(offset, h, false); offset += 4;
-            view.setUint32(offset, w, false); offset += 4;
-            view.setUint16(offset, 8, false); offset += 2;
-            view.setUint16(offset, 3, false); offset += 2;
-
-            view.setUint32(offset, 0, false); offset += 4;
-            view.setUint32(offset, 0, false); offset += 4;
-            view.setUint32(offset, 0, false); offset += 4;
-            view.setUint16(offset, 0, false); offset += 2;
-
-            const rStart = offset;
-            const gStart = offset + pixelCount;
-            const bStart = offset + pixelCount * 2;
-            for (let i = 0; i < pixelCount; i++) {
-                const p = i * 4;
-                bytes[rStart + i] = rgba[p];
-                bytes[gStart + i] = rgba[p + 1];
-                bytes[bStart + i] = rgba[p + 2];
-            }
+            const rgba = ctx.getImageData(0, 0, w, h).data, pixelCount = w * h;
+            const buffer = new ArrayBuffer(26 + 4 + 4 + 4 + 2 + pixelCount * 3);
+            const view = new DataView(buffer), bytes = new Uint8Array(buffer);
+            let o = 0;
+            bytes.set([0x38, 0x42, 0x50, 0x53], o); o += 4;
+            view.setUint16(o, 1, false); o += 2; o += 6;
+            view.setUint16(o, 3, false); o += 2;
+            view.setUint32(o, h, false); o += 4; view.setUint32(o, w, false); o += 4;
+            view.setUint16(o, 8, false); o += 2; view.setUint16(o, 3, false); o += 2;
+            view.setUint32(o, 0, false); o += 4; view.setUint32(o, 0, false); o += 4;
+            view.setUint32(o, 0, false); o += 4; view.setUint16(o, 0, false); o += 2;
+            const rStart = o, gStart = o + pixelCount, bStart = o + pixelCount * 2;
+            for (let i = 0; i < pixelCount; i++) { const p = i * 4; bytes[rStart + i] = rgba[p]; bytes[gStart + i] = rgba[p + 1]; bytes[bStart + i] = rgba[p + 2]; }
             return new Blob([buffer], { type: 'application/octet-stream' });
         }
 
         function downloadSinglePassportPsd() {
             const img = document.getElementById('final-single-passport-img');
-            if (!img || !img.src || !finalSinglePassportDataUrl) return;
+            if (!img || !finalSinglePassportDataUrl) return;
             const targetW = parseInt(document.getElementById('photo-width-px').value, 10) || 413;
             const targetH = parseInt(document.getElementById('photo-height-px').value, 10) || 531;
-            const psdBlob = createPsdBlobFromImage(img, targetW, targetH);
-            const url = URL.createObjectURL(psdBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Rupesh_CSC_Photo_${targetW}x${targetH}.psd`;
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            const url = URL.createObjectURL(createPsdBlobFromImage(img, targetW, targetH));
+            const a = document.createElement('a'); a.href = url; a.download = `Rupesh_CSC_Photo_${targetW}x${targetH}.psd`; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
             notifyUser(`Photoshop (.PSD) फाइल (${targetW}×${targetH} px) डाउनलोड हो गई!`);
         }
 
         function downloadSheetAsPsd(imgElementId, fileName) {
             const img = document.getElementById(imgElementId);
             if (!img || !img.src) return;
-            const psdBlob = createPsdBlobFromImage(img);
-            const url = URL.createObjectURL(psdBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = fileName;
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            const url = URL.createObjectURL(createPsdBlobFromImage(img));
+            const a = document.createElement('a'); a.href = url; a.download = fileName; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
             notifyUser('Photoshop (.PSD) प्रिंट शीट डाउनलोड हो गई!');
         }
 
         function buildPrintSheetFromFinalPhoto() {
-            if (!finalSinglePassportDataUrl) {
-                notifyUser('कृपया पहले AI से पासपोर्ट फोटो तैयार करें!');
-                return;
-            }
-
+            if (!finalSinglePassportDataUrl) { notifyUser('कृपया पहले AI से पासपोर्ट फोटो तैयार करें!'); return; }
             const layout = document.getElementById('studio-sheet-layout').value;
             const borderStyle = document.getElementById('studio-border-style').value;
-
             const img = new Image();
             img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-
-                let cols = 6, rows = 1, maxCount = 6, pw = 390, ph = 490;
-                if (layout === 'a4-3') {
-                    canvas.width = 2480; canvas.height = 3508;
-                    cols = 3; rows = 1; maxCount = 3; pw = 390; ph = 490;
-                } else if (layout === 'a4-5') {
-                    canvas.width = 2480; canvas.height = 3508;
-                    cols = 5; rows = 1; maxCount = 5; pw = 390; ph = 490;
-                } else if (layout === 'a4-6') {
-                    canvas.width = 2480; canvas.height = 3508;
-                    cols = 6; rows = 1; maxCount = 6; pw = 390; ph = 490;
-                } else if (layout === 'a4-12') {
-                    canvas.width = 2480; canvas.height = 3508;
-                    cols = 6; rows = 2; maxCount = 12; pw = 390; ph = 490;
-                } else if (layout === 'a4-30') {
-                    canvas.width = 2480; canvas.height = 3508;
-                    cols = 5; rows = 6; maxCount = 30; pw = 420; ph = 520;
-                } else if (layout === 'a4-36') {
-                    canvas.width = 2480; canvas.height = 3508;
-                    cols = 6; rows = 6; maxCount = 36; pw = 380; ph = 480;
-                } else if (layout === '4x6-8') {
-                    canvas.width = 1800; canvas.height = 1200;
-                    cols = 4; rows = 2; maxCount = 8; pw = 400; ph = 520;
-                } else {
-                    canvas.width = 1800; canvas.height = 1200;
-                    cols = 4; rows = 3; maxCount = 12; pw = 400; ph = 360;
-                }
-
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+                const cfg = {
+                    'a4-3':  [2480,3508,3,1,3,390,490],  'a4-5':  [2480,3508,5,1,5,390,490],
+                    'a4-6':  [2480,3508,6,1,6,390,490],  'a4-12': [2480,3508,6,2,12,390,490],
+                    'a4-30': [2480,3508,5,6,30,420,520], 'a4-36': [2480,3508,6,6,36,380,480],
+                    '4x6-8': [1800,1200,4,2,8,400,520],  '4x6-12':[1800,1200,4,3,12,400,360]
+                }[layout] || [2480,3508,6,1,6,390,490];
+                const [cw, ch, cols, rows, maxCount, pw, ph] = cfg;
+                canvas.width = cw; canvas.height = ch;
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
 
                 const isA4TopStrip = layout.startsWith('a4-') && rows <= 2;
-                const gapX = isA4TopStrip ? 18 : Math.floor((canvas.width - (cols * pw)) / (cols + 1));
-                const gapY = isA4TopStrip ? 28 : Math.floor((canvas.height - (rows * ph)) / (rows + 1));
-                const startX = isA4TopStrip ? 35 : gapX;
-                const startY = isA4TopStrip ? 40 : gapY;
+                const gapX = isA4TopStrip ? 18 : Math.floor((cw - cols * pw) / (cols + 1));
+                const gapY = isA4TopStrip ? 28 : Math.floor((ch - rows * ph) / (rows + 1));
+                const startX = isA4TopStrip ? 35 : gapX, startY = isA4TopStrip ? 40 : gapY;
 
                 let drawn = 0;
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
                         if (drawn >= maxCount) break;
-                        const x = startX + c * (pw + gapX);
-                        const y = startY + r * (ph + gapY);
+                        const x = startX + c * (pw + gapX), y = startY + r * (ph + gapY);
                         ctx.drawImage(img, x, y, pw, ph);
-
-                        if (borderStyle === 'thin-black') {
-                            ctx.strokeStyle = '#1e293b';
-                            ctx.lineWidth = 3;
-                            ctx.strokeRect(x, y, pw, ph);
-                        }
+                        if (borderStyle === 'thin-black') { ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.strokeRect(x, y, pw, ph); }
                         drawn++;
                     }
                 }
-
                 const sheetUrl = setJpegDpiHeader(canvas.toDataURL('image/jpeg', 0.96), 300);
                 document.getElementById('studio-sheet-preview-img').src = sheetUrl;
                 document.getElementById('studio-sheet-download-jpg').href = sheetUrl;
@@ -1849,79 +1240,38 @@
             img.src = finalSinglePassportDataUrl;
         }
 
-        function printSheetDirectly() {
-            const imgSrc = document.getElementById('studio-sheet-preview-img').src;
+        function safeOpenPrintWindow(imgSrc, titleText) {
             if (!imgSrc) return;
             const win = window.open('', '_blank');
-            win.document.write(`
-                <html><head><title>Print Passport Sheet - RUPESH COMPUTERS</title>
-                <style>@page{margin:0;} body{margin:0;display:flex;justify-content:center;align-items:flex-start;background:#fff;} img{max-width:100%;max-height:100vh;object-fit:contain;}</style>
-                </head><body><img src="${imgSrc}" onload="window.print();window.close();"></body></html>
-            `);
+            if (!win) { notifyUser('कृपया ब्राउज़र में Pop-up की अनुमति दें, या JPG शीट डाउनलोड करके प्रिंट करें।'); return; }
+            win.document.write(`<html><head><title>${titleText}</title><style>@page{margin:0;}body{margin:0;display:flex;justify-content:center;align-items:flex-start;background:#fff;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="${imgSrc}" onload="window.print();window.close();"></body></html>`);
             win.document.close();
         }
+        function printSheetDirectly() { safeOpenPrintWindow(document.getElementById('studio-sheet-preview-img').src, 'Print Passport Sheet - RUPESH COMPUTERS'); }
+        function printMultiBatchDirectly() { safeOpenPrintWindow(document.getElementById('multi-batch-preview-img').src, 'Print Multi-Customer A4 Sheet - RUPESH COMPUTERS'); }
 
-        // =========================================================================
-        // 3. MULTI-CUSTOMER BATCH A4 SHEET
-        // =========================================================================
         function addCurrentPhotoToMultiBatch() {
-            if (!finalSinglePassportDataUrl) {
-                notifyUser('कृपया पहले AI से पासपोर्ट फोटो तैयार करें!');
-                return;
-            }
-            if (multiCustomerBatch.length >= 6) {
-                notifyUser('एक A4 शीट पर अधिकतम 6 ग्राहकों की पंक्तियाँ जोड़ी जा सकती हैं!');
-                return;
-            }
+            if (!finalSinglePassportDataUrl) { notifyUser('कृपया पहले AI से पासपोर्ट फोटो तैयार करें!'); return; }
+            if (multiCustomerBatch.length >= 6) { notifyUser('एक A4 शीट पर अधिकतम 6 ग्राहकों की पंक्तियाँ जोड़ी जा सकती हैं!'); return; }
             const personName = (document.getElementById('photo-person-name').value || '').trim();
-            multiCustomerBatch.push({
-                id: Date.now() + Math.random(),
-                dataUrl: finalSinglePassportDataUrl,
-                label: personName || `ग्राहक #${multiCustomerBatch.length + 1}`,
-                copies: 6
-            });
+            multiCustomerBatch.push({ id: Date.now() + Math.random(), dataUrl: finalSinglePassportDataUrl, label: personName || `ग्राहक #${multiCustomerBatch.length + 1}`, copies: 6 });
             renderMultiBatchList();
             notifyUser(`ग्राहक #${multiCustomerBatch.length} की फोटो A4 मल्टी-कस्टमर शीट में जुड़ गई!`);
         }
-
-        function updateBatchCopies(index, val) {
-            multiCustomerBatch[index].copies = parseInt(val, 10) || 6;
-        }
-
-        function removeBatchCustomer(index) {
-            multiCustomerBatch.splice(index, 1);
-            renderMultiBatchList();
-        }
-
-        function clearMultiBatchList() {
-            multiCustomerBatch = [];
-            renderMultiBatchList();
-            document.getElementById('multi-batch-output').classList.add('hidden');
-            notifyUser('मल्टी-कस्टमर शीट की लिस्ट खाली कर दी गई है।');
-        }
+        function updateBatchCopies(index, val) { multiCustomerBatch[index].copies = parseInt(val, 10) || 6; }
+        function removeBatchCustomer(index) { multiCustomerBatch.splice(index, 1); renderMultiBatchList(); }
+        function clearMultiBatchList() { multiCustomerBatch = []; renderMultiBatchList(); document.getElementById('multi-batch-output').classList.add('hidden'); notifyUser('मल्टी-कस्टमर लिस्ट खाली कर दी गई है।'); }
 
         function renderMultiBatchList() {
-            const emptyBox = document.getElementById('multi-batch-empty');
-            const contentBox = document.getElementById('multi-batch-content');
-            const itemsWrap = document.getElementById('multi-batch-items');
-            const countSpan = document.getElementById('multi-batch-count');
-
-            countSpan.textContent = multiCustomerBatch.length;
-
-            if (multiCustomerBatch.length === 0) {
-                emptyBox.classList.remove('hidden');
-                contentBox.classList.add('hidden');
-                return;
-            }
-
-            emptyBox.classList.add('hidden');
-            contentBox.classList.remove('hidden');
-
+            document.getElementById('multi-batch-count').textContent = multiCustomerBatch.length;
+            const emptyBox = document.getElementById('multi-batch-empty'), contentBox = document.getElementById('multi-batch-content'), itemsWrap = document.getElementById('multi-batch-items');
+            if (!multiCustomerBatch.length) { emptyBox.classList.remove('hidden'); contentBox.classList.add('hidden'); return; }
+            emptyBox.classList.add('hidden'); contentBox.classList.remove('hidden');
             itemsWrap.innerHTML = multiCustomerBatch.map((item, idx) => `
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center gap-3">
                     <img src="${item.dataUrl}" class="w-12 h-15 object-cover rounded-lg border border-slate-300 shrink-0" alt="Customer ${idx + 1}">
                     <div class="flex-1 min-w-0">
-                        <div class="text-xs font-black text-slate-900 truncate">पंक्ति ${idx + 1}: ${item.label}</div>
+                        <div class="text-xs font-black text-slate-900 truncate">पंक्ति ${idx + 1}: ${item.label.replace(/</g,'&lt;')}</div>
                         <div class="mt-1.5 flex items-center gap-1.5">
                             <span class="text-[11px] font-bold text-slate-600">फोटो:</span>
                             <select onchange="updateBatchCopies(${idx}, this.value)" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white">
@@ -1932,95 +1282,41 @@
                             </select>
                         </div>
                     </div>
-                    <button type="button" onclick="removeBatchCustomer(${idx})" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-xs shrink-0" title="हटाएं">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            `).join('');
+                    <button type="button" onclick="removeBatchCustomer(${idx})" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-xs shrink-0 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>`).join('');
         }
 
         function generateMultiCustomerA4Sheet() {
-            if (multiCustomerBatch.length === 0) {
-                notifyUser('कृपया पहले कम से कम 1 ग्राहक की फोटो जोड़ें!');
-                return;
-            }
-
+            if (!multiCustomerBatch.length) { notifyUser('कृपया पहले कम से कम 1 ग्राहक जोड़ें!'); return; }
             const borderStyle = document.getElementById('studio-border-style').value;
-            const canvas = document.createElement('canvas');
-            canvas.width = 2480;
-            canvas.height = 3508;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            const pw = 390;
-            const ph = 490;
-            const gapX = 18;
-            const gapY = 36;
-            const startX = 35;
-            const startY = 40;
-
-            const loadPromises = multiCustomerBatch.map(item => {
-                return new Promise(resolve => {
-                    const im = new Image();
-                    im.onload = () => resolve({ img: im, copies: item.copies });
-                    im.src = item.dataUrl;
-                });
-            });
-
-            Promise.all(loadPromises).then(loadedRows => {
-                loadedRows.forEach((rowObj, rowIdx) => {
-                    const y = startY + rowIdx * (ph + gapY);
+            const canvas = document.createElement('canvas'); canvas.width = 2480; canvas.height = 3508;
+            const ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 2480, 3508);
+            Promise.all(multiCustomerBatch.map(item => new Promise(res => { const im = new Image(); im.onload = () => res({ img: im, copies: item.copies }); im.src = item.dataUrl; })))
+            .then(rows => {
+                rows.forEach((rowObj, r) => {
+                    const y = 40 + r * (490 + 36);
                     for (let c = 0; c < rowObj.copies; c++) {
-                        const x = startX + c * (pw + gapX);
-                        ctx.drawImage(rowObj.img, x, y, pw, ph);
-                        if (borderStyle === 'thin-black') {
-                            ctx.strokeStyle = '#1e293b';
-                            ctx.lineWidth = 3;
-                            ctx.strokeRect(x, y, pw, ph);
-                        }
+                        const x = 35 + c * (390 + 18);
+                        ctx.drawImage(rowObj.img, x, y, 390, 490);
+                        if (borderStyle === 'thin-black') { ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.strokeRect(x, y, 390, 490); }
                     }
                 });
-
                 const sheetUrl = setJpegDpiHeader(canvas.toDataURL('image/jpeg', 0.96), 300);
                 document.getElementById('multi-batch-preview-img').src = sheetUrl;
                 document.getElementById('multi-batch-download-jpg').href = sheetUrl;
                 document.getElementById('multi-batch-output').classList.remove('hidden');
-                notifyUser(`${loadedRows.length} ग्राहकों की संयुक्त A4 शीट (300 DPI) तैयार हो गई है!`);
+                notifyUser(`${rows.length} ग्राहकों की संयुक्त A4 शीट (300 DPI) तैयार है!`);
             });
         }
 
-        function printMultiBatchDirectly() {
-            const imgSrc = document.getElementById('multi-batch-preview-img').src;
-            if (!imgSrc) return;
-            const win = window.open('', '_blank');
-            win.document.write(`
-                <html><head><title>Print Multi-Customer A4 Sheet - RUPESH COMPUTERS</title>
-                <style>@page{margin:0;} body{margin:0;display:flex;justify-content:center;align-items:flex-start;background:#fff;} img{max-width:100%;max-height:100vh;object-fit:contain;}</style>
-                </head><body><img src="${imgSrc}" onload="window.print();window.close();"></body></html>
-            `);
-            win.document.close();
-        }
-
-        // =========================================================================
-        // 4. AI SMART SIGNATURE CLEANER & RESIZER
-        // =========================================================================
         function applySignPreset() {
-            const preset = document.getElementById('sign-preset-select').value;
-            const wEl = document.getElementById('sign-width-px');
-            const hEl = document.getElementById('sign-height-px');
-            const dpiEl = document.getElementById('sign-dpi-select');
-            const kbEl = document.getElementById('sign-target-kb');
-
-            if (preset === 'standard') {
-                wEl.value = 300; hEl.value = 100; dpiEl.value = '300'; kbEl.value = 20;
-            } else if (preset === 'pan-nsdl') {
-                wEl.value = 200; hEl.value = 50; dpiEl.value = '200'; kbEl.value = 15;
-            } else if (preset === 'pan-uti') {
-                wEl.value = 400; hEl.value = 200; dpiEl.value = '600'; kbEl.value = 60;
-            } else if (preset === 'ssc') {
-                wEl.value = 140; hEl.value = 60; dpiEl.value = '300'; kbEl.value = 15;
+            const p = document.getElementById('sign-preset-select').value;
+            const map = { standard:[300,100,'300',20], 'pan-nsdl':[200,50,'200',15], 'pan-uti':[400,200,'600',60], ssc:[140,60,'300',15] };
+            if (map[p]) {
+                document.getElementById('sign-width-px').value = map[p][0];
+                document.getElementById('sign-height-px').value = map[p][1];
+                document.getElementById('sign-dpi-select').value = map[p][2];
+                document.getElementById('sign-target-kb').value = map[p][3];
             }
         }
 
@@ -2028,41 +1324,19 @@
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0);
-
-                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const data = imgData.data;
-
+                    const canvas = document.createElement('canvas'); canvas.width = img.width; canvas.height = img.height;
+                    const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0);
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height), data = imgData.data;
                     let sum = 0;
-                    const totalPixels = data.length / 4;
-                    for (let i = 0; i < data.length; i += 4) {
-                        const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-                        sum += gray;
-                    }
-                    const avgGray = sum / totalPixels;
-                    const threshold = avgGray * 0.78;
-
+                    for (let i = 0; i < data.length; i += 4) sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                    const threshold = (sum / (data.length / 4)) * 0.78;
                     for (let i = 0; i < data.length; i += 4) {
                         const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
                         if (gray < threshold) {
-                            if (inkColor === 'blue') {
-                                data[i] = 10;
-                                data[i + 1] = 45;
-                                data[i + 2] = 175;
-                            } else {
-                                data[i] = 5;
-                                data[i + 1] = 5;
-                                data[i + 2] = 10;
-                            }
-                        } else {
-                            data[i] = 255;
-                            data[i + 1] = 255;
-                            data[i + 2] = 255;
-                        }
+                            data[i] = inkColor === 'blue' ? 10 : 5;
+                            data[i + 1] = inkColor === 'blue' ? 45 : 5;
+                            data[i + 2] = inkColor === 'blue' ? 175 : 10;
+                        } else { data[i] = 255; data[i + 1] = 255; data[i + 2] = 255; }
                     }
                     ctx.putImageData(imgData, 0, 0);
                     resolve(canvas.toDataURL('image/png'));
@@ -2077,60 +1351,33 @@
             const targetH = parseInt(document.getElementById('sign-height-px').value, 10) || 100;
             const dpi = parseInt(document.getElementById('sign-dpi-select').value, 10) || 300;
             const targetKb = parseInt(document.getElementById('sign-target-kb').value, 10) || 20;
-
             const cleanedImageUrl = await localCleanSignatureFallback(uploadedSignBase64, uploadedSignMime, inkColor);
 
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = async function() {
-                    const jpgCanvas = document.createElement('canvas');
-                    jpgCanvas.width = targetW;
-                    jpgCanvas.height = targetH;
-                    const jpgCtx = jpgCanvas.getContext('2d');
-                    jpgCtx.fillStyle = '#ffffff';
-                    jpgCtx.fillRect(0, 0, targetW, targetH);
-
+                    const jpgCanvas = document.createElement('canvas'); jpgCanvas.width = targetW; jpgCanvas.height = targetH;
+                    const jpgCtx = jpgCanvas.getContext('2d'); jpgCtx.fillStyle = '#ffffff'; jpgCtx.fillRect(0, 0, targetW, targetH);
                     const scale = Math.min((targetW * 0.9) / img.width, (targetH * 0.85) / img.height);
-                    const dw = img.width * scale;
-                    const dh = img.height * scale;
-                    const dx = (targetW - dw) / 2;
-                    const dy = (targetH - dh) / 2;
+                    const dw = img.width * scale, dh = img.height * scale, dx = (targetW - dw) / 2, dy = (targetH - dh) / 2;
                     jpgCtx.drawImage(img, dx, dy, dw, dh);
 
-                    const rawJpg = jpgCanvas.toDataURL('image/jpeg', 0.95);
-                    const exactRes = await compressDataUrlToTargetKb(rawJpg, targetKb, targetW, targetH, dpi);
-                    const finalJpg = exactRes.dataUrl;
-
-                    const pngCanvas = document.createElement('canvas');
-                    pngCanvas.width = targetW;
-                    pngCanvas.height = targetH;
-                    const pngCtx = pngCanvas.getContext('2d');
-                    pngCtx.drawImage(img, dx, dy, dw, dh);
+                    const exactRes = await compressDataUrlToTargetKb(jpgCanvas.toDataURL('image/jpeg', 0.95), targetKb, targetW, targetH, dpi, false);
+                    const pngCanvas = document.createElement('canvas'); pngCanvas.width = targetW; pngCanvas.height = targetH;
+                    const pngCtx = pngCanvas.getContext('2d'); pngCtx.drawImage(img, dx, dy, dw, dh);
                     const pData = pngCtx.getImageData(0, 0, targetW, targetH);
-                    for (let i = 0; i < pData.data.length; i += 4) {
-                        if (pData.data[i] > 235 && pData.data[i + 1] > 235 && pData.data[i + 2] > 235) {
-                            pData.data[i + 3] = 0;
-                        }
-                    }
+                    for (let i = 0; i < pData.data.length; i += 4) if (pData.data[i] > 235 && pData.data[i + 1] > 235 && pData.data[i + 2] > 235) pData.data[i + 3] = 0;
                     pngCtx.putImageData(pData, 0, 0);
-                    const finalPng = pngCanvas.toDataURL('image/png');
 
                     document.getElementById('sign-result-empty').classList.add('hidden');
                     const readyDiv = document.getElementById('sign-result-ready');
-                    readyDiv.classList.remove('hidden');
-                    readyDiv.classList.add('flex');
-
-                    document.getElementById('final-sign-preview').src = finalJpg;
+                    readyDiv.classList.remove('hidden'); readyDiv.classList.add('flex');
+                    document.getElementById('final-sign-preview').src = exactRes.dataUrl;
                     document.getElementById('final-sign-meta').textContent = `साइज: ${targetW} × ${targetH} px | ${dpi} DPI | सटीक फाइल: ${exactRes.exactKb} KB`;
-
                     const dlJpg = document.getElementById('download-sign-jpg');
-                    dlJpg.href = finalJpg;
-                    dlJpg.download = `Rupesh_CSC_Sign_${targetW}x${targetH}_${dpi}DPI_${targetKb}KB.jpg`;
-
+                    dlJpg.href = exactRes.dataUrl; dlJpg.download = `Rupesh_CSC_Sign_${targetW}x${targetH}_${dpi}DPI_${targetKb}KB.jpg`;
                     const dlPng = document.getElementById('download-sign-png');
-                    dlPng.href = finalPng;
-                    dlPng.download = `Rupesh_CSC_Sign_${targetW}x${targetH}.png`;
-
+                    dlPng.href = pngCanvas.toDataURL('image/png'); dlPng.download = `Rupesh_CSC_Sign_${targetW}x${targetH}.png`;
                     resolve();
                 };
                 img.src = cleanedImageUrl;
