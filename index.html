@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>होम पेज (Home) - RUPESH COMPUTERS</title>
-    <meta name="description" content="RUPESH COMPUTERS (चोंगरीबहार एवं दोकड़ा शाखा, जशपुर छ.ग.) - आधार, SBI कियोस्क, सरकारी पोर्टल लिंक, दैनिक पंचांग, राशिफल एवं निःशुल्क ऑनलाइन डिजिटल टूल्स।">
+    <title>RUPESH COMPUTERS - चोंगरीबहार &amp; दोकड़ा शाखा | डिजिटल टूल्स एवं ऑनलाइन सेवाएँ</title>
+    <meta name="description" content="RUPESH COMPUTERS (चोंगरीबहार एवं दोकड़ा शाखा, जशपुर छ.ग.) - आधार, SBI कियोस्क, सरकारी पोर्टल लिंक, लाइव पंचांग, वैदिक राशिफल, आज का इतिहास एवं निःशुल्क ऑनलाइन डिजिटल टूल्स।">
     <meta property="og:title" content="RUPESH COMPUTERS - चोंगरीबहार & दोकड़ा शाखा">
-    <meta property="og:description" content="सभी सरकारी पोर्टल लिंक, दैनिक पंचांग, भर्ती अलर्ट और निःशुल्क डिजिटल टूल्स एक ही जगह।">
+    <meta property="og:description" content="सभी सरकारी पोर्टल लिंक, लाइव पंचांग, वैदिक राशिफल, भर्ती अलर्ट और निःशुल्क डिजिटल टूल्स एक ही जगह।">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#1e3a8a">
     <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
+        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         .bot-float { animation: float 3s ease-in-out infinite; }
         .hero-pattern {
             background-color: #f8fafc;
             background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
-            background-size: 20px 20px;
+            background-size: 22px 22px;
         }
+        .tool-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+        .tool-card:hover { transform: translateY(-3px); }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
@@ -32,19 +34,74 @@
 
     <!-- MAIN PAGE CONTENT (Home) -->
     <main class="min-h-[65vh]">
-        <section id="home" class="page-section page-fade relative py-10 sm:py-14 hero-pattern overflow-hidden">
+        <section id="home" class="page-section page-fade relative py-7 sm:py-11 hero-pattern overflow-hidden">
             <!-- Subtle Ambient Glow -->
-            <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 bg-blue-200/40 rounded-full blur-3xl"></div>
-            <div class="pointer-events-none absolute top-40 -right-24 w-80 h-80 bg-amber-200/30 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute top-40 -right-24 w-96 h-96 bg-amber-300/25 rounded-full blur-3xl"></div>
 
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-                    <!-- Main Hero Content (Left 8 Cols) -->
-                    <div class="lg:col-span-8 text-center lg:text-left">
-                        <!-- Live Notice, Recruitment & Website Updates Board (Left Column) -->
-                        <div id="leftLiveUpdatesBoard" class="hidden bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-sm text-left relative overflow-hidden">
-                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 via-amber-400 to-blue-600"></div>
+                    <!-- ========================================================= -->
+                    <!-- LEFT COLUMN (8 Cols): Hero Banner, Updates, Tools, Cards  -->
+                    <!-- ========================================================= -->
+                    <div class="lg:col-span-8 space-y-6">
+
+                        <!-- 1. Premium Smart Welcome Hero Card + Quick Search -->
+                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-5 sm:p-7 shadow-xl border border-blue-800/60">
+                            <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-400/15 blur-2xl"></div>
+                            <div class="pointer-events-none absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-cyan-400/15 blur-2xl"></div>
+
+                            <div class="relative z-10">
+                                <!-- Top Live Status Row -->
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                                    <span id="dynamic-greeting-badge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-white/10 border border-white/15 text-amber-300 px-3 py-1 rounded-full">
+                                        <i class="fa-solid fa-sun"></i> नमस्ते! रूपेश कंप्यूटर्स में स्वागत है
+                                    </span>
+                                    <span id="shop-live-status" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 px-3 py-1 rounded-full">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> केंद्र स्थिति जाँची जा रही है...
+                                    </span>
+                                </div>
+
+                                <h2 class="text-xl sm:text-3xl font-black tracking-tight leading-snug">
+                                    आपका विश्वसनीय <span class="text-amber-400">डिजिटल, बैंकिंग एवं CSC</span> सेवा केंद्र
+                                </h2>
+                                <p class="mt-1.5 text-xs sm:text-sm text-blue-100/90 max-w-2xl leading-relaxed">
+                                    आधार कार्ड, SBI कियोस्क, आय-जाति-निवास प्रमाण पत्र, धान पंजीयन और 100% विज्ञापन-मुक्त स्मार्ट ऑनलाइन टूल्स—अब एक ही जगह।
+                                </p>
+
+                                <!-- Quick Search Bar for Tools & Portals -->
+                                <div class="mt-4 relative">
+                                    <div class="flex items-center bg-white/95 text-slate-900 rounded-2xl px-3.5 py-2 shadow-lg border border-white/40 focus-within:ring-2 focus-within:ring-amber-400">
+                                        <i class="fa-solid fa-magnifying-glass text-blue-600 text-sm mr-2.5"></i>
+                                        <input type="text" id="quick-site-search" oninput="filterHomeQuickItems(this.value)" placeholder="कोई भी टूल या पोर्टल खोजें (जैसे: आधार, पैन, PDF, फोटो, गैस, धान, खसरा)..." class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 placeholder-slate-400 outline-none" autocomplete="off">
+                                        <button type="button" id="clear-search-btn" onclick="clearHomeQuickSearch()" class="hidden text-slate-400 hover:text-rose-600 px-1.5 transition" title="साफ करें">
+                                            <i class="fa-solid fa-circle-xmark"></i>
+                                        </button>
+                                    </div>
+                                    <div id="search-empty-hint" class="hidden mt-2 text-xs text-amber-200 font-bold bg-black/30 px-3 py-1.5 rounded-xl">
+                                        कोई मिलान नहीं मिला — कृपया दूसरा शब्द लिखें या "सभी सेवाएँ" देखें।
+                                    </div>
+                                </div>
+
+                                <!-- Quick Action Strip -->
+                                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                                    <button type="button" onclick="openPage('services')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-layer-group"></i> सभी सेवाएँ देखें
+                                    </button>
+                                    <a href="https://wa.me/916264531630?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20RUPESH%20COMPUTERS" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md transition inline-flex items-center gap-1.5">
+                                        <i class="fa-brands fa-whatsapp text-sm"></i> चोंगरीबहार WhatsApp
+                                    </a>
+                                    <a href="https://wa.me/919713926390?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20RUPESH%20COMPUTERS%20(%E0%A4%A6%E0%A5%8B%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A4%BE)" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5">
+                                        <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i> दोकड़ा WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Live Notice, Recruitment & Website Updates Board (Auto from Google Sheets) -->
+                        <div id="leftLiveUpdatesBoard" class="hidden glass-card border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-sm text-left relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 via-amber-400 to-blue-600"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                                 <div>
                                     <h3 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
@@ -58,7 +115,6 @@
                             </div>
 
                             <div class="space-y-4">
-                                <!-- Section 1: Daily Notice -->
                                 <div id="noticeSectionBox" class="hidden space-y-2">
                                     <div class="text-xs font-black text-rose-700 flex items-center gap-1.5">
                                         <i class="fa-solid fa-circle-exclamation"></i> आज की जरूरी सूचना:
@@ -66,7 +122,6 @@
                                     <div id="noticeItemsList" class="space-y-2"></div>
                                 </div>
 
-                                <!-- Section 2: Active Job & Admission Alerts -->
                                 <div id="jobPopupSectionBox" class="hidden space-y-2">
                                     <div class="text-xs font-black text-emerald-700 flex items-center gap-1.5">
                                         <i class="fa-solid fa-graduation-cap"></i> नवीनतम भर्ती एवं एडमिशन अलर्ट:
@@ -74,7 +129,6 @@
                                     <div id="jobPopupItemsList" class="space-y-2"></div>
                                 </div>
 
-                                <!-- Section 3: Website What's New Updates -->
                                 <div id="whatsNewSectionBox" class="hidden space-y-2">
                                     <div class="text-xs font-black text-blue-700 flex items-center gap-1.5">
                                         <i class="fa-solid fa-sparkles"></i> वेबसाइट पर आज के नए सुधार एवं फीचर्स:
@@ -84,166 +138,219 @@
                             </div>
                         </div>
 
-                        <!-- Quick Tool Launch Cards -->
-                        <div class="mt-7">
-                            <div class="flex items-center justify-center lg:justify-start gap-2 mb-3">
-                                <span class="text-xs font-black uppercase tracking-wider text-slate-500">त्वरित डिजिटल टूल्स (निःशुल्क उपयोग)</span>
-                                <span class="h-px flex-1 bg-slate-200 hidden sm:block max-w-[140px]"></span>
+                        <!-- 3. Quick Digital Tools Grid (All 11 Tools Included & Searchable) -->
+                        <div class="bg-white/90 border border-slate-200/90 rounded-3xl p-5 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-slate-100">
+                                <h3 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-blue-600"></i> त्वरित डिजिटल टूल्स
+                                </h3>
+                                <span class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-shield-halved mr-1"></i>100% मुफ़्त एवं सुरक्षित
+                                </span>
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
-                                <button type="button" onclick="openPage('screen-share')" class="relative bg-gradient-to-b from-indigo-50 to-white border border-indigo-200 hover:border-indigo-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
+
+                            <div id="quick-tools-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                                <button type="button" data-search="screen share remote desktop स्क्रीन शेयर रिमोट" onclick="openPage('screen-share')" class="searchable-item tool-card relative bg-gradient-to-b from-indigo-50/90 to-white border border-indigo-200 hover:border-indigo-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-desktop text-base"></i>
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-desktop text-lg"></i>
                                     </div>
                                     <div class="text-xs font-extrabold text-indigo-950">Screen Share</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">लाइव स्क्रीन कंट्रोल</div>
                                 </button>
-                                <button type="button" onclick="openPage('file-transfer')" class="relative bg-gradient-to-b from-sky-50 to-white border border-sky-200 hover:border-sky-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
+
+                                <button type="button" data-search="file transfer p2p share फ़ाइल फाइल शेयर ट्रांसफर" onclick="openPage('file-transfer')" class="searchable-item tool-card relative bg-gradient-to-b from-sky-50/90 to-white border border-sky-200 hover:border-sky-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-bolt text-base"></i>
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-bolt text-lg"></i>
                                     </div>
                                     <div class="text-xs font-extrabold text-sky-950">P2P File Share</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">बिना साइज लिमिट</div>
                                 </button>
-                                <button type="button" onclick="openPage('system-scanner')" class="relative bg-gradient-to-b from-teal-50 to-white border border-teal-200 hover:border-teal-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
+
+                                <button type="button" data-search="pc scanner system info diagnostic ram speed पीसी डायग्नोस्टिक स्कैनर" onclick="openPage('system-scanner')" class="searchable-item tool-card relative bg-gradient-to-b from-teal-50/90 to-white border border-teal-200 hover:border-teal-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
                                     <span class="absolute -top-2 right-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-stethoscope text-base"></i>
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-stethoscope text-lg"></i>
                                     </div>
                                     <div class="text-xs font-extrabold text-teal-950">PC Scanner</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">हार्डवेयर व स्पीड जाँच</div>
                                 </button>
-                                <button type="button" onclick="openPage('lpg-booking')" class="bg-gradient-to-b from-orange-50 to-white border border-orange-200 hover:border-orange-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-fire-flame-simple text-base"></i>
+
+                                <button type="button" data-search="aadhaar print pvc card आधार प्रिंट कार्ड" onclick="openPage('aadhaar-print')" class="searchable-item tool-card bg-gradient-to-b from-blue-50/80 to-white border border-blue-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-id-card text-lg"></i>
                                     </div>
-                                    <div class="text-xs font-extrabold text-orange-950">Indane गैस बुकिंग</div>
+                                    <div class="text-xs font-extrabold text-blue-950">आधार प्रिंट</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">तुरंत प्रिंट सेटअप</div>
                                 </button>
-                                <button type="button" onclick="openPage('pdf-tool')" class="bg-white border border-slate-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-file-pdf text-base"></i>
-                                    </div>
-                                    <div class="text-xs font-extrabold text-slate-800">JPEG to PDF</div>
-                                </button>
-                                <button type="button" onclick="openPage('passport-tool')" class="bg-white border border-slate-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-id-badge text-base"></i>
+
+                                <button type="button" data-search="passport photo signature ai पासपोर्ट फोटो सिग्नेचर" onclick="openPage('passport-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-cyan-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-id-badge text-lg"></i>
                                     </div>
                                     <div class="text-xs font-extrabold text-slate-800">पासपोर्ट फोटो</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">AI बैकग्राउंड व साइन</div>
                                 </button>
-                                <button type="button" onclick="openPage('dob-tool')" class="bg-white border border-slate-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-cake-candles text-base"></i>
+
+                                <button type="button" data-search="jpeg to pdf merge compress id card पीडीएफ स्कैनर मर्ज" onclick="openPage('pdf-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-rose-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-file-pdf text-lg"></i>
                                     </div>
-                                    <div class="text-xs font-extrabold text-slate-800">DOB Calculator</div>
+                                    <div class="text-xs font-extrabold text-slate-800">PDF स्टूडियो</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">स्कैन, मर्ज व KB कम</div>
                                 </button>
-                                <button type="button" onclick="openPage('scanner-tool')" class="bg-white border border-slate-200 hover:border-blue-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-barcode text-base"></i>
+
+                                <button type="button" data-search="indane lpg gas booking cylinder गैस बुकिंग इंडेन सिलेंडर" onclick="openPage('lpg-booking')" class="searchable-item tool-card bg-gradient-to-b from-orange-50/80 to-white border border-orange-200 hover:border-orange-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-fire-flame-simple text-lg"></i>
                                     </div>
-                                    <div class="text-xs font-extrabold text-slate-800">Barcode Reader</div>
+                                    <div class="text-xs font-extrabold text-orange-950">Indane गैस बुकिंग</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">WhatsApp व मिस्ड कॉल</div>
                                 </button>
-                                <button type="button" onclick="openPage('hindi-tool')" class="bg-gradient-to-b from-pink-50 to-white border border-pink-200 hover:border-pink-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md transition group">
-                                    <div class="w-9 h-9 mx-auto mb-1.5 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <i class="fa-solid fa-language text-base"></i>
+
+                                <button type="button" data-search="dob age calculator panchang जन्मतिथि आयु पंचांग" onclick="openPage('dob-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-purple-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-cake-candles text-lg"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-slate-800">DOB व पंचांग</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">भर्ती आयु पात्रता</div>
+                                </button>
+
+                                <button type="button" data-search="hindi typing mangal kruti dev voice हिंदी टाइपिंग कृतिदेव" onclick="openPage('hindi-tool')" class="searchable-item tool-card bg-gradient-to-b from-pink-50/80 to-white border border-pink-200 hover:border-pink-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-language text-lg"></i>
                                     </div>
                                     <div class="text-xs font-extrabold text-pink-950">Hindi &amp; Kruti Dev</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">बोलकर लिखें व बदलें</div>
+                                </button>
+
+                                <button type="button" data-search="barcode qr scanner reader बारकोड रीडर स्कैनर" onclick="openPage('scanner-tool')" class="searchable-item tool-card bg-white border border-slate-200 hover:border-emerald-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-barcode text-lg"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-slate-800">Barcode Reader</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">QR व बारकोड जाँच</div>
+                                </button>
+
+                                <button type="button" data-search="shok patra card design शोक पत्र कार्ड डिजाइन" onclick="openPage('card-design')" class="searchable-item tool-card bg-gradient-to-b from-amber-50/80 to-white border border-amber-200 hover:border-amber-500 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-scroll text-lg"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-amber-950">शोक पत्र कार्ड</div>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">तुरंत कार्ड डिज़ाइन</div>
+                                </button>
+
+                                <button type="button" onclick="openChatWindow()" data-search="ai assistant chatbot मदद सवाल rupesh ai" class="searchable-item tool-card bg-gradient-to-b from-slate-900 to-blue-950 text-white border border-slate-700 hover:border-amber-400 p-3.5 rounded-2xl text-center shadow-sm hover:shadow-md group">
+                                    <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-robot text-lg"></i>
+                                    </div>
+                                    <div class="text-xs font-extrabold text-white">Rupesh AI मदद</div>
+                                    <div class="text-[10px] text-amber-200 mt-0.5">दस्तावेज व योजना गाइड</div>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Daily Motivational Thought & Today in History -->
-                        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
-                            <!-- 1. Motivational Quote Card -->
-                            <div class="bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border border-amber-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                        <!-- 4. Daily Motivational Quote + Auto 365-Day Live Hindi History -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+                            <!-- Motivational Quote Card -->
+                            <div class="bg-gradient-to-br from-amber-50 via-orange-50/60 to-white border border-amber-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-amber-200/80">
                                         <h3 class="text-sm font-black text-amber-950 flex items-center gap-2">
                                             <i class="fa-solid fa-fire text-orange-600"></i> आज का प्रेरक सुविचार
                                         </h3>
-                                        <button type="button" onclick="nextMotivationalQuote()" title="अगला सुविचार देखें" class="text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg transition">
+                                        <button type="button" onclick="nextMotivationalQuote()" title="अगला सुविचार देखें" class="text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
                                             <i class="fa-solid fa-rotate"></i> बदलें
                                         </button>
                                     </div>
                                     <blockquote id="daily-quote-text" class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed italic"></blockquote>
                                     <p id="daily-quote-author" class="mt-2.5 text-[11px] font-extrabold text-amber-800"></p>
                                 </div>
-                                <button type="button" onclick="shareQuoteOnWhatsApp()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="shareQuoteOnWhatsApp()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp text-sm"></i> सुविचार WhatsApp पर शेयर करें
                                 </button>
                             </div>
 
-                            <!-- 2. Today in History / Historical Milestones Card -->
+                            <!-- Live Auto 365-Day Today in History Card -->
                             <div class="bg-gradient-to-br from-sky-50 via-blue-50/60 to-white border border-blue-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-blue-200/80">
-                                        <h3 id="history-card-heading" class="text-sm font-black text-blue-950 flex items-center gap-2">
+                                        <h3 id="history-card-heading" class="text-sm font-black text-blue-950 flex items-center gap-1.5">
                                             <i class="fa-solid fa-landmark text-blue-600"></i> आज का इतिहास
                                         </h3>
-                                        <span id="history-date-badge" class="text-[10px] font-extrabold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full"></span>
+                                        <div class="flex items-center gap-1.5">
+                                            <span id="history-date-badge" class="text-[10px] font-extrabold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full"></span>
+                                            <button type="button" onclick="loadAutoHindiHistory(true)" title="ताज़ा करें" class="w-6 h-6 rounded-lg bg-white hover:bg-blue-100 text-blue-700 border border-blue-200 flex items-center justify-center text-[10px] transition cursor-pointer">
+                                                <i class="fa-solid fa-arrows-rotate"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                     <ul id="today-history-list" class="space-y-2 text-xs text-slate-700 leading-relaxed font-medium"></ul>
                                 </div>
-                                <button type="button" onclick="shareHistoryOnWhatsApp()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="shareHistoryOnWhatsApp()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp text-sm"></i> इतिहास WhatsApp पर शेयर करें
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Sidebar: Direct Links + Mini Holiday Calendar 2026-2027 (Right 4 Cols) -->
+                    <!-- ========================================================= -->
+                    <!-- RIGHT SIDEBAR (4 Cols): Govt Links + Calendar + Rashifal  -->
+                    <!-- ========================================================= -->
                     <div class="lg:col-span-4 space-y-5">
 
-                        <!-- 1. Compact Direct Links Card -->
+                        <!-- 1. Official Government Portals Card (Searchable) -->
                         <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
                             <h3 class="text-sm font-black text-slate-900 mb-3.5 flex items-center justify-between pb-2.5 border-b border-slate-100">
                                 <span class="flex items-center gap-2">
-                                    <i class="fa-solid fa-bolt text-amber-500"></i> महत्वपूर्ण सरकारी लिंक
+                                    <i class="fa-solid fa-building-columns text-amber-500"></i> महत्वपूर्ण सरकारी लिंक
                                 </span>
                                 <span class="text-[10px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">Direct Portal</span>
                             </h3>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="aadhaar status uidai आधार स्टेटस" href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-fingerprint text-blue-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">आधार स्टेटस</div>
                                 </a>
-                                <a href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="pan card status uti पैन स्टेटस" href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-id-card text-emerald-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">पैन स्टेटस</div>
                                 </a>
-                                <a href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="sewa setu edistrict aay jati niwas सेवा सेतु आय जाति निवास" href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-file-shield text-indigo-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">सेवा सेतु स्टेटस</div>
                                 </a>
-                                <a href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="bhuiyan b1 khasra naksha भुइयां खसरा बी-1 जमीन" href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-seedling text-amber-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">बी-1 / खसरा</div>
                                 </a>
-                                <a href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="dhan kharidi paddy kisan token धान खरीदी किसान" href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-wheat-awn text-orange-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">धान खरीदी</div>
                                 </a>
-                                <a href="https://cgdcs.agristack.gov.in/crop-survey-cg/#/pages/grievanceRedressal/grievancesurveyDetails" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="dcs crop survey agristack डीसीएस गिरदावरी" href="https://cgdcs.agristack.gov.in/crop-survey-cg/#/pages/grievanceRedressal/grievancesurveyDetails" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-laptop-file text-purple-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">DCS पोर्टल</div>
                                 </a>
-                                <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="voter id eci list मतदाता सूची वोटर" href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-address-card text-rose-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">मतदाता सूची</div>
                                 </a>
-                                <a href="https://cg.smartpds.nic.in/login/citizen" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center transition group">
+                                <a data-search="ration card pds khadya राशन कार्ड" href="https://cg.smartpds.nic.in/login/citizen" target="_blank" rel="noopener noreferrer" class="searchable-item tool-card p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-center group">
                                     <i class="fa-solid fa-utensils text-teal-600 text-base mb-1 group-hover:scale-110 transition-transform"></i>
                                     <div class="text-[11px] font-bold text-slate-700 group-hover:text-blue-700">राशन कार्ड</div>
                                 </a>
                             </div>
                         </div>
 
-                        <!-- 2. Mini Calendar, Live Clock & Hindi Panchang Widget -->
+                        <!-- 2. Interactive Calendar (2026-2027), Live Clock, Meeus Panchang & Vedic Rashifal -->
                         <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm">
                             <!-- Live Digital Clock Banner -->
                             <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white rounded-2xl px-3.5 py-2.5 mb-3 flex items-center justify-between shadow-sm">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                    <span class="text-[11px] font-bold text-amber-300">लाइव समय</span>
+                                    <span class="text-[11px] font-bold text-amber-300">लाइव समय (IST)</span>
                                 </div>
                                 <div id="live-digital-clock" class="text-sm sm:text-base font-black tracking-wider text-white font-mono">
                                     --:--:--
@@ -255,11 +362,11 @@
                                     <i class="fa-regular fa-calendar-days text-blue-600"></i> कैलेंडर एवं पंचांग
                                 </h3>
                                 <div class="flex items-center gap-1">
-                                    <button type="button" onclick="changeCalMonth(-1)" title="पिछला महीना" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs transition">
+                                    <button type="button" onclick="changeCalMonth(-1)" title="पिछला महीना" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs transition cursor-pointer">
                                         <i class="fa-solid fa-chevron-left"></i>
                                     </button>
                                     <span id="cal-month-label" class="text-xs font-extrabold text-slate-800 px-2 min-w-[95px] text-center"></span>
-                                    <button type="button" onclick="changeCalMonth(1)" title="अगला महीना" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs transition">
+                                    <button type="button" onclick="changeCalMonth(1)" title="अगला महीना" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs transition cursor-pointer">
                                         <i class="fa-solid fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -279,21 +386,27 @@
                             <!-- Days Grid -->
                             <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
 
-                            <!-- Compact Color Mark Legend -->
+                            <!-- Selected Date Info Pill (Tap any date on mobile/PC to see holiday) -->
+                            <div id="cal-selected-info" class="hidden mt-2.5 bg-blue-50 border border-blue-200 text-blue-950 rounded-xl px-3 py-2 text-[11px] font-bold"></div>
+
+                            <!-- Compact Color Legend -->
                             <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1 text-[10px] font-bold text-slate-500">
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span> आज</span>
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-100 border border-rose-400 inline-block"></span> राजपत्रित/रवि</span>
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-100 border border-amber-400 inline-block"></span> बैंक शनि/ऐच्छिक</span>
                             </div>
 
-                            <!-- Today's Hindi Panchang Box -->
+                            <!-- Upcoming Holidays Auto Strip -->
+                            <div id="upcoming-holidays-box" class="mt-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 text-[10.5px]"></div>
+
+                            <!-- Today's Accurate Meeus Hindi Panchang Box -->
                             <div id="cal-panchang-box" class="mt-2.5 bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border border-amber-200/90 rounded-2xl p-3 text-[11px] text-slate-800 space-y-1.5"></div>
 
-                            <!-- Today's Daily Rashifal Widget -->
+                            <!-- Today's Real Vedic Chandra-Gochar Rashifal Widget -->
                             <div class="mt-2.5 bg-gradient-to-br from-indigo-50 via-purple-50/60 to-white border border-indigo-200/90 rounded-2xl p-3 text-[11px] text-slate-800 space-y-2">
                                 <div class="flex items-center justify-between gap-2 border-b border-indigo-200/80 pb-1.5">
                                     <span class="font-black text-indigo-950 flex items-center gap-1.5 shrink-0">
-                                        <i class="fa-solid fa-star-and-crescent text-indigo-600"></i> आज का राशिफल
+                                        <i class="fa-solid fa-star-and-crescent text-indigo-600"></i> वैदिक राशिफल
                                     </span>
                                     <select id="rashifal-select" onchange="renderDailyRashifal()" class="bg-white border border-indigo-200 rounded-lg px-2 py-0.5 text-[11px] font-extrabold text-indigo-900 outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer">
                                         <option value="0">♈ मेष (Aries)</option>
@@ -310,7 +423,8 @@
                                         <option value="11">♓ मीन (Pisces)</option>
                                     </select>
                                 </div>
-                                <p id="rashifal-text" class="text-[11px] leading-relaxed text-slate-700 font-medium"></p>
+                                <div id="rashifal-gochar-meta" class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]"></div>
+                                <p id="rashifal-text" class="text-[11.5px] leading-relaxed text-slate-700 font-medium"></p>
                                 <div class="flex items-center justify-between pt-0.5 text-[10px] font-extrabold">
                                     <span class="bg-white border border-indigo-100 px-2.5 py-0.5 rounded-lg text-indigo-900">
                                         शुभ रंग: <span id="rashifal-color" class="text-indigo-600"></span>
@@ -319,19 +433,18 @@
                                         शुभ अंक: <span id="rashifal-number" class="text-purple-700"></span>
                                     </span>
                                 </div>
-                                <button type="button" onclick="shareRashifalOnWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold py-2 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="shareRashifalOnWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold py-2 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp text-sm"></i> राशिफल WhatsApp पर शेयर करें
                                 </button>
                             </div>
                         </div>
 
                     </div>
-
                 </div>
 
                 <!-- About This Website Section -->
-                <div class="mt-16 pt-12 border-t border-slate-200">
-                    <div class="text-center mb-10">
+                <div class="mt-14 pt-10 border-t border-slate-200">
+                    <div class="text-center mb-8">
                         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-3.5 py-1 rounded-full mb-3">
                             <i class="fa-solid fa-globe text-blue-600"></i> इस वेबसाइट के बारे में
                         </span>
@@ -356,7 +469,7 @@
                             </div>
                             <h4 class="text-lg font-black text-slate-900 mb-2">स्मार्ट ऑनलाइन डिजिटल टूल्स</h4>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                इस वेबसाइट पर पासपोर्ट साइज फोटो मेकर, JPEG से PDF कन्वर्टर, आयु कैलकुलेटर, बारकोड रीडर और हिंदी/कृतिदेव टाइपिंग टूल्स निःशुल्क उपलब्ध हैं।
+                                पासपोर्ट साइज फोटो मेकर, JPEG से PDF कन्वर्टर, आयु व पंचांग कैलकुलेटर, बारकोड रीडर, P2P फ़ाइल शेयर और हिंदी/कृतिदेव टाइपिंग टूल्स निःशुल्क उपलब्ध हैं।
                             </p>
                         </div>
 
@@ -366,7 +479,7 @@
                             </div>
                             <h4 class="text-lg font-black text-slate-900 mb-2">विज्ञापन-मुक्त एवं 100% सुरक्षित</h4>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                यह वेबसाइट पूरी तरह विज्ञापन-मुक्त (No Ads) है और आपके किसी भी दस्तावेज या डेटा को कहीं भी सेव या शेयर नहीं करती है।
+                                यह वेबसाइट पूरी तरह विज्ञापन-मुक्त (No Ads) है और आपके किसी भी दस्तावेज या डेटा को किसी बाहरी सर्वर पर सेव या शेयर नहीं करती है।
                             </p>
                         </div>
                     </div>
@@ -394,7 +507,6 @@
     <!-- Rupesh AI Chatbot -->
     <div id="chatbot-container" class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end">
         <div id="chat-window" class="hidden w-[92vw] sm:w-[390px] bg-white rounded-3xl shadow-2xl border border-slate-200 mb-3 overflow-hidden flex-col transition-all origin-bottom-right">
-            <!-- Header -->
             <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white p-4 flex justify-between items-center shadow-md">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 flex items-center justify-center shadow-lg font-bold">
@@ -418,39 +530,25 @@
                 </div>
             </div>
 
-            <!-- Messages -->
             <div id="chat-messages" class="h-[330px] overflow-y-auto p-4 space-y-3 bg-slate-50 text-sm">
                 <div class="flex gap-2.5">
                     <div class="w-7 h-7 rounded-xl bg-slate-900 shrink-0 flex items-center justify-center mt-1 shadow-sm">
                         <i class="fa-solid fa-wand-magic-sparkles text-xs text-amber-400"></i>
                     </div>
                     <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-200/80 text-slate-700 text-xs leading-relaxed">
-                        नमस्ते! 🙏 मैं <b>Rupesh AI</b> हूँ। बताइए, आज मैं आपकी क्या सहायता कर सकता हूँ? आप नीचे दिए गए विकल्प चुन सकते हैं या अपना सवाल लिख सकते हैं:
+                        नमस्ते! 🙏 मैं <b>Rupesh AI</b> हूँ। बताइए, आज मैं आपकी क्या सहायता कर सकता हूँ? नीचे दिए गए विकल्प चुनें या अपना सवाल लिखें:
                         <div class="mt-3 flex flex-wrap gap-1.5">
-                            <button type="button" onclick="handleQuickAction('docs')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
-                                📄 आय-जाति-निवास दस्तावेज
-                            </button>
-                            <button type="button" onclick="handleQuickAction('kisan')" class="bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
-                                🌾 धान खरीदी / किसान कोड
-                            </button>
-                            <button type="button" onclick="handleQuickAction('lpg')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
-                                🔥 Indane गैस बुकिंग
-                            </button>
-                            <button type="button" onclick="handleQuickAction('tools')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
-                                🛠️ वेबसाइट के मुफ्त टूल्स
-                            </button>
-                            <button type="button" onclick="handleQuickAction('remote')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
-                                🖥️ Screen Share &amp; P2P फ़ाइल
-                            </button>
-                            <button type="button" onclick="handleQuickAction('branch')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
-                                📍 शाखा पता व संपर्क नंबर
-                            </button>
+                            <button type="button" onclick="handleQuickAction('docs')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">📄 आय-जाति-निवास दस्तावेज</button>
+                            <button type="button" onclick="handleQuickAction('kisan')" class="bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🌾 धान खरीदी / किसान कोड</button>
+                            <button type="button" onclick="handleQuickAction('lpg')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🔥 Indane गैस बुकिंग</button>
+                            <button type="button" onclick="handleQuickAction('tools')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🛠️ वेबसाइट के मुफ्त टूल्स</button>
+                            <button type="button" onclick="handleQuickAction('remote')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🖥️ Screen Share &amp; P2P फ़ाइल</button>
+                            <button type="button" onclick="handleQuickAction('branch')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">📍 शाखा पता व संपर्क नंबर</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Input -->
             <div class="p-3 border-t border-slate-200 bg-white">
                 <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex gap-2">
                     <input type="text" id="chat-input" placeholder="Rupesh AI से कुछ भी पूछें..." class="flex-1 border border-slate-300 rounded-full px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 bg-slate-50" required autocomplete="off">
@@ -461,8 +559,7 @@
             </div>
         </div>
 
-        <!-- Floating Trigger Pill -->
-        <button type="button" onclick="toggleChat()" id="chat-toggle-btn" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 hover:scale-105 text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.45)] flex items-center gap-2.5 transition-all duration-300 bot-float ring-2 ring-amber-400/70">
+        <button type="button" onclick="toggleChat()" id="chat-toggle-btn" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 hover:scale-105 text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.45)] flex items-center gap-2.5 transition-all duration-300 bot-float ring-2 ring-amber-400/70 cursor-pointer">
             <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-lg"></i>
             <span class="font-black text-xs sm:text-sm tracking-wide">Rupesh AI</span>
         </button>
@@ -474,9 +571,11 @@
         <span id="custom-toast-msg"></span>
     </div>
 
-    <!-- Home Page Widgets, Accurate Meeus Panchang, 2026-2027 Holidays, Safe CSV Parser & Rupesh AI -->
+    <!-- Core Home Scripts: Hero Live Status, Instant Search, 2026-2027 Calendar, Meeus Panchang, Auto 365-Day History, Vedic Gochar Rashifal, Safe CSV & Rupesh AI -->
     <script>
-        // 0. Security & Date Helpers
+        // =========================================================================
+        // 0. SECURITY, IST TIME & SEARCH HELPERS
+        // =========================================================================
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -495,47 +594,98 @@
             return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
         }
 
-        function getISTDaySeed() {
-            return Math.floor((Date.now() + 19800000) / 86400000);
+        function getISTNowParts() {
+            const ist = new Date(Date.now() + 19800000);
+            return {
+                year: ist.getUTCFullYear(),
+                monthIdx: ist.getUTCMonth(),
+                day: ist.getUTCDate(),
+                dow: ist.getUTCDay(),
+                hours: ist.getUTCHours(),
+                minutes: ist.getUTCMinutes(),
+                seconds: ist.getUTCSeconds(),
+                daySeed: Math.floor((Date.now() + 19800000) / 86400000)
+            };
         }
 
-        // 1. Live Clock, Mini Calendar (2026 + 2027) & Accurate Meeus Hindu Panchang
+        function updateHeroLiveGreetingAndShopStatus() {
+            const p = getISTNowParts();
+            const greetEl = document.getElementById('dynamic-greeting-badge');
+            const statusEl = document.getElementById('shop-live-status');
+
+            if (greetEl) {
+                let greet = 'सुप्रभात', icon = 'fa-sun';
+                if (p.hours >= 12 && p.hours < 17) { greet = 'शुभ दोपहर'; icon = 'fa-cloud-sun'; }
+                else if (p.hours >= 17) { greet = 'शुभ संध्या'; icon = 'fa-moon'; }
+                greetEl.innerHTML = `<i class="fa-solid ${icon}"></i> ${greet}! रूपेश कंप्यूटर्स में स्वागत है`;
+            }
+
+            if (statusEl) {
+                const isSunday = p.dow === 0;
+                const isOpen = !isSunday && (p.hours >= 10 && p.hours < 18);
+                if (isOpen) {
+                    statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 px-3 py-1 rounded-full';
+                    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> केंद्र अभी खुला है (10 AM – 6 PM)';
+                } else if (isSunday) {
+                    statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-rose-500/20 border border-rose-400/40 text-rose-200 px-3 py-1 rounded-full';
+                    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span> रविवार साप्ताहिक अवकाश (ऑनलाइन टूल्स 24×7 चालू)';
+                } else {
+                    statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-amber-500/20 border border-amber-400/40 text-amber-200 px-3 py-1 rounded-full';
+                    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> केंद्र बंद है • सुबह 10 बजे खुलेगा (टूल्स 24×7 चालू)';
+                }
+            }
+        }
+
+        window.filterHomeQuickItems = function(query) {
+            const q = String(query || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            const emptyHint = document.getElementById('search-empty-hint');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+            const items = document.querySelectorAll('.searchable-item');
+            let visibleCount = 0;
+            items.forEach(el => {
+                const hay = ((el.getAttribute('data-search') || '') + ' ' + (el.textContent || '')).toLowerCase();
+                const match = !q || hay.includes(q);
+                el.style.display = match ? '' : 'none';
+                if (match) visibleCount++;
+            });
+            if (emptyHint) emptyHint.classList.toggle('hidden', visibleCount > 0 || !q);
+        };
+
+        window.clearHomeQuickSearch = function() {
+            const inp = document.getElementById('quick-site-search');
+            if (inp) { inp.value = ''; inp.focus(); }
+            filterHomeQuickItems('');
+        };
+
+        // =========================================================================
+        // 1. LIVE CLOCK, INTERACTIVE 2026-2027 CALENDAR & MEEUS ASTRONOMICAL ENGINE
+        // =========================================================================
         const HINDI_MONTHS = [
             'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
             'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'
         ];
-
-        const HINDI_WEEKDAYS = [
-            'रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'
-        ];
-
-        const HINDU_LUNAR_MONTHS = [
-            'चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्रपद',
-            'अश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'
-        ];
-
+        const HINDI_WEEKDAYS = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+        const HINDU_LUNAR_MONTHS = ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्रपद', 'अश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'];
         const TITHI_NAMES = [
-            'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी',
-            'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी',
-            'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा',
-            'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी',
-            'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी',
-            'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'अमावस्या'
+            'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी',
+            'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा',
+            'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी',
+            'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'अमावस्या'
         ];
-
+        const GOCHAR_RASHI_NAMES = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुंभ', 'मीन'];
+        const GOCHAR_NAKSHATRAS = [
+            'अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशिरा', 'आर्द्रा', 'पुनर्वसु', 'पुष्य', 'आश्लेषा',
+            'मघा', 'पूर्वाफाल्गुनी', 'उत्तराफाल्गुनी', 'हस्त', 'चित्रा', 'स्वाति', 'विशाखा', 'अनुराधा', 'ज्येष्ठा',
+            'मूल', 'पूर्वाषाढ़ा', 'उत्तराषाढ़ा', 'श्रवण', 'धनिष्ठा', 'शतभिषा', 'पूर्वभाद्रपद', 'उत्तरभाद्रपद', 'रेवती'
+        ];
         const RAHUKAAL_BY_DAY = [
-            '04:30 PM - 06:00 PM', // रविवार
-            '07:30 AM - 09:00 AM', // सोमवार
-            '03:00 PM - 04:30 PM', // मंगलवार
-            '12:00 PM - 01:30 PM', // बुधवार
-            '01:30 PM - 03:00 PM', // गुरुवार
-            '10:30 AM - 12:00 PM', // शुक्रवार
-            '09:00 AM - 10:30 AM'  // शनिवार
+            '04:30 PM - 06:00 PM', '07:30 AM - 09:00 AM', '03:00 PM - 04:30 PM',
+            '12:00 PM - 01:30 PM', '01:30 PM - 03:00 PM', '10:30 AM - 12:00 PM', '09:00 AM - 10:30 AM'
         ];
 
-        // Gazetted Holidays (2026 + 2027 Official DoPT & CG Key Holidays)
         const GAZETTED_HOLIDAYS = {
-            // 2026
             '2026-01-26': 'गणतंत्र दिवस (राजपत्रित)',
             '2026-03-04': 'होली (राजपत्रित)',
             '2026-03-21': 'ईद-उल-फ़ितर (राजपत्रित)',
@@ -550,11 +700,11 @@
             '2026-09-04': 'जन्माष्टमी (राजपत्रित)',
             '2026-10-02': 'महात्मा गांधी जयंती (राजपत्रित)',
             '2026-10-20': 'दशहरा (राजपत्रित)',
-            '2026-11-08': 'दिवाली / दीपावली (राजपत्रित)',
+            '2026-11-08': 'दीपावली (राजपत्रित)',
             '2026-11-24': 'गुरु नानक जयंती (राजपत्रित)',
             '2026-12-18': 'गुरु घासीदास जयंती (छ.ग. अवकाश)',
             '2026-12-25': 'क्रिसमस डे (राजपत्रित)',
-            // 2027
+            // 2027 DoPT Gazetted Holidays
             '2027-01-26': 'गणतंत्र दिवस (राजपत्रित)',
             '2027-03-10': 'ईद-उल-फ़ितर (राजपत्रित)',
             '2027-03-23': 'होली (राजपत्रित)',
@@ -573,77 +723,45 @@
             '2027-12-25': 'क्रिसमस डे (राजपत्रित)'
         };
 
-        // Restricted & Regional Holidays (2026 + 2027)
         const RESTRICTED_HOLIDAYS = {
-            // 2026
             '2026-01-01': 'नव वर्ष दिवस (ऐच्छिक)',
-            '2026-01-03': 'हज़रत अली जयंती (ऐच्छिक)',
-            '2026-01-14': 'मकर संक्रांति / माघ बिहू / पोंगल (ऐच्छिक)',
-            '2026-01-23': 'श्री पंचमी / बसंत पंचमी (ऐच्छिक)',
-            '2026-02-01': 'गुरु रविदास जयंती (ऐच्छिक)',
-            '2026-02-12': 'स्वामी दयानंद सरस्वती जयंती (ऐच्छिक)',
+            '2026-01-14': 'मकर संक्रांति / पोंगल (ऐच्छिक)',
+            '2026-01-23': 'बसंत पंचमी (ऐच्छिक)',
             '2026-02-15': 'महाशिवरात्रि (ऐच्छिक)',
-            '2026-02-19': 'शिवाजी जयंती (ऐच्छिक)',
-            '2026-03-03': 'होलिका दहन / डोल यात्रा (ऐच्छिक)',
-            '2026-03-19': 'चैत्र शुक्लादि / गुड़ी पड़वा / उगादी / चेटी चंड (ऐच्छिक)',
-            '2026-03-20': 'जुमात-उल-विदा (ऐच्छिक)',
-            '2026-04-05': 'ईस्टर संडे (ऐच्छिक)',
-            '2026-04-14': 'बैसाखी / विशु / डॉ. अम्बेडकर जयंती (ऐच्छिक)',
-            '2026-04-15': 'वैशाखादी / बहाग बिहू (ऐच्छिक)',
-            '2026-05-09': 'गुरु रवींद्रनाथ टैगोर जयंती (ऐच्छिक)',
-            '2026-07-16': 'रथ यात्रा (ऐच्छिक)',
-            '2026-08-15': 'पारसी नव वर्ष / नौरोज़ (ऐच्छिक)',
-            '2026-08-26': 'ओणम / थिरु ओणम (ऐच्छिक)',
+            '2026-03-03': 'होलिका दहन (ऐच्छिक)',
+            '2026-03-19': 'गुड़ी पड़वा / चैत्र शुक्लादि (ऐच्छिक)',
+            '2026-04-14': 'डॉ. अम्बेडकर जयंती / बैसाखी (ऐच्छिक)',
             '2026-08-28': 'रक्षाबंधन (ऐच्छिक)',
-            '2026-09-14': 'गणेश चतुर्थी / विनायक चतुर्थी (ऐच्छिक)',
-            '2026-10-18': 'दशहरा - सप्तमी (ऐच्छिक)',
-            '2026-10-19': 'दशहरा - महाष्टमी (ऐच्छिक)',
-            '2026-10-20': 'दशहरा - महानवमी (ऐच्छिक)',
-            '2026-10-26': 'महर्षि वाल्मीकि जयंती (ऐच्छिक)',
+            '2026-09-14': 'गणेश चतुर्थी (ऐच्छिक)',
             '2026-10-29': 'करवा चौथ (ऐच्छिक)',
-            '2026-11-08': 'नरक चतुर्दशी (ऐच्छिक)',
             '2026-11-09': 'गोवर्धन पूजा (ऐच्छिक)',
             '2026-11-11': 'भाई दूज (ऐच्छिक)',
-            '2026-11-15': 'छठ पूजा / सूर्य षष्ठी (ऐच्छिक)',
-            '2026-11-24': 'गुरु तेग बहादुर शहादत दिवस (ऐच्छिक)',
-            '2026-12-23': 'हज़रत अली जयंती (ऐच्छिक)',
+            '2026-11-15': 'छठ पूजा (ऐच्छिक)',
             '2026-12-24': 'क्रिसमस ईव (ऐच्छिक)',
-            // 2027 (DoPT + Chhattisgarh State/Local)
+            // 2027 DoPT + Chhattisgarh State/Local Holidays
             '2027-01-01': 'नव वर्ष दिवस (ऐच्छिक)',
-            '2027-01-14': 'मकर संक्रांति / माघ बिहू (ऐच्छिक)',
+            '2027-01-14': 'मकर संक्रांति (ऐच्छिक)',
             '2027-01-15': 'गुरु गोविंद सिंह जयंती / पोंगल (ऐच्छिक)',
             '2027-01-22': 'छेरछेरा (छ.ग. स्थानीय अवकाश)',
-            '2027-02-11': 'श्री पंचमी / बसंत पंचमी (ऐच्छिक)',
+            '2027-02-11': 'बसंत पंचमी (ऐच्छिक)',
             '2027-02-19': 'शिवाजी जयंती (ऐच्छिक)',
             '2027-02-20': 'गुरु रविदास जयंती / माघ पूर्णिमा (ऐच्छिक)',
-            '2027-03-02': 'स्वामी दयानंद सरस्वती जयंती (ऐच्छिक)',
-            '2027-03-05': 'जुमात-उल-विदा (ऐच्छिक)',
             '2027-03-06': 'महाशिवरात्रि (ऐच्छिक)',
-            '2027-03-22': 'होलिका दहन / डोल यात्रा (ऐच्छिक)',
-            '2027-03-28': 'ईस्टर संडे (ऐच्छिक)',
-            '2027-04-02': 'भक्त माता कर्मा जयंती (छ.ग. अवकाश)',
-            '2027-04-07': 'चैत्र शुक्लादि / गुड़ी पड़वा / उगादी (ऐच्छिक)',
+            '2027-03-22': 'होलिका दहन (ऐच्छिक)',
+            '2027-04-02': 'भक्त माता कर्मा जयंती (छ.ग.)',
+            '2027-04-07': 'गुड़ी पड़वा / चैत्र शुक्लादि (ऐच्छिक)',
             '2027-04-14': 'डॉ. अम्बेडकर जयंती / बैसाखी (ऐच्छिक)',
-            '2027-04-15': 'वैशाखादी / बहाग बिहू (ऐच्छिक)',
-            '2027-06-18': 'कबीर जयंती (छ.ग. अवकाश)',
+            '2027-06-18': 'कबीर जयंती (छ.ग.)',
             '2027-07-05': 'रथ यात्रा (ऐच्छिक)',
             '2027-08-02': 'हरेली (छ.ग. राज्य अवकाश)',
             '2027-08-09': 'विश्व आदिवासी दिवस (छ.ग. अवकाश)',
             '2027-08-17': 'रक्षाबंधन (ऐच्छिक)',
             '2027-09-03': 'हरतालिका तीज / तीजा (छ.ग. अवकाश)',
-            '2027-09-04': 'गणेश चतुर्थी / विनायक चतुर्थी (ऐच्छिक)',
-            '2027-09-12': 'ओणम / थिरु ओणम (ऐच्छिक)',
-            '2027-10-06': 'दशहरा - सप्तमी (ऐच्छिक)',
-            '2027-10-07': 'दशहरा - महाष्टमी (ऐच्छिक)',
-            '2027-10-08': 'दशहरा - महानवमी (ऐच्छिक)',
-            '2027-10-15': 'महर्षि वाल्मीकि जयंती (ऐच्छिक)',
+            '2027-09-04': 'गणेश चतुर्थी (ऐच्छिक)',
             '2027-10-18': 'करवा चौथ (ऐच्छिक)',
-            '2027-10-28': 'नरक चतुर्दशी (ऐच्छिक)',
             '2027-10-30': 'गोवर्धन पूजा (ऐच्छिक)',
             '2027-10-31': 'भाई दूज (ऐच्छिक)',
-            '2027-11-04': 'छठ पूजा / सूर्य षष्ठी (ऐच्छिक)',
-            '2027-11-24': 'गुरु तेग बहादुर शहादत दिवस (ऐच्छिक)',
-            '2027-12-12': 'हज़रत अली जयंती (ऐच्छिक)',
+            '2027-11-04': 'छठ पूजा (ऐच्छिक)',
             '2027-12-18': 'गुरु घासीदास जयंती (छ.ग. अवकाश)',
             '2027-12-24': 'क्रिसमस ईव (ऐच्छिक)'
         };
@@ -652,10 +770,10 @@
             const clockEl = document.getElementById('live-digital-clock');
             if (!clockEl) return;
             const update = () => {
-                const now = new Date();
-                let hrs = now.getHours();
-                const mins = String(now.getMinutes()).padStart(2, '0');
-                const secs = String(now.getSeconds()).padStart(2, '0');
+                const p = getISTNowParts();
+                let hrs = p.hours;
+                const mins = String(p.minutes).padStart(2, '0');
+                const secs = String(p.seconds).padStart(2, '0');
                 const ampm = hrs >= 12 ? 'PM' : 'AM';
                 hrs = hrs % 12 || 12;
                 clockEl.textContent = `${String(hrs).padStart(2, '0')}:${mins}:${secs} ${ampm}`;
@@ -664,58 +782,55 @@
             setInterval(update, 1000);
         }
 
-        // Verified Astronomical Meeus Hindu Panchang (Unified with dob-tool.html)
-        function getHinduPanchang(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = dateObj.getMonth() + 1;
-            const d = dateObj.getDate();
-            const hr = dateObj.getHours();
-            const mn = dateObj.getMinutes();
-            const sec = dateObj.getSeconds();
-
-            const utcMs = Date.UTC(y, m - 1, d, hr, mn, sec) - (5.5 * 3600000);
+        // Unified Astronomical Meeus Engine (Used for BOTH Panchang & Vedic Chandra-Gochar Rashifal)
+        function computeAstronomicalPanchang(dateObj) {
+            const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
+            const utcMs = Date.UTC(y, m - 1, d, dateObj.getHours(), dateObj.getMinutes(), dateObj.getSeconds()) - (5.5 * 3600000);
             const jd = (utcMs / 86400000.0) + 2440587.5;
-            const D = jd - 2451545.0;
-            const T = D / 36525.0;
-            const RAD = Math.PI / 180;
+            const D = jd - 2451545.0, T = D / 36525.0, RAD = Math.PI / 180;
             const norm360 = (deg) => ((deg % 360) + 360) % 360;
 
             const L0 = norm360(280.46646 + 36000.76983 * T);
             const Ms = norm360(357.52911 + 35999.05029 * T) * RAD;
             const Cs = (1.914602 - 0.004817 * T) * Math.sin(Ms) + 0.019993 * Math.sin(2 * Ms) + 0.000289 * Math.sin(3 * Ms);
-            const sunTropical = norm360(L0 + Cs);
+            const sunTrop = norm360(L0 + Cs);
 
             const Lp = norm360(218.3164477 + 13.17639648 * D);
             const Mp = norm360(134.9633964 + 13.06499295 * D) * RAD;
             const De = norm360(297.8501921 + 12.19074912 * D) * RAD;
             const Ms2 = norm360(357.5291092 + 0.98560028 * D) * RAD;
             const F = norm360(93.2720950 + 13.22935024 * D) * RAD;
-            const moonTropical = norm360(
+            const moonTrop = norm360(
                 Lp + 6.288774 * Math.sin(Mp) + 1.274027 * Math.sin(2 * De - Mp)
                 + 0.658314 * Math.sin(2 * De) + 0.213618 * Math.sin(2 * Mp)
                 - 0.185116 * Math.sin(Ms2) - 0.114332 * Math.sin(2 * F)
             );
 
             const ayanamsa = 23.853056 + (D / 365.2422) * 0.013969;
-            const sunNirayana = norm360(sunTropical - ayanamsa);
-            const elongation = norm360(moonTropical - sunTropical);
+            const sunNir = norm360(sunTrop - ayanamsa);
+            const moonNir = norm360(moonTrop - ayanamsa);
+            const elong = norm360(moonTrop - sunTrop);
 
-            const tithiIndex = Math.floor(elongation / 12) % 30;
-            const isKrishna = tithiIndex >= 15;
+            const tithiIdx = Math.floor(elong / 12) % 30;
+            const isKrishna = tithiIdx >= 15;
             const paksha = isKrishna ? 'कृष्ण पक्ष' : 'शुक्ल पक्ष';
-            const tithi = TITHI_NAMES[tithiIndex];
-
-            const solarMonthIdx = Math.floor(sunNirayana / 30) % 12;
+            const solarMonthIdx = Math.floor(sunNir / 30) % 12;
             const hinduMonth = HINDU_LUNAR_MONTHS[isKrishna ? (solarMonthIdx + 1) % 12 : solarMonthIdx];
             const vikramSamvat = (m > 3 || (m === 3 && d >= 22)) ? y + 57 : y + 56;
             const dayIdx = dateObj.getDay();
+
+            const moonRashiIdx = Math.floor(moonNir / 30) % 12;
+            const nakshatraIdx = Math.floor(moonNir / (360 / 27)) % 27;
 
             return {
                 dateStr: `${d} ${HINDI_MONTHS[dateObj.getMonth()]} ${y} (${HINDI_WEEKDAYS[dayIdx]})`,
                 vikramSamvat,
                 hinduMonth,
                 paksha,
-                tithi,
+                tithi: TITHI_NAMES[tithiIdx],
+                nakshatra: GOCHAR_NAKSHATRAS[nakshatraIdx],
+                moonRashiIdx,
+                moonRashiName: GOCHAR_RASHI_NAMES[moonRashiIdx],
                 rahukaal: RAHUKAAL_BY_DAY[dayIdx]
             };
         }
@@ -724,14 +839,44 @@
         let viewYear = todayDate.getFullYear();
         let viewMonth = todayDate.getMonth();
 
+        function renderUpcomingHolidays() {
+            const box = document.getElementById('upcoming-holidays-box');
+            if (!box) return;
+            const todayISO = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+            const allMap = { ...RESTRICTED_HOLIDAYS, ...GAZETTED_HOLIDAYS };
+            const upcoming = Object.entries(allMap)
+                .filter(([k]) => k >= todayISO)
+                .sort((a, b) => a[0].localeCompare(b[0]))
+                .slice(0, 3);
+
+            if (!upcoming.length) { box.classList.add('hidden'); return; }
+            box.innerHTML = `
+                <div class="font-black text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-check text-blue-600"></i> आगामी प्रमुख अवकाश:
+                </div>
+                <div class="space-y-1">
+                    ${upcoming.map(([iso, label]) => {
+                        const [yr, mo, dy] = iso.split('-').map(Number);
+                        const isGaz = Boolean(GAZETTED_HOLIDAYS[iso]);
+                        return `<div class="flex items-center justify-between gap-2 bg-white border border-slate-200/80 rounded-lg px-2 py-1">
+                            <span class="font-bold text-slate-800 truncate">${escapeHTML(label)}</span>
+                            <span class="shrink-0 font-extrabold ${isGaz ? 'text-rose-600' : 'text-amber-700'}">${dy} ${HINDI_MONTHS[mo - 1]}</span>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+        }
+
         function renderMiniCalendar() {
             const labelEl = document.getElementById('cal-month-label');
             const gridEl = document.getElementById('cal-days-grid');
             const panchangEl = document.getElementById('cal-panchang-box');
+            const selInfoEl = document.getElementById('cal-selected-info');
             if (!labelEl || !gridEl) return;
 
             labelEl.textContent = `${HINDI_MONTHS[viewMonth]} ${viewYear}`;
             gridEl.innerHTML = '';
+            if (selInfoEl) selInfoEl.classList.add('hidden');
 
             const firstDay = new Date(viewYear, viewMonth, 1).getDay();
             const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -758,43 +903,38 @@
 
                 const gazettedName = GAZETTED_HOLIDAYS[fullKey] || null;
                 const restrictedName = RESTRICTED_HOLIDAYS[fullKey] || null;
+                const isToday = (day === todayDate.getDate() && viewMonth === todayDate.getMonth() && viewYear === todayDate.getFullYear());
 
-                const isToday = (
-                    day === todayDate.getDate() &&
-                    viewMonth === todayDate.getMonth() &&
-                    viewYear === todayDate.getFullYear()
-                );
-
-                const cell = document.createElement('div');
-                let baseClass = 'h-7 rounded-lg flex items-center justify-center font-bold cursor-default transition select-none ';
-
-                if (isToday) {
-                    baseClass += 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-200';
-                } else if (gazettedName || isSunday) {
-                    baseClass += 'bg-rose-50 text-rose-600 border border-rose-200/80';
-                } else if (isBankSaturday || restrictedName) {
-                    baseClass += 'bg-amber-50 text-amber-800 border border-amber-300/80';
-                } else {
-                    baseClass += 'text-slate-700 hover:bg-slate-100';
-                }
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                let baseClass = 'h-7 w-full rounded-lg flex items-center justify-center font-bold transition select-none cursor-pointer ';
+                if (isToday) baseClass += 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-200';
+                else if (gazettedName || isSunday) baseClass += 'bg-rose-50 text-rose-600 border border-rose-200/80 hover:bg-rose-100';
+                else if (isBankSaturday || restrictedName) baseClass += 'bg-amber-50 text-amber-800 border border-amber-300/80 hover:bg-amber-100';
+                else baseClass += 'text-slate-700 hover:bg-slate-100';
 
                 cell.className = baseClass;
                 cell.textContent = day;
 
-                const tooltipParts = [];
-                if (isSunday) tooltipParts.push('रविवार (साप्ताहिक अवकाश)');
-                if (gazettedName) tooltipParts.push(gazettedName);
-                if (restrictedName) tooltipParts.push(restrictedName);
-                if (isBankSaturday) tooltipParts.push(`बैंक अवकाश (${saturdayCounter === 2 ? 'दूसरा' : 'चौथा'} शनिवार)`);
-                if (tooltipParts.length > 0) {
-                    cell.title = `${day} ${HINDI_MONTHS[viewMonth]} ${viewYear}: ${tooltipParts.join(' | ')}`;
-                }
+                const infoParts = [];
+                if (isSunday) infoParts.push('रविवार (साप्ताहिक अवकाश)');
+                if (gazettedName) infoParts.push(gazettedName);
+                if (restrictedName) infoParts.push(restrictedName);
+                if (isBankSaturday) infoParts.push(`बैंक अवकाश (${saturdayCounter === 2 ? 'दूसरा' : 'चौथा'} शनिवार)`);
+
+                const summaryStr = infoParts.length ? infoParts.join(' • ') : 'सामान्य कार्यदिवस';
+                cell.title = `${day} ${HINDI_MONTHS[viewMonth]} ${viewYear}: ${summaryStr}`;
+                cell.addEventListener('click', () => {
+                    if (!selInfoEl) return;
+                    selInfoEl.textContent = `📅 ${day} ${HINDI_MONTHS[viewMonth]} ${viewYear} (${HINDI_WEEKDAYS[dayOfWeek]}): ${summaryStr}`;
+                    selInfoEl.classList.remove('hidden');
+                });
 
                 gridEl.appendChild(cell);
             }
 
             if (panchangEl) {
-                const p = getHinduPanchang(new Date());
+                const p = computeAstronomicalPanchang(new Date());
                 panchangEl.innerHTML = `
                     <div class="flex items-center justify-between border-b border-amber-200/80 pb-1.5">
                         <span class="font-black text-amber-900 flex items-center gap-1.5">
@@ -811,8 +951,8 @@
                             <div class="font-extrabold text-slate-900">${p.hinduMonth}, ${p.paksha}</div>
                         </div>
                         <div class="bg-white/90 border border-amber-100 rounded-xl px-2.5 py-1.5">
-                            <div class="text-[9px] font-bold text-slate-400">आज की तिथि</div>
-                            <div class="font-extrabold text-orange-700">${p.tithi}</div>
+                            <div class="text-[9px] font-bold text-slate-400">तिथि / नक्षत्र</div>
+                            <div class="font-extrabold text-orange-700">${p.tithi} • ${p.nakshatra}</div>
                         </div>
                     </div>
                     <div class="flex items-center justify-between bg-rose-50/80 border border-rose-100 rounded-xl px-2.5 py-1 text-[10px] font-bold text-rose-800">
@@ -824,37 +964,34 @@
                     </button>
                 `;
             }
+            renderUpcomingHolidays();
         }
 
         window.sharePanchangOnWhatsApp = function() {
-            const p = getHinduPanchang(new Date());
+            const p = computeAstronomicalPanchang(new Date());
             const shareText =
 `🕉️ *आज का पंचांग*
 
 📅 *दिनांक:* ${p.dateStr}
 📜 *विक्रम संवत्:* ${p.vikramSamvat}
 🌙 *हिंदू मास / पक्ष:* ${p.hinduMonth}, ${p.paksha}
-✨ *आज की तिथि:* ${p.tithi}
+✨ *तिथि व नक्षत्र:* ${p.tithi} (${p.nakshatra} नक्षत्र)
 ⏳ *राहुकाल:* ${p.rahukaal}
 
 🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
-
             window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
         };
 
         window.changeCalMonth = function(delta) {
             viewMonth += delta;
-            if (viewMonth < 0) {
-                viewMonth = 11;
-                viewYear--;
-            } else if (viewMonth > 11) {
-                viewMonth = 0;
-                viewYear++;
-            }
+            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+            else if (viewMonth > 11) { viewMonth = 0; viewYear++; }
             renderMiniCalendar();
         };
 
-        // 2. Left Column Live Notice, Jobs/Admissions & What's New Board (RFC-4180 CSV + XSS Safe)
+        // =========================================================================
+        // 2. LIVE GOOGLE SHEETS BOARD (RFC-4180 CSV PARSER + XSS SAFE)
+        // =========================================================================
         const SHEET_FEED_URLS = [
             "https://docs.google.com/spreadsheets/d/e/2PACX-1vRD24RQmscAWzwHPvdciSBeui0vyHTF8RUcMLiikYzqYyWu2QkTy9m4CWbCBTmyga523vmkFVVlBCqj/pub?output=csv",
             "https://docs.google.com/spreadsheets/d/e/2PACX-1vST5xx5TQxWzjekgYjyj5lkaFyZ8g2HU967RUHjaRyTFGR1qyvSF_FDOXz71oyjrwRJMHX6RgdtLXXd/pub?output=csv",
@@ -862,42 +999,28 @@
         ];
 
         function parseCSV_RFC4180(text) {
-            const rows = [];
-            let row = [], field = '', inQuotes = false;
+            const rows = []; let row = [], field = '', inQuotes = false;
             for (let i = 0; i < text.length; i++) {
                 const ch = text[i];
                 if (inQuotes) {
                     if (ch === '"') {
                         if (text[i + 1] === '"') { field += '"'; i++; }
                         else inQuotes = false;
-                    } else {
-                        field += ch;
-                    }
+                    } else field += ch;
                 } else {
                     if (ch === '"') inQuotes = true;
                     else if (ch === ',') { row.push(field.trim()); field = ''; }
-                    else if (ch === '\r') { /* ignore CR */ }
-                    else if (ch === '\n') {
-                        row.push(field.trim());
-                        if (row.some(Boolean)) rows.push(row);
-                        row = [];
-                        field = '';
-                    } else {
-                        field += ch;
-                    }
+                    else if (ch === '\r') {}
+                    else if (ch === '\n') { row.push(field.trim()); if (row.some(Boolean)) rows.push(row); row = []; field = ''; }
+                    else field += ch;
                 }
             }
-            if (field || row.length) {
-                row.push(field.trim());
-                if (row.some(Boolean)) rows.push(row);
-            }
+            if (field || row.length) { row.push(field.trim()); if (row.some(Boolean)) rows.push(row); }
             return rows;
         }
 
         function renderPopupContent(noticeList, jobList, updateList, displayDate) {
-            const hasNotice = noticeList.length > 0;
-            const hasJobs = jobList.length > 0;
-            const hasUpdate = updateList.length > 0;
+            const hasNotice = noticeList.length > 0, hasJobs = jobList.length > 0, hasUpdate = updateList.length > 0;
             const waShareParts = [];
 
             const noticeContainer = document.getElementById("noticeItemsList");
@@ -922,8 +1045,6 @@
                         (safeLink ? `🔗 *आवेदन लिंक:* ${safeLink}\n` : "") +
                         `\n📌 *फॉर्म भरवाने हेतु संपर्क करें:*\nRUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)\n🌐 https://rupeshcomputers.in`
                     );
-                    const singleJobWaUrl = `https://api.whatsapp.com/send?text=${singleJobWaText}`;
-
                     return `
                         <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-xl">
                             <div class="flex items-center justify-between gap-2 mb-1">
@@ -934,7 +1055,7 @@
                             <div class="text-xs text-slate-600 mt-0.5 leading-relaxed whitespace-pre-line">${escapeHTML(job.details)}</div>
                             <div class="mt-2 flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-emerald-200/70">
                                 ${safeLink ? `<a href="${escapeHTML(safeLink)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-blue-700 hover:underline">🔗 नोटिफिकेशन / लिंक देखें →</a>` : `<span></span>`}
-                                <a href="${singleJobWaUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm transition">
+                                <a href="https://api.whatsapp.com/send?text=${singleJobWaText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm transition">
                                     <i class="fa-brands fa-whatsapp text-xs"></i> इस भर्ती को शेयर करें
                                 </a>
                             </div>
@@ -969,9 +1090,7 @@
                 );
                 const waBtn = document.getElementById("combinedWaShareBtn");
                 if (waBtn) waBtn.href = "https://api.whatsapp.com/send?text=" + finalWaText;
-
-                const leftBoard = document.getElementById("leftLiveUpdatesBoard");
-                if (leftBoard) leftBoard.classList.remove("hidden");
+                document.getElementById("leftLiveUpdatesBoard")?.classList.remove("hidden");
             }
         }
 
@@ -979,69 +1098,46 @@
             const todayIST = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
             const uniqueUrls = [...new Set(SHEET_FEED_URLS.filter(u => u && u.startsWith('http')))];
 
-            Promise.all(
-                uniqueUrls.map(url => fetch(url).then(r => r.ok ? r.text() : "").catch(() => ""))
-            ).then(csvList => {
-                const liveNotices = [];
-                const liveJobs = [];
-                const liveUpdates = [];
-                const seenKeys = new Set();
-
+            Promise.all(uniqueUrls.map(url => fetch(url).then(r => r.ok ? r.text() : "").catch(() => ""))).then(csvList => {
+                const liveNotices = [], liveJobs = [], liveUpdates = [], seenKeys = new Set();
                 csvList.forEach(csv => {
                     if (!csv) return;
                     const rows = parseCSV_RFC4180(csv);
                     if (rows.length < 2) return;
-
                     const headerCols = rows[0].map(h => h.trim().toLowerCase());
-
                     for (let i = 1; i < rows.length; i++) {
                         const cols = rows[i];
-
                         if (headerCols.includes("category") && headerCols.includes("lastdate")) {
-                            const title = cols[0] || "";
-                            const category = cols[1] || "सूचना";
-                            const lastDateRaw = cols[2] || "";
-                            const lastDateISO = normalizeDateToISO(lastDateRaw);
-                            const details = cols[3] || "";
-                            const link = cols[4] || "";
-                            const status = (cols[5] || "").toUpperCase();
-                            const key = "job:" + title;
-
+                            const title = cols[0] || "", category = cols[1] || "सूचना";
+                            const lastDateRaw = cols[2] || "", lastDateISO = normalizeDateToISO(lastDateRaw);
+                            const details = cols[3] || "", link = cols[4] || "";
+                            const status = (cols[5] || "").toUpperCase(), key = "job:" + title;
                             if (status === "ON" && title !== "" && (lastDateISO === "" || lastDateISO >= todayIST) && !seenKeys.has(key)) {
-                                seenKeys.add(key);
-                                liveJobs.push({ title, category, lastDate: lastDateRaw, details, link });
+                                seenKeys.add(key); liveJobs.push({ title, category, lastDate: lastDateRaw, details, link });
                             }
                         } else if (headerCols.includes("update_type") || headerCols.includes("feature_title")) {
-                            const dateISO = normalizeDateToISO(cols[0] || "");
-                            const type = cols[1] || "अपडेट";
-                            const title = cols[2] || "";
-                            const details = cols[3] || "";
-                            const status = (cols[4] || "").toUpperCase();
-                            const key = "upd:" + dateISO + ":" + title;
-
+                            const dateISO = normalizeDateToISO(cols[0] || ""), type = cols[1] || "अपडेट";
+                            const title = cols[2] || "", details = cols[3] || "";
+                            const status = (cols[4] || "").toUpperCase(), key = "upd:" + dateISO + ":" + title;
                             if (dateISO === todayIST && status === "ON" && title !== "" && !seenKeys.has(key)) {
-                                seenKeys.add(key);
-                                liveUpdates.push({ type, title, details });
+                                seenKeys.add(key); liveUpdates.push({ type, title, details });
                             }
                         } else if (headerCols.includes("message")) {
-                            const dateISO = normalizeDateToISO(cols[0] || "");
-                            const status = (cols[1] || "").toUpperCase();
-                            const msg = cols[2] || "";
-                            const key = "not:" + dateISO + ":" + msg;
-
+                            const dateISO = normalizeDateToISO(cols[0] || ""), status = (cols[1] || "").toUpperCase();
+                            const msg = cols[2] || "", key = "not:" + dateISO + ":" + msg;
                             if (dateISO === todayIST && status === "ON" && msg !== "" && !seenKeys.has(key)) {
-                                seenKeys.add(key);
-                                liveNotices.push(msg);
+                                seenKeys.add(key); liveNotices.push(msg);
                             }
                         }
                     }
                 });
-
                 renderPopupContent(liveNotices, liveJobs, liveUpdates, todayIST);
             });
         }
 
-        // 3. Daily Motivational Quotes & Accurate Today in History (IST-based)
+        // =========================================================================
+        // 3. QUOTES + AUTO 365-DAY HINDI WIKIPEDIA HISTORY + VEDIC GOCHAR RASHIFAL
+        // =========================================================================
         const MOTIVATIONAL_QUOTES = [
             { quote: '“उठो, जागो और तब तक मत रुको जब तक लक्ष्य की प्राप्ति न हो जाए।”', author: '— स्वामी विवेकानंद' },
             { quote: '“सपने वो नहीं जो आप नींद में देखते हैं, सपने वो हैं जो आपको सोने नहीं देते।”', author: '— डॉ. ए.पी.जे. अब्दुल कलाम' },
@@ -1071,109 +1167,89 @@
             renderMotivationalQuote();
         };
 
-        const HISTORY_BY_MMDD = {
-            '01-12': [
-                '1863: युगपुरुष स्वामी विवेकानंद का जन्म कोलकाता में हुआ (राष्ट्रीय युवा दिवस)।',
-                '1934: महान क्रांतिकारी सूर्य सेन (मास्टर दा) ने देश की स्वतंत्रता के लिए बलिदान दिया।'
-            ],
-            '01-23': [
-                '1897: महान स्वतंत्रता सेनानी नेताजी सुभाष चंद्र बोस का जन्म कटक में हुआ (पराक्रम दिवस)।'
+        // ---- AUTO 365-DAY HINDI WIKIPEDIA HISTORY ----
+        const WIKI_MONTH_PAIRS = [
+            ['जनवरी', 'जनवरी'], ['फ़रवरी', 'फरवरी'], ['मार्च', 'मार्च'], ['अप्रैल', 'अप्रैल'],
+            ['मई', 'मई'], ['जून', 'जून'], ['जुलाई', 'जुलाई'], ['अगस्त', 'अगस्त'],
+            ['सितंबर', 'सितम्बर'], ['अक्टूबर', 'अक्टूबर'], ['नवंबर', 'नवम्बर'], ['दिसंबर', 'दिसम्बर']
+        ];
+
+        const OFFLINE_HISTORY_FALLBACK = {
+            '01-01': [
+                '1894: प्रख्यात भारतीय वैज्ञानिक प्रोफेसर सत्येंद्रनाथ बोस का जन्म हुआ।',
+                '1992: भारत और पाकिस्तान ने पहली बार अपने परमाणु प्रतिष्ठानों की सूचियों की अदला-बदली की।',
+                '1995: विश्व व्यापार संगठन (WTO) अस्तित्व में आया।'
             ],
             '01-26': [
+                '1930: भारत में पहली बार पूर्ण स्वराज दिवस मनाया गया।',
                 '1950: भारत का संविधान लागू हुआ और भारत एक संप्रभु लोकतांत्रिक गणराज्य बना।',
-                '1930: भारतीय राष्ट्रीय कांग्रेस ने पूर्ण स्वराज दिवस मनाया।'
-            ],
-            '02-28': [
-                '1928: महान वैज्ञानिक डॉ. सी.वी. रमन ने "रमन प्रभाव" की खोज की (राष्ट्रीय विज्ञान दिवस)।'
-            ],
-            '04-14': [
-                '1891: भारतीय संविधान के प्रमुख शिल्पी भारत रत्न डॉ. भीमराव आंबेडकर का जन्म हुआ।'
+                '1972: शहीद सैनिकों की स्मृति में इंडिया गेट पर अमर जवान ज्योति स्थापित की गई।'
             ],
             '08-15': [
                 '1947: भारत को ब्रिटिश शासन से स्वतंत्रता प्राप्त हुई।',
-                '1972: भारत में पिन कोड (PIN Code) प्रणाली की शुरुआत हुई।'
-            ],
-            '09-05': [
-                '1888: भारत के द्वितीय राष्ट्रपति डॉ. सर्वपल्ली राधाकृष्णन का जन्म हुआ (शिक्षक दिवस)।'
+                '1972: भारत में डाक सूचक संख्या (PIN Code) प्रणाली की शुरुआत हुई।'
             ],
             '10-02': [
                 '1869: राष्ट्रपिता महात्मा गांधी का जन्म पोरबंदर, गुजरात में हुआ।',
                 '1904: भारत के द्वितीय प्रधानमंत्री लाल बहादुर शास्त्री का जन्म हुआ।'
             ],
             '11-01': [
-                '2000: छत्तीसगढ़ राज्य का गठन हुआ और यह भारत का 26वाँ राज्य बना।',
-                '1956: भाषाई आधार पर भारत के अनेक राज्यों का पुनर्गठन हुआ।'
-            ],
-            '11-14': [
-                '1889: भारत के प्रथम प्रधानमंत्री पंडित जवाहरलाल नेहरू का जन्म हुआ (बाल दिवस)।'
-            ],
-            '11-20': [
-                '1989: संयुक्त राष्ट्र महासभा द्वारा बाल अधिकार समझौते (UNCRC) को अपनाया गया।',
-                '1750: मैसूर के शासक टीपू सुल्तान का जन्म हुआ।',
-                '1985: माइक्रोसॉफ्ट ने अपना पहला ग्राफिकल ऑपरेटिंग सिस्टम Windows 1.0 जारी किया।'
-            ],
-            '11-21': [
-                '1963: भारत का पहला साउंडिंग रॉकेट (नाइकी-अपाचे) थुंबा, केरल से सफलतापूर्वक प्रक्षेपित किया गया।',
-                '1877: थॉमस अल्वा एडिसन ने ध्वनि रिकॉर्ड करने वाले फोनोग्राफ का आविष्कार घोषित किया।'
-            ],
-            '11-22': [
-                '1830: स्वतंत्रता संग्राम की वीरांगना झलकारी बाई का जन्म हुआ।',
-                '1968: मद्रास राज्य का नाम बदलकर तमिलनाडु करने का प्रस्ताव पारित हुआ।'
+                '2000: छत्तीसगढ़ राज्य का गठन हुआ और यह भारत का 26वाँ राज्य बना।'
             ],
             '12-25': [
-                '1861: महान शिक्षाविद और काशी हिंदू विश्वविद्यालय (BHU) के संस्थापक महामना मदन मोहन मालवीय का जन्म हुआ।',
+                '1861: महामना पंडित मदन मोहन मालवीय (BHU संस्थापक) का जन्म हुआ।',
                 '1891: पेशावर कांड के महानायक स्वतंत्रता सेनानी वीर चंद्र सिंह गढ़वाली का जन्म हुआ।',
                 '1924: भारत के पूर्व प्रधानमंत्री एवं भारत रत्न अटल बिहारी वाजपेयी का जन्म हुआ (सुशासन दिवस)।'
             ]
         };
 
-        const GENERAL_HISTORY_POOL = [
-            [
-                '1947: स्वतंत्र भारत में देश के विकास और डिजिटल व वैज्ञानिक प्रगति की नींव रखी गई।',
-                '1975: भारत का पहला उपग्रह “आर्यभट्ट” अंतरिक्ष में सफलतापूर्वक प्रक्षेपित किया गया।',
-                '1983: भारत ने पहली बार क्रिकेट विश्व कप जीतकर इतिहास रचा।'
-            ],
-            [
-                '1913: गुरुदेव रवींद्रनाथ टैगोर साहित्य का नोबेल पुरस्कार पाने वाले पहले एशियाई बने।',
-                '1930: महान वैज्ञानिक डॉ. सी.वी. रमन को “रमन प्रभाव” के लिए नोबेल पुरस्कार मिला।',
-                '2008: इसरो (ISRO) ने चंद्रयान-1 मिशन का सफल प्रक्षेपण किया।'
-            ],
-            [
-                '1950: भारत के सर्वोच्च न्यायालय (Supreme Court) का उद्घाटन हुआ।',
-                '2014: भारत अपने पहले ही प्रयास में मंगल ग्रह की कक्षा (मंगलयान) में पहुँचने वाला पहला देश बना।',
-                '1995: भारत में आम नागरिकों के लिए इंटरनेट सेवा की औपचारिक शुरुआत हुई।'
-            ]
-        ];
+        function toDevanagariDigits(num) {
+            const map = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return String(num).replace(/\d/g, d => map[d]);
+        }
 
-        let isExactHistoryDate = true;
+        function parseHindiWikiDayExtract(extractText) {
+            const lines = String(extractText || '').split('\n').map(l => l.trim()).filter(Boolean);
+            const events = [], births = [];
+            let section = '';
 
-        function initDailyQuoteAndHistory() {
-            const daySeed = getISTDaySeed();
-            currentQuoteIdx = daySeed % MOTIVATIONAL_QUOTES.length;
-            renderMotivationalQuote();
+            for (const line of lines) {
+                if (/^==+/.test(line)) {
+                    if (/घटना/.test(line)) section = 'events';
+                    else if (/जन्म/.test(line)) section = 'births';
+                    else if (/निधन|मृत्यु/.test(line)) section = 'deaths';
+                    else section = 'other';
+                    continue;
+                }
+                if (section !== 'events' && section !== 'births') continue;
 
+                const clean = line
+                    .replace(/^[*•\-–—]+\s*/, '')
+                    .replace(/\[\d+\]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                if (clean.length >= 18 && clean.length <= 210 && /([0-9]{3,4}|[०-९]{3,4})/.test(clean)) {
+                    if (section === 'events' && events.length < 3) events.push(clean);
+                    else if (section === 'births' && births.length < 2) births.push('जन्म — ' + clean);
+                }
+                if (events.length >= 3 && births.length >= 2) break;
+            }
+            return [...events, ...births].slice(0, 4);
+        }
+
+        function renderHistoryListUI(events, dateBadgeText, isLive = true) {
             const headingEl = document.getElementById('history-card-heading');
             const badgeEl = document.getElementById('history-date-badge');
             const listEl = document.getElementById('today-history-list');
-            if (!badgeEl || !listEl) return;
+            if (!listEl) return;
 
-            const now = new Date();
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-
-            const exactEvents = HISTORY_BY_MMDD[`${mm}-${dd}`];
-            let events;
-            if (exactEvents) {
-                isExactHistoryDate = true;
-                events = exactEvents;
-                if (headingEl) headingEl.innerHTML = '<i class="fa-solid fa-landmark text-blue-600"></i> आज का इतिहास';
-                badgeEl.textContent = `${now.getDate()} ${HINDI_MONTHS[now.getMonth()]}`;
-            } else {
-                isExactHistoryDate = false;
-                events = GENERAL_HISTORY_POOL[daySeed % GENERAL_HISTORY_POOL.length];
-                if (headingEl) headingEl.innerHTML = '<i class="fa-solid fa-landmark text-blue-600"></i> भारत के ऐतिहासिक मील के पत्थर';
-                badgeEl.textContent = 'सामान्य ज्ञान';
+            if (headingEl) {
+                headingEl.innerHTML = isLive
+                    ? '<i class="fa-solid fa-landmark text-blue-600"></i> आज का इतिहास <span class="text-[9px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full">ऑटो लाइव</span>'
+                    : '<i class="fa-solid fa-landmark text-blue-600"></i> आज का इतिहास';
             }
+            if (badgeEl) badgeEl.textContent = dateBadgeText;
 
             listEl.innerHTML = events.map(ev => `
                 <li class="flex items-start gap-2 bg-white/90 border border-blue-100 rounded-xl px-3 py-2">
@@ -1183,90 +1259,115 @@
             `).join('');
         }
 
-        window.shareRashifalOnWhatsApp = function() {
-            const now = new Date();
-            const todayStr = `${now.getDate()} ${HINDI_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
-            const sel = document.getElementById('rashifal-select');
-            const rashiName = sel ? sel.options[sel.selectedIndex].text : 'राशिफल';
-            const rashiText = document.getElementById('rashifal-text')?.textContent || '';
-            const rashiColor = document.getElementById('rashifal-color')?.textContent || '';
-            const rashiNum = document.getElementById('rashifal-number')?.textContent || '';
+        window.loadAutoHindiHistory = async function(forceRefresh = false) {
+            const p = getISTNowParts();
+            const d = p.day, mIdx = p.monthIdx;
+            const mm = String(mIdx + 1).padStart(2, '0');
+            const dd = String(d).padStart(2, '0');
+            const dateBadge = `${d} ${HINDI_MONTHS[mIdx]}`;
+            const cacheKey = `rc_wiki_history_${p.year}-${mm}-${dd}`;
 
-            const shareText =
-`🔮 *आज का राशिफल (${todayStr})*
+            if (!forceRefresh) {
+                try {
+                    const cached = localStorage.getItem(cacheKey);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            renderHistoryListUI(parsed, dateBadge, true);
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
 
-✨ *राशि:* ${rashiName}
-📖 *राशिफल:* ${rashiText}
-🎨 *शुभ रंग:* ${rashiColor} | 🔢 *शुभ अंक:* ${rashiNum}
+            renderHistoryListUI(['आज की ऐतिहासिक घटनाएँ लोड हो रही हैं...'], dateBadge, false);
 
-🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
+            const [m1, m2] = WIKI_MONTH_PAIRS[mIdx];
+            const dHi = toDevanagariDigits(d);
+            const titlesParam = [...new Set([`${dHi} ${m1}`, `${dHi} ${m2}`, `${d} ${m1}`, `${d} ${m2}`])].join('|');
+            const apiUrl = `https://hi.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titlesParam)}&redirects=1&prop=extracts&explaintext=1&format=json&origin=*`;
 
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+            try {
+                const resp = await fetch(apiUrl);
+                if (resp.ok) {
+                    const data = await resp.json();
+                    const pages = data?.query?.pages || {};
+                    for (const pg of Object.values(pages)) {
+                        if (pg && !pg.missing && pg.extract) {
+                            const items = parseHindiWikiDayExtract(pg.extract);
+                            if (items.length > 0) {
+                                try { localStorage.setItem(cacheKey, JSON.stringify(items)); } catch (e) {}
+                                renderHistoryListUI(items, dateBadge, true);
+                                return;
+                            }
+                        }
+                    }
+                }
+            } catch (err) {}
+
+            const fallback = OFFLINE_HISTORY_FALLBACK[`${mm}-${dd}`] || [
+                `${dateBadge} का लाइव इतिहास देखने के लिए इंटरनेट कनेक्शन जाँचें और ऊपर रिफ्रेश बटन दबाएँ।`
+            ];
+            renderHistoryListUI(fallback, dateBadge, false);
         };
 
-        window.shareQuoteOnWhatsApp = function() {
-            const now = new Date();
-            const todayStr = `${now.getDate()} ${HINDI_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
-            const qText = document.getElementById('daily-quote-text')?.textContent || '';
-            const qAuthor = document.getElementById('daily-quote-author')?.textContent || '';
-
-            const shareText =
-`🔥 *आज का प्रेरक सुविचार (${todayStr})*
-
-${qText}
-${qAuthor}
-
-🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
-
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
-        };
-
-        window.shareHistoryOnWhatsApp = function() {
-            const now = new Date();
-            const todayStr = `${now.getDate()} ${HINDI_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
-            const items = Array.from(document.querySelectorAll('#today-history-list li span'))
-                .map(el => `• ${el.textContent.trim()}`)
-                .join('\n');
-            const headerLine = isExactHistoryDate
-                ? `🏛️ *आज का इतिहास (${todayStr})*`
-                : `🏛️ *भारत के प्रमुख ऐतिहासिक मील के पत्थर*`;
-
-            const shareText = `${headerLine}\n\n${items}\n\n🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
-        };
-
-        const RASHIFAL_DATA = [
-            { texts: ['मेहनत का पूरा फल प्राप्त होगा। व्यापार और नौकरी में उन्नति के अवसर बनेंगे, खर्चों पर नियंत्रण रखें।', 'नए कार्यों की शुरुआत के लिए दिन शुभ है। परिवार में सुख-शांति रहेगी और रुका हुआ धन मिल सकता है।'], colors: ['हल्का हरा', 'केसरिया'], nums: ['5', '9'] },
-            { texts: ['आर्थिक स्थिति मजबूत होगी। परिवार के साथ अच्छा समय बीतेगा, वाणी में मधुरता बनाए रखें।', 'भूमि या वाहन से जुड़े कार्यों में सफलता मिलेगी। सहकर्मियों का पूरा सहयोग प्राप्त होगा।'], colors: ['सफेद', 'गुलाबी'], nums: ['2', '6'] },
-            { texts: ['रचनात्मक कार्यों में रुचि बढ़ेगी। मित्रों के सहयोग से महत्वपूर्ण काम पूरे होंगे, यात्रा शुभ रहेगी।', 'संचार और व्यापार से जुड़े लोगों को विशेष लाभ होगा। जल्दबाजी में कोई निर्णय न लें।'], colors: ['हरा', 'हल्का पीला'], nums: ['3', '5'] },
-            { texts: ['मन प्रसन्न रहेगा और पारिवारिक सुख बढ़ेगा। कार्यक्षेत्र में आपके काम की सराहना होगी।', 'माता-पिता का आशीर्वाद लेकर घर से निकलें, हर कार्य में सफलता के प्रबल योग हैं।'], colors: ['क्रीम', 'सिल्वर'], nums: ['2', '7'] },
-            { texts: ['आत्मविश्वास में वृद्धि होगी। नेतृत्व क्षमता निखरेगी और मान-सम्मान में बढ़ोतरी होगी।', 'सरकारी या प्रशासनिक कार्यों में सफलता मिलेगी। स्वास्थ्य के प्रति थोड़ी सावधानी रखें।'], colors: ['सुनहरा', 'नारंगी'], nums: ['1', '9'] },
-            { texts: ['योजनाबद्ध तरीके से काम करने पर बड़ी सफलता मिलेगी। विद्यार्थियों के लिए दिन बहुत अनुकूल है।', 'आर्थिक लेन-देन में सतर्क रहें। पुराने मित्र से मुलाकात मन को प्रसन्न कर देगी।'], colors: ['हरा', 'आसमानी'], nums: ['5', '8'] },
-            { texts: ['साझेदारी के कार्यों में लाभ होगा। जीवनसाथी का सहयोग मिलेगा और संतुलित निर्णय ले पाएंगे।', 'कला और व्यवसाय के क्षेत्र में नए अवसर प्राप्त होंगे। तनाव से दूर रहें।'], colors: ['हल्का नीला', 'सफेद'], nums: ['6', '7'] },
-            { texts: ['साहस और पराक्रम से कठिन कार्य भी आसानी से पूरे होंगे। धन लाभ के नए स्रोत बनेंगे।', 'गुप्त शत्रुओं से सावधान रहें। अपनी योजनाओं को समय से पहले किसी के सामने उजागर न करें।'], colors: ['लाल', 'मैरून'], nums: ['4', '9'] },
-            { texts: ['भाग्य का पूरा साथ मिलेगा। धार्मिक या मांगलिक कार्यों में रुचि बढ़ेगी, शुभ समाचार मिल सकता है।', 'उच्च शिक्षा और करियर में आगे बढ़ने के नए रास्ते खुलेंगे। यात्रा लाभदायक रहेगी।'], colors: ['पीला', 'केसरिया'], nums: ['3', '9'] },
-            { texts: ['कार्यक्षेत्र में जिम्मेदारी बढ़ सकती है, जिसे आप बखूबी निभाएंगे। धैर्य और संयम से काम लें।', 'मेहनत से किए गए निवेश भविष्य में अच्छा लाभ देंगे। बुजुर्गों की सलाह उपयोगी रहेगी।'], colors: ['नीला', 'स्लेटी'], nums: ['4', '8'] },
-            { texts: ['नए विचार और तकनीक से काम में तेजी आएगी। सामाजिक दायरा बढ़ेगा और मित्रों का साथ मिलेगा।', 'अचानक धन लाभ के योग बन रहे हैं। खान-पान पर ध्यान दें और नियमित दिनचर्या रखें।'], colors: ['गहरा नीला', 'बैंगनी'], nums: ['8', '11'] },
-            { texts: ['आध्यात्मिक शांति और मानसिक प्रसन्नता का अनुभव होगा। रचनात्मक प्रयास सफल रहेंगे।', 'परिवार में खुशहाली का माहौल रहेगा। रुके हुए सरकारी व बैंकिंग कार्य पूरे हो सकते हैं।'], colors: ['पीला', 'सुनहरा'], nums: ['3', '7'] }
+        // ---- REAL VEDIC CHANDRA-GOCHAR RASHIFAL ----
+        const RASHI_META = [
+            { colors: ['लाल', 'केसरिया'], nums: ['1', '9'] },
+            { colors: ['सफेद', 'क्रीम'], nums: ['2', '6'] },
+            { colors: ['हरा', 'हल्का पीला'], nums: ['3', '5'] },
+            { colors: ['सफेद', 'सिल्वर'], nums: ['2', '7'] },
+            { colors: ['सुनहरा', 'नारंगी'], nums: ['1', '5'] },
+            { colors: ['हरा', 'आसमानी'], nums: ['5', '6'] },
+            { colors: ['गुलाबी', 'सफेद'], nums: ['6', '7'] },
+            { colors: ['मैरून', 'लाल'], nums: ['4', '9'] },
+            { colors: ['पीला', 'केसरिया'], nums: ['3', '9'] },
+            { colors: ['नीला', 'स्लेटी'], nums: ['4', '8'] },
+            { colors: ['गहरा नीला', 'बैंगनी'], nums: ['8', '11'] },
+            { colors: ['पीला', 'सुनहरा'], nums: ['3', '7'] }
         ];
+
+        const GOCHAR_HOUSE_PREDICTIONS = {
+            1: { badge: 'शुभ • उत्तम चंद्रबल', tone: 'bg-emerald-100 text-emerald-800 border-emerald-200', text: 'चंद्रमा आपकी ही राशि में गोचर कर रहा है। मन प्रसन्न रहेगा, आत्मविश्वास बढ़ेगा और रुके हुए कार्य आसानी से पूरे होंगे। परिवार व मित्रों का भरपूर सहयोग मिलेगा।' },
+            2: { badge: 'मध्यम', tone: 'bg-amber-100 text-amber-900 border-amber-200', text: 'चंद्रमा आपके दूसरे (धन व वाणी) भाव में है। आर्थिक लेन-देन में सावधानी रखें और वाणी में मधुरता बनाए रखें। अनावश्यक खर्च से बचना लाभदायक रहेगा।' },
+            3: { badge: 'शुभ • पराक्रम भाव', tone: 'bg-emerald-100 text-emerald-800 border-emerald-200', text: 'चंद्रमा आपके तीसरे (पराक्रम) भाव में है। मेहनत और साहस से कामयाबी मिलेगी, नए अवसर प्राप्त होंगे और सहकर्मियों का अच्छा सहयोग मिलेगा।' },
+            4: { badge: 'सावधानी • चतुर्थ चंद्र', tone: 'bg-rose-100 text-rose-800 border-rose-200', text: 'चंद्रमा आपके चौथे भाव में गोचर कर रहा है। मन में थोड़ी चंचलता या पारिवारिक चिंता रह सकती है। जल्दबाज़ी में बड़े निर्णय न लें और स्वास्थ्य का ध्यान रखें।' },
+            5: { badge: 'मध्यम • विद्या भाव', tone: 'bg-amber-100 text-amber-900 border-amber-200', text: 'चंद्रमा आपके पंचम (विद्या व बुद्धि) भाव में है। विद्यार्थियों और रचनात्मक कार्यों से जुड़े लोगों को ध्यान केंद्रित करने की आवश्यकता है। निवेश सोच-समझकर करें।' },
+            6: { badge: 'शुभ • विजय योग', tone: 'bg-emerald-100 text-emerald-800 border-emerald-200', text: 'चंद्रमा आपके छठे भाव में अत्यंत शुभ फल दे रहा है। कार्यक्षेत्र में विरोधियों पर विजय मिलेगी, पुराने विवाद सुलझेंगे, स्वास्थ्य बेहतर होगा और धन लाभ के योग बनेंगे।' },
+            7: { badge: 'शुभ • व्यापार भाव', tone: 'bg-emerald-100 text-emerald-800 border-emerald-200', text: 'चंद्रमा आपके सप्तम (व्यापार व साझेदारी) भाव में है। व्यापार, नौकरी और साझेदारी के कार्यों में अच्छा लाभ होगा। जीवनसाथी के साथ संबंध मधुर रहेंगे और यात्रा शुभ होगी।' },
+            8: { badge: 'सावधानी • अष्टम चंद्र', tone: 'bg-rose-100 text-rose-800 border-rose-200', text: 'आज आपकी राशि से आठवें भाव में चंद्रमा का गोचर है। नए या जोखिम भरे कार्यों की शुरुआत टालें, वाहन सावधानी से चलाएँ और खान-पान व सेहत का विशेष ध्यान रखें।' },
+            9: { badge: 'मध्यम • भाग्य भाव', tone: 'bg-amber-100 text-amber-900 border-amber-200', text: 'चंद्रमा आपके नवम भाव में है। धार्मिक कार्यों व यात्रा में रुचि बढ़ेगी। महत्वपूर्ण सरकारी या बैंकिंग कार्य धैर्य और दस्तावेजों की जाँच के साथ करें।' },
+            10: { badge: 'शुभ • कर्म भाव', tone: 'bg-emerald-100 text-emerald-800 border-emerald-200', text: 'चंद्रमा आपके दशम (कर्म) भाव में गोचर कर रहा है। नौकरी, व्यवसाय और सरकारी कामकाज में शानदार सफलता मिलेगी। वरिष्ठ अधिकारियों व समाज में मान-सम्मान बढ़ेगा।' },
+            11: { badge: 'अति शुभ • लाभ भाव', tone: 'bg-emerald-600 text-white border-emerald-700', text: 'चंद्रमा आपके ग्यारहवें (आय व लाभ) भाव में है—यह सबसे शुभ गोचर माना जाता है। आय के नए स्रोत बनेंगे, अटका धन मिल सकता है और शुभ समाचार प्राप्त होगा।' },
+            12: { badge: 'सावधानी • व्यय भाव', tone: 'bg-rose-100 text-rose-800 border-rose-200', text: 'चंद्रमा आपके बारहवें (व्यय) भाव में है। आज अचानक खर्च बढ़ सकते हैं और भागदौड़ अधिक रह सकती है। उधार लेन-देन से बचें और मन को शांत रखें।' }
+        };
 
         window.renderDailyRashifal = function() {
             const sel = document.getElementById('rashifal-select');
+            const metaEl = document.getElementById('rashifal-gochar-meta');
             const textEl = document.getElementById('rashifal-text');
             const colorEl = document.getElementById('rashifal-color');
             const numEl = document.getElementById('rashifal-number');
             if (!sel || !textEl || !colorEl || !numEl) return;
 
-            const idx = parseInt(sel.value, 10) || 0;
-            try { localStorage.setItem('rupesh_selected_rashi', String(idx)); } catch (e) {}
+            const userIdx = parseInt(sel.value, 10) || 0;
+            try { localStorage.setItem('rupesh_selected_rashi', String(userIdx)); } catch (e) {}
 
-            const daySeed = getISTDaySeed();
-            const item = RASHIFAL_DATA[idx] || RASHIFAL_DATA[0];
-            const variant = (daySeed + idx) % item.texts.length;
+            const p = computeAstronomicalPanchang(new Date());
+            const house = ((p.moonRashiIdx - userIdx + 12) % 12) + 1;
+            const pred = GOCHAR_HOUSE_PREDICTIONS[house];
+            const meta = RASHI_META[userIdx] || RASHI_META[0];
+            const dow = getISTNowParts().dow;
 
-            textEl.textContent = item.texts[variant];
-            colorEl.textContent = item.colors[variant % item.colors.length];
-            numEl.textContent = item.nums[variant % item.nums.length];
+            if (metaEl) {
+                metaEl.innerHTML = `
+                    <span class="px-2 py-0.5 rounded-full font-extrabold border ${pred.tone}">${pred.badge} (${house}वाँ भाव)</span>
+                    <span class="text-indigo-800 font-bold">चंद्रमा: ${p.moonRashiName} (${p.nakshatra})</span>
+                `;
+            }
+            textEl.textContent = pred.text;
+            colorEl.textContent = meta.colors[dow % meta.colors.length];
+            numEl.textContent = meta.nums[(dow + p.moonRashiIdx) % meta.nums.length];
         };
 
         function initDailyRashifal() {
@@ -1279,7 +1380,54 @@ ${qAuthor}
             renderDailyRashifal();
         }
 
-        // 4. Toast & Navigation Helper
+        function initDailyQuoteAndHistory() {
+            currentQuoteIdx = getISTNowParts().daySeed % MOTIVATIONAL_QUOTES.length;
+            renderMotivationalQuote();
+            loadAutoHindiHistory(false);
+        }
+
+        window.shareRashifalOnWhatsApp = function() {
+            const p = getISTNowParts();
+            const todayStr = `${p.day} ${HINDI_MONTHS[p.monthIdx]} ${p.year}`;
+            const sel = document.getElementById('rashifal-select');
+            const rashiName = sel ? sel.options[sel.selectedIndex].text : 'राशिफल';
+            const gocharMeta = document.getElementById('rashifal-gochar-meta')?.textContent.replace(/\s+/g, ' ').trim() || '';
+            const rashiText = document.getElementById('rashifal-text')?.textContent || '';
+            const rashiColor = document.getElementById('rashifal-color')?.textContent || '';
+            const rashiNum = document.getElementById('rashifal-number')?.textContent || '';
+
+            const shareText =
+`🔮 *आज का वैदिक गोचर राशिफल (${todayStr})*
+
+✨ *राशि:* ${rashiName}
+🌙 *गोचर:* ${gocharMeta}
+📖 *राशिफल:* ${rashiText}
+🎨 *शुभ रंग:* ${rashiColor} | 🔢 *शुभ अंक:* ${rashiNum}
+
+🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.shareQuoteOnWhatsApp = function() {
+            const p = getISTNowParts();
+            const todayStr = `${p.day} ${HINDI_MONTHS[p.monthIdx]} ${p.year}`;
+            const qText = document.getElementById('daily-quote-text')?.textContent || '';
+            const qAuthor = document.getElementById('daily-quote-author')?.textContent || '';
+            const shareText = `🔥 *आज का प्रेरक सुविचार (${todayStr})*\n\n${qText}\n${qAuthor}\n\n🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.shareHistoryOnWhatsApp = function() {
+            const p = getISTNowParts();
+            const todayStr = `${p.day} ${HINDI_MONTHS[p.monthIdx]} ${p.year}`;
+            const items = Array.from(document.querySelectorAll('#today-history-list li span')).map(el => `• ${el.textContent.trim()}`).join('\n');
+            const shareText = `🏛️ *आज का इतिहास (${todayStr})*\n\n${items}\n\n🌐 *RUPESH COMPUTERS (चोंगरीबहार & दोकड़ा)*`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+        };
+
+        // =========================================================================
+        // 4. TOAST, NAVIGATION & RUPESH AI CHATBOT (XSS-SAFE)
+        // =========================================================================
         window.showToast = function(msg) {
             const toast = document.getElementById('custom-toast');
             const msgEl = document.getElementById('custom-toast-msg');
@@ -1299,11 +1447,6 @@ ${qAuthor}
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
             }
-            const targetSection = document.getElementById(pageName);
-            if (targetSection) {
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-                return;
-            }
             const pageMap = {
                 'services': 'services.html',
                 'lpg-booking': 'lpg-booking.html',
@@ -1315,15 +1458,13 @@ ${qAuthor}
                 'hindi-tool': 'hindi-tool.html',
                 'screen-share': 'screen-share.html',
                 'file-transfer': 'file-transfer.html',
-                'system-scanner': 'system_info_scanner.html'
+                'system-scanner': 'system_info_scanner.html',
+                'card-design': 'card-design.html'
             };
-            const targetFile = pageMap[pageName] || (pageName + '.html');
-            window.location.href = targetFile;
+            window.location.href = pageMap[pageName] || (pageName + '.html');
         };
 
-        // 5. Rupesh AI Chatbot Engine (XSS-Safe)
         let chatHistory = [];
-
         window.toggleChat = function() {
             const win = document.getElementById('chat-window');
             if (!win) return;
@@ -1336,8 +1477,7 @@ ${qAuthor}
             if (!win) return;
             win.classList.remove('hidden');
             win.classList.add('flex');
-            const inp = document.getElementById('chat-input');
-            if (inp) inp.focus();
+            document.getElementById('chat-input')?.focus();
         };
 
         window.resetChat = function() {
@@ -1410,51 +1550,49 @@ ${qAuthor}
 
         function generateSmartLocalReply(q) {
             const text = q.toLowerCase();
-            if (text.includes('नमस्ते') || text.includes('hello') || text.includes('hi') || text.includes('कैसे हो') || text.includes('pranam') || text.includes('प्रणाम')) {
-                return 'नमस्ते जी! 🙏 <b>रूपेश कंप्यूटर्स</b> में आपका हार्दिक स्वागत है। मैं <b>Rupesh AI</b> हूँ। आप मुझसे प्रमाण पत्रों के दस्तावेज, सरकारी पोर्टल लिंक, हमारे मुफ्त डिजिटल टूल्स या शाखा के पते के बारे में कुछ भी पूछ सकते हैं।';
+            if (text.includes('नमस्ते') || text.includes('hello') || text.includes('hi') || text.includes('प्रणाम')) {
+                return 'नमस्ते जी! 🙏 <b>रूपेश कंप्यूटर्स</b> में आपका हार्दिक स्वागत है। आप मुझसे प्रमाण पत्रों के दस्तावेज, सरकारी पोर्टल लिंक, मुफ्त डिजिटल टूल्स या शाखा के पते के बारे में कुछ भी पूछ सकते हैं।';
             }
             if (text.includes('आय') || text.includes('जाति') || text.includes('निवास') || text.includes('प्रमाण') || text.includes('docs') || text.includes('दस्तावेज')) {
-                return '📄 हमारे केंद्र पर <b>आय, जाति और निवास प्रमाण पत्र (लोक सेवा केंद्र / सेवा सेतु)</b> तुरंत बनाए जाते हैं। इसके लिए ये दस्तावेज साथ लाएं:<br>• आवेदक का <b>आधार कार्ड</b> एवं <b>पासपोर्ट साइज फोटो</b><br>• <b>राशन कार्ड</b> एवं चालू <b>मोबाइल नंबर</b><br>• <b>पटवारी प्रतिवेदन</b> / स्व-घोषणा पत्र<br>• जाति प्रमाण पत्र हेतु <b>मिशल रिकॉर्ड / बी-1 खसरा</b> या पिता/दादा का पुराना प्रमाण पत्र।<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">सेवा सेतु स्टेटस देखें →</a></div>';
+                return '📄 हमारे केंद्र पर <b>आय, जाति और निवास प्रमाण पत्र (सेवा सेतु)</b> तुरंत बनाए जाते हैं। साथ लाएँ:<br>• आवेदक का <b>आधार कार्ड</b> एवं <b>पासपोर्ट फोटो</b><br>• <b>राशन कार्ड</b> एवं चालू <b>मोबाइल नंबर</b><br>• <b>पटवारी प्रतिवेदन</b> / स्व-घोषणा पत्र<br>• जाति प्रमाण पत्र हेतु <b>मिशल रिकॉर्ड / बी-1 खसरा</b> या पिता/दादा का पुराना प्रमाण पत्र।<br><div class="mt-2.5"><a href="https://sewasetu.cgstate.gov.in/workflow/trackAppStatus.html" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">सेवा सेतु स्टेटस देखें →</a></div>';
             }
-            if (text.includes('धान') || text.includes('किसान') || text.includes('kisan') || text.includes('टोकन') || text.includes('भुइयां') || text.includes('खसरा')) {
-                return '🌾 <b>धान खरीदी, टोकन व किसान कोड</b> की जाँच या ऑनलाइन रकबा सत्यापन के लिए नीचे दिए गए आधिकारिक पोर्टल पर जाएं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" rel="noopener noreferrer" class="bg-orange-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">धान खरीदी पोर्टल →</a><a href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" rel="noopener noreferrer" class="bg-amber-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">बी-1 / खसरा देखें →</a></div>';
+            if (text.includes('धान') || text.includes('किसान') || text.includes('kisan') || text.includes('भुइयां') || text.includes('खसरा')) {
+                return '🌾 <b>धान खरीदी, टोकन व किसान कोड</b> की जाँच के लिए आधिकारिक पोर्टल:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://cgpaddyonline.co.in/markfedhq21/RptViewFarmerDetail.aspx" target="_blank" rel="noopener noreferrer" class="bg-orange-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">धान खरीदी पोर्टल →</a><a href="https://revenue.cg.nic.in/bhuiyanuser/User/Selection_Report_For_KhasraDetail.aspx" target="_blank" rel="noopener noreferrer" class="bg-amber-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">बी-1 / खसरा देखें →</a></div>';
             }
             if (text.includes('गैस') || text.includes('indane') || text.includes('lpg') || text.includes('सिलेंडर')) {
-                return '🔥 <b>Indane गैस सिलेंडर बुकिंग:</b> रजिस्टर्ड मोबाइल से WhatsApp <b>7588888824</b> पर REFILL भेजें, <b>8454955555</b> पर मिस्ड कॉल दें या IVRS <b>7718955555</b> पर कॉल करें। गैस रिसाव हेतु <b>1906</b> पर कॉल करें।<br><div class="mt-2.5"><button type="button" onclick="openPage(\'lpg-booking\')" class="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Indane गैस बुकिंग गाइड खोलें →</button></div>';
+                return '🔥 <b>Indane गैस बुकिंग:</b> रजिस्टर्ड मोबाइल से WhatsApp <b>7588888824</b> पर REFILL भेजें, <b>8454955555</b> पर मिस्ड कॉल दें या IVRS <b>7718955555</b> पर कॉल करें। गैस रिसाव हेतु <b>1906</b> पर तुरंत कॉल करें।<br><div class="mt-2.5"><button type="button" onclick="openPage(\'lpg-booking\')" class="bg-orange-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Indane गैस बुकिंग गाइड खोलें →</button></div>';
             }
             if (text.includes('आधार') || text.includes('aadhaar') || text.includes('पैन') || text.includes('pan') || text.includes('राशन') || text.includes('वोटर')) {
-                return '🪪 <b>आधार कार्ड प्रिंट, पैन कार्ड, वोटर ID और राशन कार्ड</b> से जुड़ी सभी सेवाएं हमारे केंद्र पर उपलब्ध हैं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button type="button" onclick="openPage(\'aadhaar-print\')" class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">आधार प्रिंट टूल →</button><a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">आधार स्टेटस →</a><a href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">पैन स्टेटस →</a></div>';
+                return '🪪 <b>आधार, पैन, वोटर ID और राशन कार्ड</b> सेवाएँ हमारे केंद्र पर उपलब्ध हैं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button type="button" onclick="openPage(\'aadhaar-print\')" class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">आधार प्रिंट →</button><a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">आधार स्टेटस →</a><a href="https://www.trackpan.utiitsl.com/PANONLINE/forms/TrackPan/trackApp" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">पैन स्टेटस →</a></div>';
             }
-            if (text.includes('screen') || text.includes('स्क्रीन') || text.includes('share') || text.includes('शेयर') || text.includes('transfer') || text.includes('फ़ाइल') || text.includes('फाइल') || text.includes('remote') || text.includes('scanner') || text.includes('स्कैनर')) {
-                return '🖥️ हमारी वेबसाइट पर <b>3 नए एडवांस टूल्स</b> जोड़े गए हैं (100% मुफ़्त एवं विज्ञापन-मुक्त):<br>• <b>Live Screen Share:</b> मोबाइल या दूसरे PC से लाइव स्क्रीन देखें और माउस-कीबोर्ड चलाएं।<br>• <b>P2P File Share:</b> QR कोड स्कैन करके बिना साइज लिमिट के फ़ोटो, PDF व सॉफ़्टवेयर (.exe) भेजें।<br>• <b>PC Scanner:</b> लैपटॉप/PC के RAM स्लॉट्स, SSD, बैटरी हेल्थ व इंटरनेट स्पीड जाँचें।<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button type="button" onclick="openPage(\'screen-share\')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Screen Share खोलें →</button><button type="button" onclick="openPage(\'file-transfer\')" class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">P2P File Share →</button><button type="button" onclick="openPage(\'system-scanner\')" class="bg-teal-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">PC Scanner →</button></div>';
+            if (text.includes('screen') || text.includes('स्क्रीन') || text.includes('share') || text.includes('फ़ाइल') || text.includes('फाइल') || text.includes('remote') || text.includes('scanner')) {
+                return '🖥️ हमारे <b>एडवांस टूल्स</b> (100% मुफ़्त):<br>• <b>Screen Share:</b> लाइव स्क्रीन देखें व चलाएँ<br>• <b>P2P File Share:</b> QR स्कैन कर बिना साइज लिमिट फ़ाइल भेजें<br>• <b>PC Scanner:</b> RAM, SSD व इंटरनेट स्पीड जाँचें<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button type="button" onclick="openPage(\'screen-share\')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Screen Share →</button><button type="button" onclick="openPage(\'file-transfer\')" class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">P2P File Share →</button><button type="button" onclick="openPage(\'system-scanner\')" class="bg-teal-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">PC Scanner →</button></div>';
             }
-            if (text.includes('पता') || text.includes('कहाँ') || text.includes('दुकान') || text.includes('नंबर') || text.includes('संपर्क') || text.includes('शाखा') || text.includes('branch') || text.includes('समय')) {
-                return '📍 <b>RUPESH COMPUTERS की दोनों शाखाएँ:</b><br>1. <b>चोंगरीबहार शाखा:</b> मुख्य मार्ग, चोंगरीबहार (जशपुर)<br>📞 <a href="tel:6264531630" class="text-blue-600 font-bold underline">6264531630</a> | <a href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold underline">WhatsApp करें</a><br><br>2. <b>दोकड़ा शाखा:</b> ग्राम दोकड़ा, मुख्य मार्ग (जशपुर)<br>📞 <a href="tel:9713926390" class="text-blue-600 font-bold underline">9713926390</a> | <a href="https://wa.me/919713926390" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold underline">WhatsApp करें</a><br><br>⏰ <b>समय:</b> सोमवार से शनिवार (सुबह 10:00 से शाम 06:00 बजे तक)।';
+            if (text.includes('पता') || text.includes('नंबर') || text.includes('संपर्क') || text.includes('शाखा') || text.includes('branch') || text.includes('समय')) {
+                return '📍 <b>RUPESH COMPUTERS की दोनों शाखाएँ:</b><br>1. <b>चोंगरीबहार शाखा:</b> मुख्य मार्ग, चोंगरीबहार (जशपुर)<br>📞 <a href="tel:6264531630" class="text-blue-600 font-bold underline">6264531630</a> | <a href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold underline">WhatsApp</a><br><br>2. <b>दोकड़ा शाखा:</b> ग्राम दोकड़ा, मुख्य मार्ग (जशपुर)<br>📞 <a href="tel:9713926390" class="text-blue-600 font-bold underline">9713926390</a> | <a href="https://wa.me/919713926390" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold underline">WhatsApp</a><br><br>⏰ <b>समय:</b> सोम–शनि (सुबह 10:00 से शाम 06:00 बजे तक)।';
             }
-            if (text.includes('टूल') || text.includes('tool') || text.includes('pdf') || text.includes('फोटो') || text.includes('hindi') || text.includes('टाइपिंग') || text.includes('dob') || text.includes('barcode')) {
-                return '🛠️ हमारी वेबसाइट पर ये सभी <b>निःशुल्क डिजिटल टूल्स</b> उपलब्ध हैं (कोई डेटा सेव नहीं होता):<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button type="button" onclick="openPage(\'passport-tool\')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">पासपोर्ट फोटो →</button><button type="button" onclick="openPage(\'pdf-tool\')" class="bg-rose-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">JPEG to PDF →</button><button type="button" onclick="openPage(\'hindi-tool\')" class="bg-pink-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Hindi &amp; Kruti Dev →</button><button type="button" onclick="openPage(\'dob-tool\')" class="bg-purple-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">DOB Calculator →</button><button type="button" onclick="openPage(\'scanner-tool\')" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Barcode Reader →</button></div>';
+            if (text.includes('टूल') || text.includes('tool') || text.includes('pdf') || text.includes('फोटो') || text.includes('hindi') || text.includes('dob')) {
+                return '🛠️ सभी <b>निःशुल्क डिजिटल टूल्स</b>:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><button type="button" onclick="openPage(\'passport-tool\')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">पासपोर्ट फोटो →</button><button type="button" onclick="openPage(\'pdf-tool\')" class="bg-rose-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">PDF स्टूडियो →</button><button type="button" onclick="openPage(\'hindi-tool\')" class="bg-pink-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">Hindi &amp; Kruti Dev →</button><button type="button" onclick="openPage(\'dob-tool\')" class="bg-purple-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">DOB व पंचांग →</button></div>';
             }
             if (text.includes('पंचांग') || text.includes('तिथि') || text.includes('राहुकाल') || text.includes('राशिफल')) {
-                const p = getHinduPanchang(new Date());
-                return `🕉️ <b>आज का पंचांग (${p.dateStr}):</b><br>• <b>विक्रम संवत्:</b> ${p.vikramSamvat}<br>• <b>हिंदू मास / पक्ष:</b> ${p.hinduMonth}, ${p.paksha}<br>• <b>आज की तिथि:</b> ${p.tithi}<br>• <b>राहुकाल:</b> ${p.rahukaal}<br><span class="text-[11px] text-slate-500">अपना दैनिक राशिफल देखने के लिए दाईं ओर कैलेंडर के नीचे अपनी राशि चुनें।</span>`;
+                const p = computeAstronomicalPanchang(new Date());
+                return `🕉️ <b>आज का पंचांग (${p.dateStr}):</b><br>• <b>विक्रम संवत्:</b> ${p.vikramSamvat}<br>• <b>हिंदू मास / पक्ष:</b> ${p.hinduMonth}, ${p.paksha}<br>• <b>तिथि व नक्षत्र:</b> ${p.tithi} (${p.nakshatra})<br>• <b>चंद्र राशि:</b> ${p.moonRashiName} | <b>राहुकाल:</b> ${p.rahukaal}`;
             }
-            if (text.includes('बैंक') || text.includes('sbi') || text.includes('कियोस्क') || text.includes('पैसा') || text.includes('खाता')) {
-                return '🏦 हमारे केंद्र पर <b>SBI कियोस्क बैंकिंग (CSP)</b> की सुविधा उपलब्ध है — जहाँ आप आधार से पैसे निकालने/जमा करने, बैलेंस चेक करने, नया खाता खोलने, पासबुक प्रिंट और मनी ट्रांसफर का कार्य सुरक्षित रूप से करवा सकते हैं।';
+            if (text.includes('बैंक') || text.includes('sbi') || text.includes('कियोस्क') || text.includes('खाता')) {
+                return '🏦 हमारे केंद्र पर <b>SBI कियोस्क बैंकिंग (CSP)</b> उपलब्ध है — आधार से पैसे निकालने/जमा करने, बैलेंस चेक, नया खाता खोलने, पासबुक प्रिंट और मनी ट्रांसफर की सुरक्षित सुविधा।';
             }
-            return 'जी बिल्कुल! इस विषय में तुरंत सहायता या ऑनलाइन आवेदन के लिए आप हमारी <b>चोंगरीबहार शाखा (6264531630)</b> या <b>दोकड़ा शाखा (9713926390)</b> से सीधे जुड़ सकते हैं:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> चोंगरीबहार WhatsApp</a><a href="https://wa.me/919713926390" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> दोकड़ा WhatsApp</a><button type="button" onclick="openPage(\'services\')" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">सभी सेवाएँ देखें →</button></div>';
+            return 'जी बिल्कुल! तुरंत सहायता या ऑनलाइन आवेदन के लिए हमारी <b>चोंगरीबहार (6264531630)</b> या <b>दोकड़ा (9713926390)</b> शाखा से जुड़ें:<br><div class="mt-2.5 flex flex-wrap gap-1.5"><a href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> चोंगरीबहार</a><a href="https://wa.me/919713926390" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> दोकड़ा</a><button type="button" onclick="openPage(\'services\')" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">सभी सेवाएँ →</button></div>';
         }
 
-        async function processUserQuery(queryText) {
+        function processUserQuery(queryText) {
             const typingId = showTypingIndicator();
             chatHistory.push({ role: 'user', text: queryText });
-
             setTimeout(() => {
-                const typingEl = document.getElementById(typingId);
-                if (typingEl) typingEl.remove();
+                document.getElementById(typingId)?.remove();
                 const reply = generateSmartLocalReply(queryText);
                 chatHistory.push({ role: 'assistant', text: reply });
                 appendChatMessage(reply, false);
-            }, 500);
+            }, 450);
         }
 
         window.handleQuickAction = function(type) {
@@ -1482,6 +1620,8 @@ ${qAuthor}
         };
 
         document.addEventListener('DOMContentLoaded', () => {
+            updateHeroLiveGreetingAndShopStatus();
+            setInterval(updateHeroLiveGreetingAndShopStatus, 60000);
             startLiveClock();
             renderMiniCalendar();
             initDailyRashifal();
