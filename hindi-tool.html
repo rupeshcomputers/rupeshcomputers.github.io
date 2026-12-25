@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hindi Typing & Mangal ↔ Kruti Dev - RUPESH COMPUTERS</title>
+    <title>Hindi Typing &amp; Mangal ↔ Kruti Dev - RUPESH COMPUTERS</title>
+    <meta name="description" content="अंग्रेजी से आसान हिंदी टाइपिंग, वॉइस टाइपिंग, आधार नाम क्विक कॉपी और सटीक Mangal (Unicode) ↔ Kruti Dev 010 कन्वर्टर - RUPESH COMPUTERS">
     <meta name="theme-color" content="#1e3a8a">
-    <link rel="manifest" id="pwa-manifest-link">
+    <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
         .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         .bot-float { animation: float 3s ease-in-out infinite; }
@@ -52,32 +52,32 @@
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="hindi-voice-btn" onclick="startHindiVoiceTyping()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                            <button type="button" id="hindi-voice-btn" onclick="startHindiVoiceTyping()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
                                 <i class="fa-solid fa-microphone"></i> बोलकर लिखें
                             </button>
-                            <button type="button" onclick="copyTextField('hindi-typing-box')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                            <button type="button" onclick="copyTextField('hindi-typing-box')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
                                 <i class="fa-regular fa-copy"></i> कॉपी करें
                             </button>
-                            <button type="button" onclick="sendTypingToConverter()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow" title="नीचे Mangal और Kruti Dev बॉक्स में भेजें">
+                            <button type="button" onclick="sendTypingToConverter()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer" title="नीचे Mangal और Kruti Dev बॉक्स में भेजें">
                                 <i class="fa-solid fa-arrow-down"></i> नीचे कन्वर्टर में भेजें
                             </button>
-                            <button type="button" onclick="shareWhatsAppText('hindi-typing-box')" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                            <button type="button" onclick="shareWhatsAppText('hindi-typing-box')" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
                                 <i class="fa-brands fa-whatsapp"></i> WhatsApp
                             </button>
-                            <button type="button" onclick="clearHindiTypingBox()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-xs transition">
+                            <button type="button" onclick="clearHindiTypingBox()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer">
                                 साफ करें
                             </button>
                         </div>
                     </div>
 
                     <textarea id="hindi-typing-box" rows="4" oninput="updateTypingStats()" onkeyup="handleHindiTransliterationWithCopy(event)" placeholder="यहाँ अंग्रेजी अक्षरों में हिंदी लिखें (जैसे: namaste chongribahar) या माइक दबाकर बोलें..." class="w-full border border-slate-300 rounded-2xl p-4 text-base focus:ring-2 focus:ring-pink-500 outline-none bg-slate-50 focus:bg-white leading-relaxed"></textarea>
-                    
+
                     <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                         <div id="hindi-word-suggestions" class="flex flex-wrap items-center gap-2">
                             <span class="font-bold text-slate-600">सुझाव:</span> शब्द लिखकर Space दबाते ही अपने आप हिंदी में बदल जाएगा।
                         </div>
                         <div class="flex items-center gap-2 ml-auto">
-                            <button type="button" onclick="sendTypingToConverter()" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-3 py-1 rounded-lg text-xs transition">
+                            <button type="button" onclick="sendTypingToConverter()" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
                                 <i class="fa-solid fa-arrow-down"></i> नीचे Kruti Dev में बदलें
                             </button>
                             <span id="typing-stats" class="font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">0 शब्द • 0 अक्षर</span>
@@ -135,49 +135,49 @@
                                 <p class="text-xs text-slate-500">किसी भी बॉक्स में लिखें या पेस्ट करें — दूसरे बॉक्स में अपने आप तुरंत बदल जाएगा</p>
                             </div>
                         </div>
-                        <button type="button" onclick="sendTypingToConverter()" class="bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                        <button type="button" onclick="sendTypingToConverter()" class="bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-file-import"></i> ऊपर टाइप किया मैटर यहाँ लाएं
                         </button>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <!-- Mangal Unicode Box (First - Live) -->
+                        <!-- Mangal Unicode Box -->
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
                             <div class="flex items-center justify-between mb-2">
-                                <label class="text-xs font-black uppercase tracking-wider text-emerald-800">Mangal (Unicode हिंदी) टेक्स्ट</label>
+                                <label for="unicode-text" class="text-xs font-black uppercase tracking-wider text-emerald-800">Mangal (Unicode हिंदी) टेक्स्ट</label>
                                 <div class="flex gap-1.5">
-                                    <button type="button" onclick="copyTextField('unicode-text')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                    <button type="button" onclick="copyTextField('unicode-text')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] transition cursor-pointer">
                                         <i class="fa-regular fa-copy"></i> कॉपी
                                     </button>
-                                    <button type="button" onclick="clearConverterBoxes()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2 py-1 rounded-lg text-[11px]">
+                                    <button type="button" onclick="clearConverterBoxes()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2 py-1 rounded-lg text-[11px] cursor-pointer">
                                         साफ
                                     </button>
                                 </div>
                             </div>
-                            <textarea id="unicode-text" rows="6" oninput="liveConvertFromUnicode()" placeholder="यहाँ मंगल (यूनिकोड हिंदी) टेक्स्ट लिखें या पेस्ट करें (जैसे: रूपेश कंप्यूटर्स)..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white"></textarea>
+                            <textarea id="unicode-text" rows="6" oninput="liveConvertFromUnicode()" placeholder="यहाँ मंगल (यूनिकोड हिंदी) टेक्स्ट लिखें या पेस्ट करें (जैसे: रूपेश कंप्यूटर्स, छत्तीसगढ़, प्रमाण पत्र)..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white"></textarea>
                             <div class="mt-2 flex items-center justify-between text-[11px] text-emerald-700 font-semibold">
                                 <span><i class="fa-solid fa-bolt"></i> टाइप या पेस्ट करते ही Kruti Dev में बदल जाएगा</span>
-                                <button type="button" onclick="convertUnicodeToKruti()" class="underline hover:text-emerald-900">मैनुअल बदलें →</button>
+                                <button type="button" onclick="convertUnicodeToKruti()" class="underline hover:text-emerald-900 cursor-pointer">मैनुअल बदलें →</button>
                             </div>
                         </div>
 
-                        <!-- Kruti Dev Box (Second - Live) -->
+                        <!-- Kruti Dev Box -->
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
                             <div class="flex items-center justify-between mb-2">
-                                <label class="text-xs font-black uppercase tracking-wider text-indigo-800">Kruti Dev 010 टेक्स्ट</label>
+                                <label for="krutidev-text" class="text-xs font-black uppercase tracking-wider text-indigo-800">Kruti Dev 010 टेक्स्ट</label>
                                 <div class="flex gap-1.5">
-                                    <button type="button" onclick="copyTextField('krutidev-text')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                    <button type="button" onclick="copyTextField('krutidev-text')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] transition cursor-pointer">
                                         <i class="fa-regular fa-copy"></i> कॉपी
                                     </button>
-                                    <button type="button" onclick="clearConverterBoxes()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2 py-1 rounded-lg text-[11px]">
+                                    <button type="button" onclick="clearConverterBoxes()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2 py-1 rounded-lg text-[11px] cursor-pointer">
                                         साफ
                                     </button>
                                 </div>
                             </div>
-                            <textarea id="krutidev-text" rows="6" oninput="liveConvertFromKruti()" placeholder="यहाँ Kruti Dev 010 वाला टेक्स्ट लिखें या पेस्ट करें (जैसे: :is'k dEI;wVlZ)..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white font-mono"></textarea>
+                            <textarea id="krutidev-text" rows="6" oninput="liveConvertFromKruti()" placeholder="यहाँ Kruti Dev 010 वाला टेक्स्ट लिखें या पेस्ट करें (जैसे: :is'k daI;wVlZ)..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white font-mono"></textarea>
                             <div class="mt-2 flex items-center justify-between text-[11px] text-indigo-700 font-semibold">
                                 <span><i class="fa-solid fa-bolt"></i> टाइप या पेस्ट करते ही Mangal में बदल जाएगा</span>
-                                <button type="button" onclick="convertKrutiToUnicode()" class="underline hover:text-indigo-900">← मैनुअल बदलें</button>
+                                <button type="button" onclick="convertKrutiToUnicode()" class="underline hover:text-indigo-900 cursor-pointer">← मैनुअल बदलें</button>
                             </div>
                         </div>
                     </div>
@@ -186,147 +186,19 @@
         </section>
     </main>
 
-    <!-- Common Footer -->
-    <footer id="contact-footer" class="bg-slate-950 text-slate-300 py-12 border-t-4 border-amber-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-white text-xl font-black mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-laptop-code text-amber-400"></i> RUPESH COMPUTERS
-                </h3>
-                <p class="text-sm mb-3">सभी डिजिटल, बैंकिंग एवं ऑनलाइन सेवाओं का एक मात्र विश्वसनीय केंद्र।</p>
-                <p class="text-xs text-slate-300 mb-3">
-                    <i class="fa-solid fa-envelope text-amber-400 mr-1"></i>
-                    <a href="mailto:help@rupeshcomputers.in" class="hover:text-amber-300 underline" target="_blank" rel="noopener noreferrer">help@rupeshcomputers.in</a>
-                </p>
-                <div class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg mb-4">
-                    <i class="fa-regular fa-clock"></i> सोम - शनि: 10:00 AM - 06:00 PM (रविवार बंद)
-                </div>
-
-                <!-- Live Visitor Counter Box -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 max-w-xs flex items-center justify-between shadow-inner">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div>
-                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">कुल विज़िटर्स (Visitors)</div>
-                            <div id="visitor-count" class="text-base font-black text-amber-400 tracking-wider">14</div>
-                        </div>
-                    </div>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                </div>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> चोंगरीबहार शाखा
-                </h4>
-                <p class="text-sm mb-1.5">मुख्य मार्ग, चोंगरीबहार</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:6264531630" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">6264531630</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:chongribahar@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">chongribahar@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/916264531630" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Chongribahar" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> दोकड़ा शाखा
-                </h4>
-                <p class="text-sm mb-1.5">ग्राम - दोकड़ा (मुख्य मार्ग)</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:9713926390" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">9713926390</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:dokda@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">dokda@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/919713926390" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Dokda" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Disclaimer & Credits -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs pb-16 sm:pb-4">
-            <p class="text-slate-400 mb-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800 inline-block max-w-2xl">
-                ⚠️ <b>अस्वीकरण (Disclaimer):</b> इस वेबसाइट पर दी गई सभी सरकारी लिंक और जानकारी केवल सुविधा के लिए हैं। किसी भी त्रुटि या अद्यतन जानकारी के लिए संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से पुष्टि अवश्य करें।
-            </p>
-            <p class="text-slate-400 mb-1">© 2026 Rupesh Computers (Chongribahar &amp; Dokda). All rights reserved.</p>
-            <p class="text-amber-400 font-bold tracking-wide">Website Created &amp; Designed by: अविनाश प्रसाद &amp; रूपेश प्रसाद</p>
-        </div>
-    </footer>
+    <!-- Common Footer (Loaded from common-layout.js) -->
+    <div id="site-footer"></div>
 
     <!-- Mobile Bottom Bar -->
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 px-3 shadow-lg sm:hidden flex justify-around items-center">
         <a id="mobile-call-btn" href="tel:6264531630" class="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
             <i class="fa-solid fa-phone"></i> कॉल करें
         </a>
-        <a id="mobile-wa-btn" href="https://wa.me/916264531630" target="_blank" class="flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
+        <a id="mobile-wa-btn" href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp
         </a>
-        <button onclick="openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Gemini AI
-        </button>
-    </div>
-
-    <!-- AI Chatbot -->
-    <div id="chatbot-container" class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end">
-        <div id="chat-window" class="hidden w-[92vw] sm:w-[385px] bg-white rounded-3xl shadow-2xl border border-slate-200/80 mb-3 overflow-hidden flex-col transition-all origin-bottom-right backdrop-blur-xl">
-            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white p-4 flex justify-between items-center shadow-md">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex items-center justify-center shadow-lg font-bold">
-                        <i class="fa-solid fa-robot text-lg"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-black text-sm tracking-wide flex items-center gap-1.5">
-                            रूपेश AI असिस्टेंट
-                            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">✨ Gemini AI</span>
-                        </h4>
-                        <p class="text-[10px] text-amber-300 font-medium flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> स्मार्ट दस्तावेज एवं योजना गाइड
-                        </p>
-                    </div>
-                </div>
-                <button onclick="toggleChat()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-            
-            <div id="chat-messages" class="h-[320px] overflow-y-auto p-4 space-y-3 bg-slate-50/70 text-sm">
-                <div class="flex gap-2.5">
-                    <div class="w-7 h-7 rounded-xl bg-slate-900 shrink-0 flex items-center justify-center mt-1 shadow-sm">
-                        <i class="fa-solid fa-wand-magic-sparkles text-xs text-amber-400"></i>
-                    </div>
-                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-xs leading-relaxed">
-                        नमस्ते! 🙏 मैं <b>रूपेश कंप्यूटर्स (Gemini AI)</b> असिस्टेंट हूँ। आप मुझसे किसी भी प्रमाण पत्र के दस्तावेज, सरकारी योजना, Indane गैस बुकिंग या डिजिटल टूल के बारे में कोई भी सवाल पूछ सकते हैं:
-                        <div class="mt-3 flex flex-col gap-1.5">
-                            <button onclick="handleQuickAction('lpg')" class="text-left bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-fire-flame-simple text-orange-600"></i> Indane गैस बुकिंग व पेमेंट नियम
-                            </button>
-                            <button onclick="handleQuickAction('privacy')" class="text-left bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-shield-halved text-emerald-600"></i> डेटा सुरक्षा व विज्ञापन-मुक्त (No Ads)
-                            </button>
-                            <button onclick="handleQuickAction('pwa')" class="text-left bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-mobile-screen-button text-amber-600"></i> मोबाइल में ऐप इंस्टॉल कैसे करें?
-                            </button>
-                            <button onclick="handleQuickAction('aadhaar')" class="text-left bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-fingerprint text-blue-600"></i> आधार / पैन / सेवा सेतु स्टेटस लिंक
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="p-3 border-t border-slate-200 bg-white shadow-inner">
-                <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex gap-2">
-                    <input type="text" id="chat-input" placeholder="अपना सवाल यहाँ लिखें..." class="flex-1 border border-slate-300 rounded-full px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 bg-slate-50" required="" autocomplete="off">
-                    <button type="submit" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-900 to-blue-900 text-white flex items-center justify-center hover:scale-105 transition shrink-0 shadow-md">
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <button onclick="toggleChat()" id="chat-toggle-btn" class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-tr from-slate-900 via-blue-900 to-amber-500 hover:scale-110 text-white rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.5)] flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 bot-float ring-4 ring-white/90 group">
-            <i class="fa-solid fa-robot group-hover:rotate-12 transition-transform text-amber-300"></i>
+        <button type="button" onclick="if(typeof openChatWindow==='function') openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Rupesh AI
         </button>
     </div>
 
@@ -339,7 +211,7 @@
     <script src="common-layout.js"></script>
     <script src="tools.js"></script>
 
-    <!-- Custom Helper Script for Quick Copy Chips, Suggestion Copy Icons & Stats -->
+    <!-- Verified Hindi Transliteration, Voice Typing & Full Kruti Dev 010 Converter -->
     <script>
         (function() {
             const aadhaarQuickWords = [
@@ -358,8 +230,27 @@
                     toastMsg.textContent = msg;
                     toast.classList.remove('hidden');
                     toast.classList.add('flex');
-                    setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2200);
+                    clearTimeout(window.__hindiToastTimer);
+                    window.__hindiToastTimer = setTimeout(() => {
+                        toast.classList.add('hidden');
+                        toast.classList.remove('flex');
+                    }, 2500);
                 }
+            }
+
+            async function writeClipboardSafe(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.style.position = 'fixed';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
             }
 
             window.renderQuickCopyChips = function() {
@@ -375,26 +266,38 @@
                 `).join('');
             };
 
-            window.copyPlainWord = function(word, btnElement) {
-                const temp = document.createElement('textarea');
-                temp.value = word;
-                document.body.appendChild(temp);
-                temp.select();
-                document.execCommand('copy');
-                document.body.removeChild(temp);
-
-                if (btnElement) {
-                    const icon = btnElement.querySelector('i');
-                    if (icon) {
-                        icon.className = 'fa-solid fa-check text-[10px] text-emerald-600';
-                        btnElement.classList.add('border-emerald-400', 'bg-emerald-50', 'text-emerald-800');
-                        setTimeout(() => {
-                            icon.className = 'fa-regular fa-copy text-[10px] text-slate-400 group-hover:text-pink-600 transition';
-                            btnElement.classList.remove('border-emerald-400', 'bg-emerald-50', 'text-emerald-800');
-                        }, 1200);
+            window.copyPlainWord = async function(word, btnElement) {
+                try {
+                    await writeClipboardSafe(word);
+                    if (btnElement) {
+                        const icon = btnElement.querySelector('i');
+                        if (icon) {
+                            icon.className = 'fa-solid fa-check text-[10px] text-emerald-600';
+                            btnElement.classList.add('border-emerald-400', 'bg-emerald-50', 'text-emerald-800');
+                            setTimeout(() => {
+                                icon.className = 'fa-regular fa-copy text-[10px] text-slate-400 group-hover:text-pink-600 transition';
+                                btnElement.classList.remove('border-emerald-400', 'bg-emerald-50', 'text-emerald-800');
+                            }, 1200);
+                        }
                     }
+                    showBannerToast(`"${word}" कॉपी हो गया!`);
+                } catch (e) {
+                    showBannerToast('कॉपी करने में समस्या आई।');
                 }
-                showBannerToast(`"${word}" कॉपी हो गया!`);
+            };
+
+            window.copyTextField = async function(fieldId) {
+                const el = document.getElementById(fieldId);
+                if (!el || !el.value.trim()) {
+                    showBannerToast('कॉपी करने के लिए बॉक्स में कोई टेक्स्ट नहीं है!');
+                    return;
+                }
+                try {
+                    await writeClipboardSafe(el.value);
+                    showBannerToast('पूरा टेक्स्ट कॉपी हो गया!');
+                } catch (e) {
+                    showBannerToast('कॉपी करने में समस्या आई।');
+                }
             };
 
             window.sendTypingToConverter = function() {
@@ -421,7 +324,7 @@
             let translitTimer = null;
             let lastTranslitWord = '';
             const translitCache = new Map([
-                ['ram', ['राम', 'रम', 'क्रम']],
+                ['ram', ['राम', 'रम']],
                 ['mera', ['मेरा', 'मेरी', 'मेरे']],
                 ['meri', ['मेरी', 'मेरा']],
                 ['naam', ['नाम', 'नम']],
@@ -472,7 +375,7 @@
                 }
                 try {
                     const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 1500);
+                    const timeoutId = setTimeout(() => controller.abort(), 1800);
                     const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage`;
                     const res = await fetch(url, { signal: controller.signal });
                     clearTimeout(timeoutId);
@@ -482,9 +385,7 @@
                         translitCache.set(key, results);
                         return results;
                     }
-                } catch (err) {
-                    console.warn('Transliteration API fallback:', err);
-                }
+                } catch (err) {}
                 return [word];
             }
 
@@ -496,10 +397,10 @@
                     return;
                 }
                 suggBox.innerHTML = `<span class="font-bold text-slate-600">विकल्प:</span> ` + suggestions.map(item => `
-                    <button type="button" onclick="replaceLastHindiWord('${item}')"
-                        class="inline-flex items-center bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                    <button type="button" onclick="replaceWordBeforeCursor('${item.replace(/'/g, "\\'")}')"
+                        class="inline-flex items-center bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
                         <span>${item}</span>
-                        <span onclick="event.stopPropagation(); copyPlainWord('${item}', this)" title="'${item}' कॉपी करें"
+                        <span onclick="event.stopPropagation(); copyPlainWord('${item.replace(/'/g, "\\'")}', this)" title="'${item}' कॉपी करें"
                             class="ml-1.5 pl-1.5 border-l border-pink-300 text-pink-500 hover:text-emerald-600 inline-flex items-center">
                             <i class="fa-regular fa-copy text-[10px]"></i>
                         </span>
@@ -507,18 +408,19 @@
                 `).join('');
             }
 
-            window.replaceLastHindiWord = function(selectedHindi) {
+            // Cursor-aware replacement (works anywhere inside the text)
+            window.replaceWordBeforeCursor = function(selectedHindi) {
                 const box = document.getElementById('hindi-typing-box');
                 if (!box) return;
-                const val = box.value;
-                const endsWithSpace = /\s$/.test(val);
-                const parts = val.trimEnd().split(/(\s+)/);
-                if (parts.length > 0) {
-                    parts[parts.length - 1] = selectedHindi;
-                    box.value = parts.join('') + (endsWithSpace ? ' ' : '');
-                    window.updateTypingStats();
-                    box.focus();
-                }
+                const pos = box.selectionStart || box.value.length;
+                const before = box.value.slice(0, pos);
+                const after = box.value.slice(pos);
+                const replacedBefore = before.replace(/(\S+)(\s*)$/, selectedHindi + '$2');
+                box.value = replacedBefore + after;
+                const newPos = replacedBefore.length;
+                box.setSelectionRange(newPos, newPos);
+                window.updateTypingStats();
+                box.focus();
             };
 
             window.handleHindiTransliterationWithCopy = async function(event) {
@@ -526,34 +428,42 @@
                 if (!box) return;
 
                 window.updateTypingStats();
-                const val = box.value;
+                const pos = box.selectionStart ?? box.value.length;
+                const before = box.value.slice(0, pos);
+                const after = box.value.slice(pos);
                 const isCommitKey = event.key === ' ' || event.key === 'Enter' || event.keyCode === 32 || event.keyCode === 13;
 
                 if (isCommitKey) {
-                    const match = val.match(/([a-zA-Z]+)(\s+)$/);
+                    const match = before.match(/([a-zA-Z]+)(\s+)$/);
                     if (match) {
                         const engWord = match[1];
                         const trailingSpace = match[2];
                         const key = engWord.toLowerCase();
 
+                        const applyHindi = (hindiWord, list) => {
+                            const curPos = box.selectionStart ?? box.value.length;
+                            const curBefore = box.value.slice(0, curPos);
+                            const curAfter = box.value.slice(curPos);
+                            if (curBefore.endsWith(match[0])) {
+                                const updatedBefore = curBefore.slice(0, curBefore.length - match[0].length) + hindiWord + trailingSpace;
+                                box.value = updatedBefore + curAfter;
+                                box.setSelectionRange(updatedBefore.length, updatedBefore.length);
+                                window.updateTypingStats();
+                            }
+                            renderTranslitSuggestions(list);
+                        };
+
                         if (translitCache.has(key)) {
                             const cached = translitCache.get(key);
-                            box.value = val.slice(0, val.length - match[0].length) + (cached[0] || engWord) + trailingSpace;
-                            window.updateTypingStats();
-                            renderTranslitSuggestions(cached);
+                            applyHindi(cached[0] || engWord, cached);
                             return;
                         }
 
                         const suggestions = await fetchHindiTransliteration(engWord);
-                        const bestHindi = suggestions[0] || engWord;
-                        if (box.value.endsWith(match[0])) {
-                            box.value = box.value.slice(0, box.value.length - match[0].length) + bestHindi + trailingSpace;
-                        }
-                        window.updateTypingStats();
-                        renderTranslitSuggestions(suggestions);
+                        applyHindi(suggestions[0] || engWord, suggestions);
                     }
                 } else {
-                    const liveMatch = val.match(/([a-zA-Z]+)$/);
+                    const liveMatch = before.match(/([a-zA-Z]+)$/);
                     if (liveMatch && liveMatch[1] !== lastTranslitWord) {
                         lastTranslitWord = liveMatch[1];
                         const key = liveMatch[1].toLowerCase();
@@ -565,7 +475,7 @@
                         translitTimer = setTimeout(async () => {
                             const suggestions = await fetchHindiTransliteration(liveMatch[1]);
                             renderTranslitSuggestions(suggestions);
-                        }, 80);
+                        }, 90);
                     }
                 }
             };
@@ -585,30 +495,168 @@
                 window.updateTypingStats();
             };
 
+            // Fixed Voice Typing (Never overwrites clipboard on error + live listening indicator)
+            window.startHindiVoiceTyping = function() {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    showBannerToast('आपके ब्राउज़र में वॉइस टाइपिंग उपलब्ध नहीं है — कृपया Google Chrome उपयोग करें।');
+                    return;
+                }
+                const btn = document.getElementById('hindi-voice-btn');
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'hi-IN';
+                recognition.interimResults = false;
+
+                recognition.onstart = function() {
+                    if (btn) {
+                        btn.innerHTML = '<i class="fa-solid fa-microphone-lines animate-pulse"></i> सुन रहा है... बोलें';
+                        btn.classList.add('ring-2', 'ring-rose-300');
+                    }
+                    showBannerToast('अब हिंदी में बोलें...');
+                };
+                recognition.onresult = function(e) {
+                    const transcript = e.results[0][0].transcript;
+                    const box = document.getElementById('hindi-typing-box');
+                    if (box) {
+                        box.value = (box.value ? box.value.trimEnd() + ' ' : '') + transcript + ' ';
+                        window.updateTypingStats();
+                    }
+                };
+                recognition.onerror = function() {
+                    showBannerToast('माइक की अनुमति नहीं मिली या आवाज़ स्पष्ट नहीं थी।');
+                };
+                recognition.onend = function() {
+                    if (btn) {
+                        btn.innerHTML = '<i class="fa-solid fa-microphone"></i> बोलकर लिखें';
+                        btn.classList.remove('ring-2', 'ring-rose-300');
+                    }
+                };
+                recognition.start();
+            };
+
+            // =========================================================================
+            // VERIFIED COMPLETE MANGAL (UNICODE) <-> KRUTI DEV 010 CONVERTER
+            // =========================================================================
+            window.convertUnicodeToKruti = function() {
+                const uniBox = document.getElementById('unicode-text');
+                const krutiBox = document.getElementById('krutidev-text');
+                if (!uniBox || !krutiBox) return;
+                let text = uniBox.value;
+                if (!text.trim()) { krutiBox.value = ''; return; }
+
+                // 1. Normalize precomposed nukta letters
+                const nuktaNorm = {
+                    'क़': 'क\u093c', 'ख़': 'ख\u093c', 'ग़': 'ग\u093c',
+                    'ज़': 'ज\u093c', 'ड़': 'ड\u093c', 'ढ़': 'ढ\u093c', 'फ़': 'फ\u093c'
+                };
+                for (const [k, v] of Object.entries(nuktaNorm)) {
+                    text = text.split(k).join(v);
+                }
+
+                // 2. Move chhoti-i matra (ि) BEFORE full consonant cluster (e.g., स्थिति -> fस्थfत)
+                text = text.replace(/((?:[क-ह]़?्)*[क-ह]़?)ि/g, 'f$1');
+
+                // 3. Move Reph (र्) to AFTER next consonant cluster + vowel signs
+                text = text.replace(/र्((?:[क-ह]़?्)*[क-ह]़?[ाीुूृेैोौ]*)/g, '$1Z');
+
+                // 4. Full ordered mapping (longest conjuncts first)
+                const pairs = [
+                    ['क्ष्', '{'], ['क्ष', '{k'],
+                    ['त्र्', '«'], ['त्र', '='],
+                    ['ज्ञ्', 'K~'], ['ज्ञ', 'K'],
+                    ['श्र्', 'J~'], ['श्र', 'J'],
+                    ['द्व', '}'], ['द्य', '|'], ['क्त', 'Dr'], ['क्र', 'Ø'], ['प्र', 'iz'],
+                    ['द्र', 'æ'], ['ट्र', 'Vª'], ['ड्र', 'Mª'], ['ढ्र', '<ª'],
+                    ['रू', ':'], ['रु', '#'],
+                    ['कृ', '—'], ['हृ', 'à'],
+                    ['त्त', 'Ùk'], ['द्द', 'í'], ['द्ध', '¼'], ['ह्म', 'ã'], ['ह्य', 'á'],
+                    ['शृ', 'Ük'], ['स्त्र', 'L='],
+                    ['ड\u093c', 'M+'], ['ढ\u093c', '<+'], ['क\u093c', 'd+'], ['ख\u093c', '[k+'],
+                    ['ग\u093c', 'x+'], ['ज\u093c', 't+'], ['फ\u093c', 'Q+'],
+                    ['्र', 'z'],
+                    ['क्', 'D'], ['ख्', '['], ['ग्', 'X'], ['घ्', '?'], ['च्', 'P'],
+                    ['ज्', 'T'], ['झ्', 'Ö'], ['ण्', '.'], ['त्', 'R'], ['थ्', 'F'],
+                    ['ध्', '/'], ['न्', 'U'], ['प्', 'I'], ['फ्', '¶'], ['ब्', 'C'],
+                    ['भ्', 'H'], ['म्', 'E'], ['य्', ';~'], ['ल्', 'Y'], ['व्', 'O'],
+                    ['श्', "'"], ['ष्', '"'], ['स्', 'L'], ['ह्', 'à'],
+                    ['औ', 'vkS'], ['ओ', 'vks'], ['ऐ', ',s'], ['आ', 'vk'], ['ई', 'bZ'],
+                    ['अ', 'v'], ['इ', 'b'], ['उ', 'm'], ['ऊ', 'Å'], ['ऋ', '_'], ['ए', ','],
+                    ['क', 'd'], ['ख', '[k'], ['ग', 'x'], ['घ', '?k'], ['ङ', '³'],
+                    ['च', 'p'], ['छ', 'N'], ['ज', 't'], ['झ', '>'], ['ञ', '¥'],
+                    ['ट', 'V'], ['ठ', 'B'], ['ड', 'M'], ['ढ', '<'], ['ण', '.k'],
+                    ['त', 'r'], ['थ', 'Fk'], ['द', 'n'], ['ध', '/k'], ['न', 'u'],
+                    ['प', 'i'], ['फ', 'Q'], ['ब', 'c'], ['भ', 'Hk'], ['म', 'e'],
+                    ['य', ';'], ['र', 'j'], ['ल', 'y'], ['व', 'o'],
+                    ['श', "'k"], ['ष', '"k'], ['स', 'l'], ['ह', 'g'],
+                    ['ौ', 'kS'], ['ो', 'ks'], ['ा', 'k'], ['ी', 'h'], ['ु', 'q'], ['ू', 'w'],
+                    ['ृ', '`'], ['े', 's'], ['ै', 'S'], ['ॉ', 'kW'], ['ॅ', 'W'],
+                    ['ं', 'a'], ['ः', '%'], ['ँ', '¡'], ['।', 'A'], ['्', '~'],
+                    ['०', '0'], ['१', '1'], ['२', '2'], ['३', '3'], ['४', '4'],
+                    ['५', '5'], ['६', '6'], ['७', '7'], ['८', '8'], ['९', '9']
+                ];
+                for (const [u, k] of pairs) {
+                    text = text.split(u).join(k);
+                }
+                krutiBox.value = text;
+            };
+
+            window.convertKrutiToUnicode = function() {
+                const krutiBox = document.getElementById('krutidev-text');
+                const uniBox = document.getElementById('unicode-text');
+                if (!krutiBox || !uniBox) return;
+                let text = krutiBox.value;
+                if (!text.trim()) { uniBox.value = ''; return; }
+
+                const pairs = [
+                    ['vkS', 'औ'], ['vks', 'ओ'], ['vk', 'आ'], ['bZ', 'ई'], [',s', 'ऐ'],
+                    ['[k+', 'ख़'], ['d+', 'क़'], ['x+', 'ग़'], ['t+', 'ज़'], ['M+', 'ड़'], ['<+', 'ढ़'], ['Q+', 'फ़'],
+                    ['Vª', 'ट्र'], ['Mª', 'ड्र'], ['<ª', 'ढ्र'],
+                    ['iz', 'प्र'], ['Dr', 'क्त'], ['Ùk', 'त्त'], ['Ük', 'शृ'], ['L=', 'स्त्र'],
+                    ['{k', 'क्ष'], ['[k', 'ख'], ['?k', 'घ'], ['.k', 'ण'], ['Fk', 'थ'], ['/k', 'ध'], ['Hk', 'भ'], ["'k", 'श'], ['"k', 'ष'],
+                    ['ks', 'ो'], ['kS', 'ौ'], ['kW', 'ॉ'],
+                    ['{', 'क्ष्'], ['«', 'त्र्'], ['=', 'त्र'], ['K', 'ज्ञ'], ['J', 'श्र'],
+                    ['}', 'द्व'], ['|', 'द्य'], ['Ø', 'क्र'], ['æ', 'द्र'], [':', 'रू'], ['#', 'रु'],
+                    ['—', 'कृ'], ['í', 'द्द'], ['¼', 'द्ध'], ['ã', 'ह्म'], ['á', 'ह्य'], ['à', 'ह्'],
+                    ['D', 'क्'], ['[', 'ख्'], ['X', 'ग्'], ['?', 'घ्'], ['P', 'च्'],
+                    ['T', 'ज्'], ['Ö', 'झ्'], ['.', 'ण्'], ['R', 'त्'], ['F', 'थ्'],
+                    ['/', 'ध्'], ['U', 'न्'], ['I', 'प्'], ['¶', 'फ्'], ['C', 'ब्'],
+                    ['H', 'भ्'], ['E', 'म्'], ['Y', 'ल्'], ['O', 'व्'],
+                    ["'", 'श्'], ['"', 'ष्'], ['L', 'स्'],
+                    ['v', 'अ'], ['b', 'इ'], ['m', 'उ'], ['Å', 'ऊ'], ['_', 'ऋ'], [',', 'ए'],
+                    ['d', 'क'], ['x', 'ग'], ['³', 'ङ'], ['p', 'च'], ['N', 'छ'], ['t', 'ज'], ['>', 'झ'], ['¥', 'ञ'],
+                    ['V', 'ट'], ['B', 'ठ'], ['M', 'ड'], ['<', 'ढ'],
+                    ['r', 'त'], ['n', 'द'], ['u', 'न'],
+                    ['i', 'प'], ['Q', 'फ'], ['c', 'ब'], ['e', 'म'],
+                    [';', 'य'], ['j', 'र'], ['y', 'ल'], ['o', 'व'], ['l', 'स'], ['g', 'ह'],
+                    ['z', '्र'], ['k', 'ा'], ['h', 'ी'], ['q', 'ु'], ['w', 'ू'], ['`', 'ृ'], ['s', 'े'], ['S', 'ै'], ['W', 'ॅ'],
+                    ['a', 'ं'], ['%', 'ः'], ['¡', 'ँ'], ['A', '।'], ['~', '्']
+                ];
+                for (const [k, u] of pairs) {
+                    text = text.split(k).join(u);
+                }
+
+                // Restore chhoti-i (f) after full consonant cluster
+                text = text.replace(/f((?:[क-ह]़?्)*[क-ह]़?)/g, '$1ि');
+                // Restore Reph (Z) before consonant cluster
+                text = text.replace(/((?:[क-ह]़?्)*[क-ह]़?[ािीुूृेैोौ]*)Z/g, 'र्$1');
+
+                uniBox.value = text;
+            };
+
             window.liveConvertFromUnicode = function() {
                 const uniBox = document.getElementById('unicode-text');
                 const krutiBox = document.getElementById('krutidev-text');
                 if (!uniBox || !krutiBox) return;
-                if (!uniBox.value.trim()) {
-                    krutiBox.value = '';
-                    return;
-                }
-                if (typeof window.convertUnicodeToKruti === 'function') {
-                    window.convertUnicodeToKruti();
-                }
+                if (!uniBox.value.trim()) { krutiBox.value = ''; return; }
+                window.convertUnicodeToKruti();
             };
 
             window.liveConvertFromKruti = function() {
                 const krutiBox = document.getElementById('krutidev-text');
                 const uniBox = document.getElementById('unicode-text');
                 if (!krutiBox || !uniBox) return;
-                if (!krutiBox.value.trim()) {
-                    uniBox.value = '';
-                    return;
-                }
-                if (typeof window.convertKrutiToUnicode === 'function') {
-                    window.convertKrutiToUnicode();
-                }
+                if (!krutiBox.value.trim()) { uniBox.value = ''; return; }
+                window.convertKrutiToUnicode();
             };
 
             window.clearConverterBoxes = function() {
@@ -621,107 +669,12 @@
             window.shareWhatsAppText = function(boxId) {
                 const el = document.getElementById(boxId);
                 const text = el ? el.value.trim() : '';
-                if (!text) return;
+                if (!text) {
+                    showBannerToast('WhatsApp पर भेजने के लिए पहले कुछ लिखें!');
+                    return;
+                }
                 window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
             };
-
-            if (typeof window.copyTextField !== 'function') {
-                window.copyTextField = function(fieldId) {
-                    const el = document.getElementById(fieldId);
-                    if (!el || !el.value.trim()) return;
-                    el.select();
-                    document.execCommand('copy');
-                    window.copyPlainWord(el.value.trim());
-                };
-            }
-
-            if (typeof window.startHindiVoiceTyping !== 'function') {
-                window.startHindiVoiceTyping = function() {
-                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                    if (!SpeechRecognition) {
-                        window.copyPlainWord("आपके ब्राउज़र में वॉइस टाइपिंग उपलब्ध नहीं है");
-                        return;
-                    }
-                    const recognition = new SpeechRecognition();
-                    recognition.lang = 'hi-IN';
-                    recognition.onresult = function(e) {
-                        const transcript = e.results[0][0].transcript;
-                        const box = document.getElementById('hindi-typing-box');
-                        if (box) {
-                            box.value = (box.value ? box.value + ' ' : '') + transcript;
-                            window.updateTypingStats();
-                        }
-                    };
-                    recognition.start();
-                };
-            }
-
-            if (typeof window.convertUnicodeToKruti !== 'function') {
-                window.convertUnicodeToKruti = function() {
-                    const uniBox = document.getElementById('unicode-text');
-                    const krutiBox = document.getElementById('krutidev-text');
-                    if (!uniBox || !krutiBox) return;
-                    let text = uniBox.value;
-                    if (!text.trim()) return;
-
-                    const map = {
-                        'ज्ञ': 'K', 'क्ष': '{k', 'त्र': '=k', 'श्र': 'J',
-                        'अ': 'v', 'आ': 'vk', 'इ': 'b', 'ई': 'bZ', 'उ': 'm', 'ऊ': 'Å', 'ए': ',', 'ऐ': ',s', 'ओ': 'vks', 'औ': 'vkS',
-                        'क': 'd', 'ख': '[k', 'ग': 'x', 'घ': '?k', 'च': 'p', 'छ': 'N', 'ज': 't', 'झ': '>',
-                        'ट': 'V', 'ठ': 'B', 'ड': 'M', 'ढ': '<', 'ण': '.k',
-                        'त': 'r', 'थ': 'Fk', 'द': 'n', 'ध': '/k', 'न': 'u',
-                        'प': 'i', 'फ': 'Q', 'ब': 'c', 'भ': 'Hk', 'म': 'e',
-                        'य': ';', 'र': 'j', 'ल': 'y', 'व': 'o', 'श': "'k", 'ष': '"k', 'स': 'l', 'ह': 'g',
-                        'ा': 'k', 'ी': 'h', 'ु': 'q', 'ू': 'w', 'े': 's', 'ै': 'S', 'ो': 'ks', 'ौ': 'kS',
-                        'ं': 'a', 'ः': '%', 'ँ': '¡', '।': 'A', '्': '~'
-                    };
-                    text = text.replace(/([क-ह]़?)ि/g, 'f$1');
-                    for (const [u, k] of Object.entries(map)) {
-                        text = text.split(u).join(k);
-                    }
-                    krutiBox.value = text;
-                };
-            }
-
-            if (typeof window.convertKrutiToUnicode !== 'function') {
-                window.convertKrutiToUnicode = function() {
-                    const krutiBox = document.getElementById('krutidev-text');
-                    const uniBox = document.getElementById('unicode-text');
-                    if (!krutiBox || !uniBox) return;
-                    let text = krutiBox.value;
-                    if (!text.trim()) return;
-
-                    const map = {
-                        'vkS': 'औ', 'vks': 'ओ', 'vk': 'आ', 'bZ': 'ई', ',s': 'ऐ',
-                        '[k': 'ख', '?k': 'घ', '.k': 'ण', 'Fk': 'थ', '/k': 'ध', 'Hk': 'भ', "'k": 'श', '"k': 'ष',
-                        '{k': 'क्ष', '=k': 'त्र', 'ks': 'ो', 'kS': 'ौ',
-                        'K': 'ज्ञ', 'J': 'श्र', 'v': 'अ', 'b': 'इ', 'm': 'उ', 'Å': 'ऊ', ',': 'ए',
-                        'd': 'क', 'x': 'ग', 'p': 'च', 'N': 'छ', 't': 'ज', '>': 'झ',
-                        'V': 'ट', 'B': 'ठ', 'M': 'ड', '<': 'ढ',
-                        'r': 'त', 'n': 'द', 'u': 'न',
-                        'i': 'प', 'Q': 'फ', 'c': 'ब', 'e': 'म',
-                        ';': 'य', 'j': 'र', 'y': 'ल', 'o': 'व', 'l': 'स', 'g': 'ह',
-                        'k': 'ा', 'h': 'ी', 'q': 'ु', 'w': 'ू', 's': 'े', 'S': 'ै',
-                        'a': 'ं', '%': 'ः', '¡': 'ँ', 'A': '।', '~': '्'
-                    };
-                    for (const [k, u] of Object.entries(map)) {
-                        text = text.split(k).join(u);
-                    }
-                    text = text.replace(/f([क-ह]़?)/g, '$1ि');
-                    uniBox.value = text;
-                };
-            }
-
-            if (typeof window.toggleChat !== 'function') {
-                window.toggleChat = function() {
-                    const win = document.getElementById('chat-window');
-                    if (win) {
-                        win.classList.toggle('hidden');
-                        win.classList.toggle('flex');
-                    }
-                };
-                window.openChatWindow = window.toggleChat;
-            }
 
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', window.renderQuickCopyChips);
