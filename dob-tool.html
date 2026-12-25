@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOB, Age &amp; Panchang Calculator - RUPESH COMPUTERS</title>
+    <meta name="description" content="सरकारी भर्ती (CGPSC, व्यापम, SSC, रेलवे, पुलिस) के लिए सटीक आयु गणना, पात्रता जाँच और खगोलीय हिंदू पंचांग कैलकुलेटर - RUPESH COMPUTERS">
     <meta name="theme-color" content="#1e3a8a">
-    <link rel="manifest" id="pwa-manifest-link">
+    <link rel="manifest" id="pwa-manifest-link" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
         .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         .bot-float { animation: float 3s ease-in-out infinite; }
@@ -19,112 +19,14 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Common Header & Navigation (Matches Live rupeshcomputers.in Screenshot) -->
-    <div id="site-header">
-        <!-- 1. Top Notice Ticker Bar -->
-        <div class="bg-[#172554] text-white text-xs py-2 border-b border-blue-900/60">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
-                <span class="bg-amber-500 text-slate-950 font-black text-[11px] px-2.5 py-0.5 rounded-md shrink-0 shadow-sm">सुचना</span>
-                <div class="overflow-hidden whitespace-nowrap flex-1 font-medium text-blue-100">
-                    <marquee behavior="scroll" direction="left" scrollamount="5">
-                        🙏 रूपेश कंप्यूटर्स (चोंगरीबहार और दोकड़ा) में आपका स्वागत है! | आधार कार्ड, SBI कियोस्क बैंकिंग, आय-जाति-निवास प्रमाण पत्र, आयुष्मान कार्ड, पैन कार्ड एवं सभी ऑनलाइन फॉर्म के लिए संपर्क करें।
-                    </marquee>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2. Main Brand & Branch Switcher Bar -->
-        <div class="bg-white border-b border-slate-200 py-3.5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <div>
-                        <div class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-none">RUPESH COMPUTERS</div>
-                        <div class="text-xs font-bold text-blue-600 mt-1">चोंगरीबहार &amp; दोकड़ा शाखा</div>
-                    </div>
-                </a>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <a href="index.html#pwa-app" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-full shadow-sm transition">
-                        <i class="fa-solid fa-download"></i> ऐप इंस्टॉल करें
-                    </a>
-                    <button type="button" id="branch-btn-chongribahar" onclick="selectHeaderBranch('chongribahar')" class="bg-blue-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
-                        चोंगरीबहार
-                    </button>
-                    <button type="button" id="branch-btn-dokda" onclick="selectHeaderBranch('dokda')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs px-4 py-2.5 rounded-full transition cursor-pointer">
-                        दोकड़ा
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. Dark Navigation & All Tools Pill Bar -->
-        <nav class="bg-[#0f172a] text-slate-200 py-2.5 border-b border-slate-800 sticky top-0 z-30 shadow-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-house text-slate-300"></i> होम
-                </a>
-                <a href="services.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-layer-group text-amber-400"></i> सेवाएँ
-                </a>
-                <a href="lpg-booking.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-fire-flame-simple text-orange-400"></i> Indane गैस बुकिंग
-                </a>
-                <a href="pdf-tool.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-file-pdf text-rose-400"></i> JPEG to PDF
-                </a>
-                <a href="passport-tool.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-id-badge text-indigo-400"></i> पासपोर्ट फोटो
-                </a>
-                <a href="dob-tool.html" class="shrink-0 inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-black px-4 py-2 rounded-full shadow-sm transition">
-                    <i class="fa-solid fa-cake-candles text-slate-900"></i> DOB Calculator
-                </a>
-                <a href="scanner-tool.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-barcode text-emerald-400"></i> Barcode Reader
-                </a>
-                <a href="hindi-tool.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-language text-pink-400"></i> Hindi Typing &amp; Kruti Dev
-                </a>
-                <a href="pwa-app.html" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-mobile-screen-button text-amber-300"></i> मोबाइल ऐप
-                </a>
-                <a href="#contact-footer" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
-                    <i class="fa-solid fa-location-dot text-emerald-400"></i> शाखाएँ
-                </a>
-            </div>
-        </nav>
-
-        <!-- 4. Selected Branch Info & Quick Contact Strip -->
-        <div class="bg-[#0b1739] text-white text-xs py-2 border-b border-blue-950">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="bg-amber-400 text-slate-950 font-black text-[11px] px-2.5 py-0.5 rounded-md">चयनित शाखा</span>
-                    <span id="selected-branch-name" class="font-extrabold text-amber-300">चोंगरीबहार शाखा</span>
-                    <span class="text-slate-500 hidden sm:inline">|</span>
-                    <span id="selected-branch-address" class="text-slate-200">मुख्य मार्ग, चोंगरीबहार (जशपुर, छ.ग.)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <a id="header-call-link" href="tel:6264531630" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-full transition">
-                        <i class="fa-solid fa-phone"></i> <span id="header-phone-text">6264531630</span>
-                    </a>
-                    <a id="header-wa-link" href="https://wa.me/916264531630" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1 rounded-full transition">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                    </a>
-                    <a id="header-map-link" href="https://maps.google.com/?q=Chongribahar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold px-3 py-1 rounded-full border border-slate-700 transition">
-                        <i class="fa-solid fa-location-dot"></i> लोकेशन
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Common Header & Navigation (Loaded from common-layout.js) -->
+    <div id="site-header"></div>
 
     <!-- MAIN PAGE CONTENT (dob-tool.html) -->
     <main class="min-h-[65vh]">
         <section id="dob-tool" class="page-section page-fade py-10 sm:py-14 bg-slate-100">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                
+
                 <!-- Tool Header & Breadcrumb -->
                 <div class="text-center mb-6">
                     <div class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-500 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 mb-3 shadow-sm">
@@ -136,7 +38,7 @@
                     </div>
                     <div class="block">
                         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-purple-700 bg-purple-100 px-3.5 py-1 rounded-full mb-2">
-                            <i class="fa-solid fa-cake-candles"></i> सटीक आयु एवं हिंदू पंचांग
+                            <i class="fa-solid fa-cake-candles"></i> सटीक आयु एवं खगोलीय हिंदू पंचांग
                         </span>
                     </div>
                     <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">DOB, Age &amp; Panchang Calculator</h1>
@@ -176,6 +78,7 @@
                             <button type="button" onclick="setCutoffDate('2026-01-01')" class="text-xs font-bold bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-300 hover:border-purple-300 px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer">01 जन 2026</button>
                             <button type="button" onclick="setCutoffDate('2026-07-01')" class="text-xs font-bold bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-300 hover:border-purple-300 px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer">01 जुला 2026</button>
                             <button type="button" onclick="setCutoffDate('2027-01-01')" class="text-xs font-bold bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-300 hover:border-purple-300 px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer">01 जन 2027</button>
+                            <button type="button" onclick="setCutoffDate('2027-07-01')" class="text-xs font-bold bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-300 hover:border-purple-300 px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer">01 जुला 2027</button>
                         </div>
                     </div>
 
@@ -192,15 +95,15 @@
                         </div>
                         <div id="eligibility-inputs" class="hidden mt-3 pt-3 border-t border-indigo-100 grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">न्यूनतम आयु (Min Age):</label>
+                                <label for="min-age-input" class="block text-[11px] font-bold text-slate-600 mb-1">न्यूनतम आयु (Min Age):</label>
                                 <input type="number" id="min-age-input" value="18" min="0" max="100" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white outline-none focus:border-indigo-500">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">अधिकतम आयु (Max Age):</label>
+                                <label for="max-age-input" class="block text-[11px] font-bold text-slate-600 mb-1">अधिकतम आयु (Max Age):</label>
                                 <input type="number" id="max-age-input" value="40" min="0" max="100" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white outline-none focus:border-indigo-500">
                             </div>
                             <div class="col-span-2 sm:col-span-1">
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">श्रेणी छूट (छ.ग. नियम):</label>
+                                <label for="category-relaxation" class="block text-[11px] font-bold text-slate-600 mb-1">श्रेणी छूट (छ.ग. नियम):</label>
                                 <select id="category-relaxation" onchange="applyCategoryPreset()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold bg-white outline-none focus:border-indigo-500">
                                     <option value="40">सामान्य (40 वर्ष)</option>
                                     <option value="45">ST / SC / OBC (45 वर्ष)</option>
@@ -228,7 +131,7 @@
                 <!-- Standalone Daily & Custom Date Hindu Panchang Card -->
                 <div class="bg-white border border-amber-200/80 rounded-3xl p-5 sm:p-8 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-36 h-36 bg-amber-400/10 rounded-bl-full pointer-events-none"></div>
-                    
+
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-amber-100">
                         <div>
                             <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full mb-1.5">
@@ -255,73 +158,8 @@
         </section>
     </main>
 
-    <!-- Common Footer -->
-    <footer id="contact-footer" class="bg-slate-950 text-slate-300 py-12 border-t-4 border-amber-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-white text-xl font-black mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-laptop-code text-amber-400"></i> RUPESH COMPUTERS
-                </h3>
-                <p class="text-sm mb-3">सभी डिजिटल, बैंकिंग एवं ऑनलाइन सेवाओं का एक मात्र विश्वसनीय केंद्र।</p>
-                <p class="text-xs text-slate-300 mb-3">
-                    <i class="fa-solid fa-envelope text-amber-400 mr-1"></i>
-                    <a href="mailto:help@rupeshcomputers.in" class="hover:text-amber-300 underline" target="_blank" rel="noopener noreferrer">help@rupeshcomputers.in</a>
-                </p>
-                <div class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg mb-4">
-                    <i class="fa-regular fa-clock"></i> सोम - शनि: 10:00 AM - 06:00 PM (रविवार बंद)
-                </div>
-
-                <!-- Live Visitor Counter Box -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 max-w-xs flex items-center justify-between shadow-inner">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div>
-                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">कुल विज़िटर्स (Visitors)</div>
-                            <div id="visitor-count" class="text-base font-black text-amber-400 tracking-wider">14</div>
-                        </div>
-                    </div>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                </div>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> चोंगरीबहार शाखा
-                </h4>
-                <p class="text-sm mb-1.5">मुख्य मार्ग, चोंगरीबहार</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:6264531630" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">6264531630</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:chongribahar@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">chongribahar@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/916264531630" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Chongribahar" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i> दोकड़ा शाखा
-                </h4>
-                <p class="text-sm mb-1.5">ग्राम - दोकड़ा (मुख्य मार्ग)</p>
-                <p class="text-xs text-slate-300 mb-1.5">मोबाइल / WhatsApp: <a href="tel:9713926390" class="text-amber-300 font-bold" target="_blank" rel="noopener noreferrer">9713926390</a></p>
-                <p class="text-xs text-slate-300 mb-2">ईमेल: <a href="mailto:dokda@rupeshcomputers.in" class="text-amber-300" target="_blank" rel="noopener noreferrer">dokda@rupeshcomputers.in</a></p>
-                <div class="flex flex-wrap gap-3 text-xs font-bold">
-                    <a href="https://wa.me/919713926390" target="_blank" class="text-emerald-400 hover:underline" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp चैट</a>
-                    <a href="https://maps.google.com/?q=Dokda" target="_blank" class="text-amber-400 hover:underline" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> गूगल मैप</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Disclaimer & Credits -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs pb-16 sm:pb-4">
-            <p class="text-slate-400 mb-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800 inline-block max-w-2xl">
-                ⚠️ <b>अस्वीकरण (Disclaimer):</b> इस वेबसाइट पर दी गई सभी सरकारी लिंक और जानकारी केवल सुविधा के लिए हैं। किसी भी त्रुटि या अद्यतन जानकारी के लिए संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से पुष्टि अवश्य करें।
-            </p>
-            <p class="text-slate-400 mb-1">© 2026 Rupesh Computers (Chongribahar &amp; Dokda). All rights reserved.</p>
-            <p class="text-amber-400 font-bold tracking-wide">Website Created &amp; Designed by: अविनाश प्रसाद &amp; रूपेश प्रसाद</p>
-        </div>
-    </footer>
+    <!-- Common Footer (Loaded from common-layout.js) -->
+    <div id="site-footer"></div>
 
     <!-- Mobile Bottom Bar -->
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 px-3 shadow-lg sm:hidden flex justify-around items-center">
@@ -332,7 +170,7 @@
             <i class="fa-brands fa-whatsapp"></i> WhatsApp
         </a>
         <button type="button" onclick="openChatWindow()" class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Gemini AI
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Rupesh AI
         </button>
     </div>
 
@@ -347,7 +185,7 @@
                     <div>
                         <h4 class="font-black text-sm tracking-wide flex items-center gap-1.5">
                             रूपेश AI असिस्टेंट
-                            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">✨ Gemini AI</span>
+                            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">✨ स्मार्ट गाइड</span>
                         </h4>
                         <p class="text-[10px] text-amber-300 font-medium flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> स्मार्ट दस्तावेज एवं योजना गाइड
@@ -358,14 +196,14 @@
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
-            
+
             <div id="chat-messages" class="h-[320px] overflow-y-auto p-4 space-y-3 bg-slate-50/70 text-sm">
                 <div class="flex gap-2.5">
                     <div class="w-7 h-7 rounded-xl bg-slate-900 shrink-0 flex items-center justify-center mt-1 shadow-sm">
                         <i class="fa-solid fa-wand-magic-sparkles text-xs text-amber-400"></i>
                     </div>
                     <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-xs leading-relaxed">
-                        नमस्ते! 🙏 मैं <b>रूपेश कंप्यूटर्स (Gemini AI)</b> असिस्टेंट हूँ। आप मुझसे किसी भी प्रमाण पत्र के दस्तावेज, सरकारी योजना, Indane गैस बुकिंग या डिजिटल टूल के बारे में कोई भी सवाल पूछ सकते हैं:
+                        नमस्ते! 🙏 मैं <b>रूपेश कंप्यूटर्स AI</b> असिस्टेंट हूँ। आप मुझसे दस्तावेज, सरकारी योजना, Indane गैस बुकिंग या डिजिटल टूल के बारे में पूछ सकते हैं:
                         <div class="mt-3 flex flex-col gap-1.5">
                             <button type="button" onclick="handleQuickAction('lpg')" class="text-left bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
                                 <i class="fa-solid fa-fire-flame-simple text-orange-600"></i> Indane गैस बुकिंग व पेमेंट नियम
@@ -377,7 +215,7 @@
                                 <i class="fa-solid fa-mobile-screen-button text-amber-600"></i> मोबाइल में ऐप इंस्टॉल कैसे करें?
                             </button>
                             <button type="button" onclick="handleQuickAction('aadhaar')" class="text-left bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-fingerprint text-blue-600"></i> आधार / पैन / सेवा सेतु स्टेटस लिंक
+                                <i class="fa-solid fa-fingerprint text-blue-600"></i> आधार / पैन / सेवा सेतु सेवाएँ
                             </button>
                         </div>
                     </div>
@@ -407,14 +245,11 @@
 
     <script>
         // ==========================================
-        // RUPESH COMPUTERS - DOB, AGE & PANCHANG TOOL
+        // RUPESH COMPUTERS - VERIFIED DOB, AGE & PANCHANG TOOL
         // ==========================================
+        window._lastAgeSummary = '';
 
         function showToolToast(message) {
-            if (typeof window.showToast === 'function') {
-                window.showToast(message);
-                return;
-            }
             const toast = document.getElementById('custom-toast');
             const msgEl = document.getElementById('custom-toast-msg');
             if (toast && msgEl) {
@@ -509,36 +344,46 @@
         }
 
         // ==========================================
-        // HINDU PANCHANG ENGINE
+        // VERIFIED ASTRONOMICAL MEEUS HINDU PANCHANG ENGINE
         // ==========================================
         function getHinduPanchang(dateObj) {
             const y = dateObj.getFullYear();
             const m = dateObj.getMonth() + 1;
             const d = dateObj.getDate();
-            const dayFraction = (dateObj.getHours() + dateObj.getMinutes() / 60 + dateObj.getSeconds() / 3600 - 5.5) / 24;
 
-            const jd = Math.floor((1461 * (y + 4800 + Math.floor((m - 14) / 12))) / 4) +
-                       Math.floor((367 * (m - 2 - 12 * Math.floor((m - 14) / 12))) / 12) -
-                       Math.floor((3 * Math.floor((y + 4900 + Math.floor((m - 14) / 12)) / 100)) / 4) +
-                       d - 32075 + dayFraction;
-
-            const daysSinceEpoch = jd - 2451545.0;
+            // Exact Julian Day from IST (UTC+5:30) — eliminates +2.5 day Math.floor bug
+            const utcMs = Date.UTC(y, m - 1, d, dateObj.getHours(), dateObj.getMinutes(), dateObj.getSeconds()) - (5.5 * 3600000);
+            const jd = (utcMs / 86400000.0) + 2440587.5;
+            const D = jd - 2451545.0;
+            const T = D / 36525.0;
+            const RAD = Math.PI / 180;
             const norm360 = (deg) => ((deg % 360) + 360) % 360;
 
-            const sunMeanLong = norm360(280.460 + 0.9856474 * daysSinceEpoch);
-            const sunAnomaly = norm360(357.528 + 0.9856003 * daysSinceEpoch) * Math.PI / 180;
-            const sunTropical = norm360(sunMeanLong + 1.915 * Math.sin(sunAnomaly) + 0.020 * Math.sin(2 * sunAnomaly));
+            // Sun tropical longitude (Meeus)
+            const L0 = norm360(280.46646 + 36000.76983 * T);
+            const Ms = norm360(357.52911 + 35999.05029 * T) * RAD;
+            const Cs = (1.914602 - 0.004817 * T) * Math.sin(Ms) + 0.019993 * Math.sin(2 * Ms) + 0.000289 * Math.sin(3 * Ms);
+            const sunTropical = norm360(L0 + Cs);
 
-            const moonMeanLong = norm360(218.316 + 13.176396 * daysSinceEpoch);
-            const moonAnomaly = norm360(134.963 + 13.064993 * daysSinceEpoch) * Math.PI / 180;
-            const moonTropical = norm360(moonMeanLong + 6.289 * Math.sin(moonAnomaly));
+            // Moon tropical longitude (Meeus primary terms: Evection, Variation, Annual Eq)
+            const Lp = norm360(218.3164477 + 13.17639648 * D);
+            const Mp = norm360(134.9633964 + 13.06499295 * D) * RAD;
+            const De = norm360(297.8501921 + 12.19074912 * D) * RAD;
+            const Ms2 = norm360(357.5291092 + 0.98560028 * D) * RAD;
+            const F = norm360(93.2720950 + 13.22935024 * D) * RAD;
+            const moonTropical = norm360(
+                Lp + 6.288774 * Math.sin(Mp) + 1.274027 * Math.sin(2 * De - Mp)
+                + 0.658314 * Math.sin(2 * De) + 0.213618 * Math.sin(2 * Mp)
+                - 0.185116 * Math.sin(Ms2) - 0.114332 * Math.sin(2 * F)
+            );
 
-            const ayanamsa = 23.853 + (y - 2000) * 0.01397;
+            // Lahiri (Chitrapaksha) Ayanamsa
+            const ayanamsa = 23.853056 + (D / 365.2422) * 0.013969;
             const sunNirayana = norm360(sunTropical - ayanamsa);
             const moonNirayana = norm360(moonTropical - ayanamsa);
 
             const elongation = norm360(moonTropical - sunTropical);
-            const tithiIdx = Math.floor(elongation / 12);
+            const tithiIdx = Math.floor(elongation / 12) % 30;
             const isKrishna = tithiIdx >= 15;
             const paksha = isKrishna ? 'कृष्ण पक्ष' : 'शुक्ल पक्ष';
 
@@ -582,8 +427,8 @@
             else karanName = karanList[(halfTithi - 1) % 7];
 
             const hinduMonths = ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'];
-            let solarMonthIdx = Math.floor(sunNirayana / 30);
-            let hinduMonthIdx = isKrishna ? (solarMonthIdx + 1) % 12 : solarMonthIdx;
+            const solarMonthIdx = Math.floor(sunNirayana / 30) % 12;
+            const hinduMonthIdx = isKrishna ? (solarMonthIdx + 1) % 12 : solarMonthIdx;
 
             const vikramSamvat = (m > 3 || (m === 3 && d >= 22)) ? y + 57 : y + 56;
             const shakaSamvat = (m > 3 || (m === 3 && d >= 22)) ? y - 78 : y - 79;
@@ -616,8 +461,35 @@
         }
 
         // ==========================================
-        // AGE & ELIGIBILITY CALCULATION
+        // AIRTIGHT CALENDAR-ANCHOR AGE CALCULATION (ZERO NEGATIVE DAYS)
         // ==========================================
+        function computeExactCalendarAge(dob, target) {
+            function addYM(base, addY, addM) {
+                const totalM = base.getMonth() + addM;
+                const ny = base.getFullYear() + addY + Math.floor(totalM / 12);
+                const nm = ((totalM % 12) + 12) % 12;
+                const maxD = new Date(ny, nm + 1, 0).getDate();
+                const nd = Math.min(base.getDate(), maxD);
+                return new Date(ny, nm, nd, base.getHours(), base.getMinutes(), base.getSeconds());
+            }
+            let years = target.getFullYear() - dob.getFullYear();
+            let months = target.getMonth() - dob.getMonth();
+            let anchor = addYM(dob, years, months);
+            if (anchor > target) {
+                months--;
+                anchor = addYM(dob, years, months);
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            const remSec = Math.max(0, Math.floor((target - anchor) / 1000));
+            const days = Math.floor(remSec / 86400);
+            const hours = Math.floor((remSec % 86400) / 3600);
+            const minutes = Math.floor((remSec % 3600) / 60);
+            return { years, months, days, hours, minutes };
+        }
+
         function calculateDetailedAgeAndPanchang() {
             const dobVal = document.getElementById('dob-input').value;
             const dobTimeVal = document.getElementById('dob-time-input').value || '00:00';
@@ -639,29 +511,7 @@
                 return;
             }
 
-            let years = target.getFullYear() - dob.getFullYear();
-            let months = target.getMonth() - dob.getMonth();
-            let days = target.getDate() - dob.getDate();
-            let hours = target.getHours() - dob.getHours();
-            let minutes = target.getMinutes() - dob.getMinutes();
-
-            if (minutes < 0) {
-                hours--;
-                minutes += 60;
-            }
-            if (hours < 0) {
-                days--;
-                hours += 24;
-            }
-            if (days < 0) {
-                months--;
-                const prevMonthDays = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
-                days += prevMonthDays;
-            }
-            if (months < 0) {
-                years--;
-                months += 12;
-            }
+            const { years, months, days, hours, minutes } = computeExactCalendarAge(dob, target);
 
             const diffTime = Math.abs(target - dob);
             const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
@@ -719,7 +569,7 @@
                 }
             }
 
-            const summaryText = `जन्मतिथि व समय: ${formatHindiDate(dob)} (${dobTimeVal}) [${birthPanchang.vaara}] | कट-ऑफ: ${formatHindiDate(target)} (${targetTimeVal}) | सटीक आयु: ${years} वर्ष, ${months} महीने, ${days} दिन, ${hours} घंटे, ${minutes} मिनट | जन्म पंचांग: ${birthPanchang.hinduMonth} ${birthPanchang.paksha} ${birthPanchang.tithi}, नक्षत्र: ${birthPanchang.nakshatra}, राशि: ${birthPanchang.chandraRashi} - RUPESH COMPUTERS`;
+            window._lastAgeSummary = `जन्मतिथि व समय: ${formatHindiDate(dob)} (${dobTimeVal}) [${birthPanchang.vaara}] | कट-ऑफ: ${formatHindiDate(target)} (${targetTimeVal}) | सटीक आयु: ${years} वर्ष, ${months} महीने, ${days} दिन, ${hours} घंटे, ${minutes} मिनट | जन्म पंचांग: ${birthPanchang.hinduMonth} ${birthPanchang.paksha} ${birthPanchang.tithi}, नक्षत्र: ${birthPanchang.nakshatra}, राशि: ${birthPanchang.chandraRashi} - RUPESH COMPUTERS`;
 
             resultBox.innerHTML = `
                 <div class="bg-gradient-to-br from-purple-50 via-indigo-50/70 to-white border border-purple-200 rounded-2xl p-5 text-center shadow-sm">
@@ -805,10 +655,10 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <button type="button" onclick="copyAgeSummary('${summaryText.replace(/'/g, "\\'")}')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl transition cursor-pointer">
+                    <button type="button" onclick="copyAgeSummary()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl transition cursor-pointer">
                         <i class="fa-regular fa-copy text-amber-400"></i> परिणाम कॉपी करें
                     </button>
-                    <a href="https://wa.me/?text=${encodeURIComponent(summaryText)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl transition">
+                    <a href="https://wa.me/?text=${encodeURIComponent(window._lastAgeSummary)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl transition">
                         <i class="fa-brands fa-whatsapp"></i> WhatsApp पर भेजें
                     </a>
                 </div>
@@ -822,18 +672,26 @@
             renderStandalonePanchang();
         }
 
-        function copyAgeSummary(text) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
+        async function copyAgeSummary() {
+            const text = window._lastAgeSummary || '';
+            if (!text) return;
             try {
-                document.execCommand('copy');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.left = '-9999px';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
                 showToolToast('आयु एवं पंचांग परिणाम कॉपी हो गया है!');
             } catch (err) {
                 showToolToast('कॉपी करने में समस्या हुई।');
             }
-            document.body.removeChild(tempInput);
         }
 
         // ==========================================
@@ -921,7 +779,7 @@
             `;
         }
 
-        // Safe Fallback Chatbot Controls
+        // XSS-Safe Fallback Chatbot Controls (Corrected Indane Numbers)
         window.toggleChat = window.toggleChat || function() {
             const win = document.getElementById('chat-window');
             if (!win) return;
@@ -936,10 +794,10 @@
         };
         window.handleQuickAction = window.handleQuickAction || function(type) {
             const replies = {
-                lpg: 'Indane गैस बुकिंग के लिए रजिस्टर्ड मोबाइल नंबर से 7718955555 पर कॉल करें या WhatsApp पर REFILL लिखकर भेजें।',
+                lpg: 'Indane गैस बुकिंग के लिए रजिस्टर्ड मोबाइल नंबर से WhatsApp 7588888824 पर REFILL लिखकर भेजें, 8454955555 पर मिस्ड कॉल दें या IVRS 7718955555 पर कॉल करें। गैस रिसाव हेतु 1906 पर कॉल करें।',
                 privacy: 'यह टूल 100% सुरक्षित और विज्ञापन-मुक्त है। आपकी जन्मतिथि या कोई भी जानकारी हमारे सर्वर पर सेव नहीं होती।',
                 pwa: 'ब्राउज़र के ऊपर दाईं ओर 3 डॉट्स (⋮) पर क्लिक करें और "Add to Home Screen" या "Install App" चुनें।',
-                aadhaar: 'आधार, पैन और छत्तीसगढ़ ई-डिस्ट्रिक्ट सेवा सेतु की सभी सेवाओं के लिए चोंगरीबहार या दोकड़ा शाखा पर संपर्क करें।'
+                aadhaar: 'आधार, पैन और छत्तीसगढ़ ई-डिस्ट्रिक्ट सेवा सेतु की सभी सेवाओं के लिए चोंगरीबहार (6264531630) या दोकड़ा (9713926390) शाखा पर संपर्क करें।'
             };
             appendFallbackChat(replies[type] || 'कृपया अपना सवाल पूछें।', 'bot');
         };
@@ -959,9 +817,12 @@
             if (!box) return;
             const div = document.createElement('div');
             div.className = sender === 'user' ? 'flex justify-end' : 'flex gap-2.5';
-            div.innerHTML = sender === 'user'
-                ? `<div class="bg-blue-900 text-white p-3 rounded-2xl rounded-tr-none text-xs max-w-[80%]">${msg}</div>`
-                : `<div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-xs max-w-[85%]">${msg}</div>`;
+            const inner = document.createElement('div');
+            inner.className = sender === 'user'
+                ? 'bg-blue-900 text-white p-3 rounded-2xl rounded-tr-none text-xs max-w-[80%]'
+                : 'bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 text-xs max-w-[85%]';
+            inner.textContent = msg;
+            div.appendChild(inner);
             box.appendChild(div);
             box.scrollTop = box.scrollHeight;
         }
@@ -990,49 +851,6 @@
             }, 1000);
         }
 
-        // Bind to window so tools.js cannot overwrite our upgraded functions
-        window.selectHeaderBranch = function(branch) {
-            const isChongri = branch === 'chongribahar';
-            const btnC = document.getElementById('branch-btn-chongribahar');
-            const btnD = document.getElementById('branch-btn-dokda');
-            const nameEl = document.getElementById('selected-branch-name');
-            const addrEl = document.getElementById('selected-branch-address');
-            const callLink = document.getElementById('header-call-link');
-            const phoneText = document.getElementById('header-phone-text');
-            const waLink = document.getElementById('header-wa-link');
-            const mapLink = document.getElementById('header-map-link');
-            const mobCall = document.getElementById('mobile-call-btn');
-            const mobWa = document.getElementById('mobile-wa-btn');
-
-            if (btnC && btnD) {
-                btnC.className = isChongri
-                    ? 'bg-blue-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer'
-                    : 'bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs px-4 py-2.5 rounded-full transition cursor-pointer';
-                btnD.className = !isChongri
-                    ? 'bg-blue-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer'
-                    : 'bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs px-4 py-2.5 rounded-full transition cursor-pointer';
-            }
-
-            if (isChongri) {
-                if (nameEl) nameEl.textContent = 'चोंगरीबहार शाखा';
-                if (addrEl) addrEl.textContent = 'मुख्य मार्ग, चोंगरीबहार (जशपुर, छ.ग.)';
-                if (callLink) callLink.href = 'tel:6264531630';
-                if (phoneText) phoneText.textContent = '6264531630';
-                if (waLink) waLink.href = 'https://wa.me/916264531630';
-                if (mapLink) mapLink.href = 'https://maps.google.com/?q=Chongribahar';
-                if (mobCall) mobCall.href = 'tel:6264531630';
-                if (mobWa) mobWa.href = 'https://wa.me/916264531630';
-            } else {
-                if (nameEl) nameEl.textContent = 'दोकड़ा शाखा';
-                if (addrEl) addrEl.textContent = 'ग्राम - दोकड़ा, मुख्य मार्ग (जशपुर, छ.ग.)';
-                if (callLink) callLink.href = 'tel:9713926390';
-                if (phoneText) phoneText.textContent = '9713926390';
-                if (waLink) waLink.href = 'https://wa.me/919713926390';
-                if (mapLink) mapLink.href = 'https://maps.google.com/?q=Dokda';
-                if (mobCall) mobCall.href = 'tel:9713926390';
-                if (mobWa) mobWa.href = 'https://wa.me/919713926390';
-            }
-        };
         window.calculateDetailedAgeAndPanchang = calculateDetailedAgeAndPanchang;
         window.setCutoffDate = setCutoffDate;
         window.resetAgeForm = resetAgeForm;
