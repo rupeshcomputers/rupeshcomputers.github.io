@@ -421,18 +421,24 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
               <div>
                 <h4 class="text-sm font-extrabold text-amber-950">🏦 टर्मिनल 2 (चोंगरीबहार) व होल्डिंग मिलान (हीरा के लिए)</h4>
-                <p class="text-[11px] text-amber-900">चोंगरीबहार निकासी दोकड़ा के गल्ले को प्रभावित नहीं करेगी — केवल होल्डिंग मिलान में जुड़ेगी। हीरा यहीं से आज का होल्डिंग मिलान भी भर सकता है।</p>
+                <p class="text-[11px] text-amber-900">चोंगरीबहार की निकासी व जमा दोकड़ा के गल्ले को प्रभावित नहीं करेगी — केवल संयुक्त SBI होल्डिंग मिलान में जुड़ेगी/घटेगी।</p>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-amber-200 text-amber-950 text-xs font-extrabold">
                 कुल SBI होल्डिंग निकासी: <span id="heeraTotalSbiHoldingBase">₹0</span>
               </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <div class="bg-white p-3 rounded-xl border-2 border-orange-300">
-                <label class="block text-xs font-extrabold text-orange-900 mb-1">📍 चोंगरीबहार (टर्मिनल 2) SBI निकासी (₹)</label>
+                <label class="block text-xs font-extrabold text-orange-900 mb-1">📍 चोंगरीबहार (T2) SBI निकासी (₹)</label>
                 <input type="number" id="chongriWithdrawal" value="0" oninput="syncNoteMetadata(); recalcHeeraHolding(); recalcPreview();" class="w-full px-3 py-2 rounded-lg border border-orange-300 text-sm font-extrabold text-orange-950 bg-orange-50/40" />
-                <span class="block text-[10px] text-orange-700 font-semibold mt-1">दोकड़ा कैश से अलग • केवल होल्डिंग में</span>
+                <span class="block text-[10px] text-orange-700 font-semibold mt-1">गल्ले से अलग • होल्डिंग में जुड़ेगा (+)</span>
+              </div>
+
+              <div class="bg-white p-3 rounded-xl border-2 border-teal-300">
+                <label class="block text-xs font-extrabold text-teal-900 mb-1">📍 चोंगरीबहार (T2) SBI जमा (₹)</label>
+                <input type="number" id="chongriDeposit" value="0" oninput="syncNoteMetadata(); recalcHeeraHolding(); recalcPreview();" class="w-full px-3 py-2 rounded-lg border border-teal-300 text-sm font-extrabold text-teal-950 bg-teal-50/40" />
+                <span class="block text-[10px] text-teal-700 font-semibold mt-1">गल्ले से अलग • होल्डिंग में घटेगा (−)</span>
               </div>
 
               <div class="bg-white p-3 rounded-xl border border-amber-300">
@@ -449,8 +455,8 @@
 
               <div class="bg-white p-3 rounded-xl border border-emerald-300">
                 <label class="block text-xs font-bold text-emerald-800 mb-1">3. आज का अंतिम होल्डिंग बाकी (₹)</label>
-                <input type="number" id="heeraHoldingPending" value="0" class="w-full px-3 py-2 rounded-lg border border-emerald-400 text-sm font-black text-emerald-950 bg-emerald-50" />
-                <span id="heeraHoldingHint" class="block text-[10px] font-bold text-emerald-700 mt-1">पिछला + (दोकड़ा SBI + चोंगरीबहार − जमा) − सेटलमेंट</span>
+                <input type="number" id="heeraHoldingPending" value="0" oninput="recalcPreview()" class="w-full px-3 py-2 rounded-lg border border-emerald-400 text-sm font-black text-emerald-950 bg-emerald-50" />
+                <span id="heeraHoldingHint" class="block text-[10px] font-bold text-emerald-700 mt-1">पिछला + (दोकड़ा SBI + चोंगरीबहार − कुल जमा) − सेटलमेंट</span>
               </div>
             </div>
           </div>
@@ -1533,6 +1539,7 @@
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digi = Number(document.getElementById('digipayWithdrawal').value || 0);
       const chongri = Number(document.getElementById('chongriWithdrawal').value || 0);
+      const chongriDep = Number(document.getElementById('chongriDeposit').value || 0);
       const homeSbiDep = Number(document.getElementById('homeSbiDeposit').value || 0);
       const ownFtCash = Number(document.getElementById('ownFundTransferCash').value || 0);
       const manualWComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
@@ -1591,6 +1598,7 @@
         `   ग्राहक पोर्टल जमा (नकद आया) = ₹${dep.toLocaleString('en-IN')}`,
         homeSbiDep > 0 ? `   घर के कहने पर SBI पोर्टल जमा (कैश से बाहर) = ₹${homeSbiDep.toLocaleString('en-IN')}` : '',
         chongri > 0 ? `   चोंगरीबहार (टर्मिनल 2) SBI निकासी (दोकड़ा कैश से अलग) = ₹${chongri.toLocaleString('en-IN')}` : '',
+        chongriDep > 0 ? `   चोंगरीबहार (टर्मिनल 2) SBI जमा (दोकड़ा कैश से अलग) = ₹${chongriDep.toLocaleString('en-IN')}` : '',
         `------------------------------`,
         `*2. सुबह ओपनिंग कैश व कहाँ से कितना लाया*`,
         `   पिछला ओपनिंग कैश = ₹${opening.toLocaleString('en-IN')}`,
@@ -1900,16 +1908,20 @@
     function recalcHeeraHolding() {
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const chongri = Number(document.getElementById('chongriWithdrawal').value || 0);
+      const chongriDep = Number(document.getElementById('chongriDeposit').value || 0);
       const dep = Number(document.getElementById('deposit').value || 0);
       const homeSbiDep = Number(document.getElementById('homeSbiDeposit').value || 0);
       const prevHold = Number(document.getElementById('heeraPrevHolding').value || 0);
       const settle = Number(document.getElementById('heeraSettlementReceived').value || 0);
 
-      const netSbiForHolding = Math.max(0, (sbi + chongri) - (dep + homeSbiDep));
+      // यदि आज जमा निकासी से अधिक है, तो शुद्ध अंतर ऋणात्मक होकर पिछली होल्डिंग से घटेगा
+      const netSbiForHolding = (sbi + chongri) - (dep + homeSbiDep + chongriDep);
       const closingHold = Math.max(0, prevHold + netSbiForHolding - settle);
 
       const baseBadge = document.getElementById('heeraTotalSbiHoldingBase');
-      if (baseBadge) baseBadge.textContent = '₹' + netSbiForHolding.toLocaleString('en-IN');
+      if (baseBadge) {
+        baseBadge.textContent = (netSbiForHolding < 0 ? '-₹' : '₹') + Math.abs(netSbiForHolding).toLocaleString('en-IN');
+      }
 
       const holdInp = document.getElementById('heeraHoldingPending');
       if (holdInp) holdInp.value = closingHold;
@@ -1918,7 +1930,7 @@
       if (hintEl) {
         hintEl.textContent = closingHold === 0
           ? 'होल्डिंग पूरी तरह क्लियर है ✓'
-          : `₹${prevHold} (पिछला) + ₹${netSbiForHolding} (SBI+चोंगरीबहार−कुल जमा) − ₹${settle} (सेटलमेंट)`;
+          : `₹${prevHold} (पिछला) ${netSbiForHolding >= 0 ? '+' : '−'} ₹${Math.abs(netSbiForHolding)} (SBI+चोंगरीबहार−कुल जमा) − ₹${settle} (सेटलमेंट)`;
       }
       recalcPreview();
     }
@@ -1955,6 +1967,7 @@
         document.getElementById('crgbWithdrawal').value = portalBreakup.crgb;
         document.getElementById('digipayWithdrawal').value = portalBreakup.digipay;
         document.getElementById('chongriWithdrawal').value = portalBreakup.chongriSbi || 0;
+        document.getElementById('chongriDeposit').value = portalBreakup.chongriDep || 0;
         document.getElementById('homeSbiDeposit').value = portalBreakup.homeSbiDep || 0;
         document.getElementById('ownFundTransferCash').value = portalBreakup.ownFt || 0;
         document.getElementById('manualWithdrawalComm').value = portalBreakup.wComm || 0;
@@ -1983,7 +1996,7 @@
           saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         }
       } else {
-        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'chongriWithdrawal', 'homeSbiDeposit', 'ownFundTransferCash', 'manualWithdrawalComm', 'manualWithdrawalCommPhonePe', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow', 'heeraSettlementReceived', 'heeraHoldingPending']
+        ['openingCash', 'cashBrought', 'sbiWithdrawal', 'crgbWithdrawal', 'digipayWithdrawal', 'chongriWithdrawal', 'chongriDeposit', 'homeSbiDeposit', 'ownFundTransferCash', 'manualWithdrawalComm', 'manualWithdrawalCommPhonePe', 'withdrawal', 'deposit', 'cashReturned', 'otherIncome', 'expenseAmount', 'actualClosingCash', 'cashKeptTomorrow', 'heeraSettlementReceived', 'heeraHoldingPending']
           .forEach(id => document.getElementById(id).value = 0);
         document.getElementById('entryAttendance').value = 'P';
 
@@ -2203,6 +2216,7 @@
             crgb: Number(parsed.crgb || 0),
             digipay: Number(parsed.digipay || 0),
             chongriSbi: Number(parsed.chongriSbi || 0),
+            chongriDep: Number(parsed.chongriDep || 0),
             homeSbiDep: Number(parsed.homeSbiDep || 0),
             ownFt: Number(parsed.ownFt || 0),
             wComm: Number(parsed.wComm || 0),
@@ -2210,19 +2224,20 @@
           };
         } catch (e) {}
       }
-      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0, chongriSbi: 0, homeSbiDep: 0, ownFt: 0, wComm: 0, wCommPP: 0 };
+      return { sbi: rec.withdrawal || 0, crgb: 0, digipay: 0, chongriSbi: 0, chongriDep: 0, homeSbiDep: 0, ownFt: 0, wComm: 0, wCommPP: 0 };
     }
 
     function updatePortalTagInNote(noteStr, newPortalObj) {
-      const s = String(noteStr || '');
-      if (s.includes('PORTALS:')) {
-        const parts = s.split('PORTALS:');
-        const afterPortal = parts[1];
-        const pipeIdx = afterPortal.indexOf('|');
-        const rest = pipeIdx >= 0 ? afterPortal.slice(pipeIdx) : '';
-        return `${parts[0]}PORTALS:${JSON.stringify(newPortalObj)}${rest}`;
+      const clean = String(noteStr || '');
+      const portalJson = JSON.stringify(newPortalObj);
+      if (clean.includes('PORTALS:')) {
+        const before = clean.split('PORTALS:')[0];
+        const afterPart = clean.split('PORTALS:')[1];
+        const pipeIdx = afterPart.indexOf('|');
+        const rest = pipeIdx >= 0 ? afterPart.slice(pipeIdx) : '';
+        return `${before}PORTALS:${portalJson}${rest}`;
       }
-      return `PORTALS:${JSON.stringify(newPortalObj)}|ATT:P${s ? '|' + s : ''}`;
+      return `PORTALS:${portalJson}${clean ? '|' + clean : ''}`;
     }
 
     function parseItemsFromRecord(rec) {
@@ -2272,7 +2287,7 @@
     function parseManualUdhariFromNote(rec) {
       if (rec.expenseNote && rec.expenseNote.includes('|UDHARI:')) {
         try {
-          return JSON.parse(rec.expenseNote.split('|UDHARI:')[1]);
+          return JSON.parse(rec.expenseNote.split('|UDHARI:')[1].split('|DELETED:')[0]);
         } catch (e) {}
       }
       return { pramod: [], brothers: [] };
@@ -2358,18 +2373,13 @@
     function addLineItem() {
       const title = document.getElementById('newItemTitle').value.trim();
       const type = document.getElementById('newItemType').value;
-      let received = Number(document.getElementById('newItemReceived').value || 0);
-      let cost = Number(document.getElementById('newItemCost').value || 0);
+      const received = Number(document.getElementById('newItemReceived').value || 0);
+      const cost = Number(document.getElementById('newItemCost').value || 0);
       const isPhonePe = document.getElementById('newItemPhonePe').checked;
 
       if (!title) {
-        showToast('कृपया काम, व्यक्ति या खर्च का नाम लिखें', true);
+        showToast('कृपया काम, व्यक्ति का नाम या विवरण लिखें', true);
         return;
-      }
-      // यदि नकद देने या उधार देने वाला प्रकार चुना है और रकम गलती से "लिया" में डाल दी, तो अपने आप "दिया/खर्च" में ले जाएं
-      if (isCashOutOnlyType(type) && cost === 0 && received > 0) {
-        cost = received;
-        received = 0;
       }
       if (received === 0 && cost === 0) {
         showToast('कृपया रकम दर्ज करें', true);
@@ -2386,16 +2396,6 @@
       recalcPreview();
     }
 
-    function isCashOutOnlyType(type) {
-      return (
-        type === 'घर के कहने पर नकद दिया' ||
-        type === 'किसी को उधार दिया' ||
-        type === 'भाई को उधार दिया' ||
-        type === 'प्रमोद भैया उधारी वापसी' ||
-        type === 'Operator Advance'
-      );
-    }
-
     function removeLineItem(index) {
       currentLineItems.splice(index, 1);
       renderLineItems();
@@ -2406,7 +2406,6 @@
       const sbi = Number(document.getElementById('sbiWithdrawal').value || 0);
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digipay = Number(document.getElementById('digipayWithdrawal').value || 0);
-      // चोंगरीबहार निकासी यहाँ नहीं जुड़ती ताकि दोकड़ा का नकद प्रभावित न हो
       const total = sbi + crgb + digipay;
 
       document.getElementById('withdrawal').value = total;
@@ -2434,12 +2433,11 @@
       }
       const expectedComm = Math.round(totalW * 0.01);
       const ppComm = Number(document.getElementById('manualWithdrawalCommPhonePe').value || 0);
-      const itemComm = getItemWithdrawalCommission(currentLineItems);
-      const remCashComm = Math.max(0, expectedComm - ppComm - itemComm);
+      const remCashComm = Math.max(0, expectedComm - ppComm);
       document.getElementById('manualWithdrawalComm').value = remCashComm;
       syncNoteMetadata();
       recalcPreview();
-      showToast(`नकद कमीशन ₹${remCashComm} (PhonePe ₹${ppComm} मिलाकर कुल ₹${expectedComm}) भर दिया गया ✓`);
+      showToast(`निकासी कमीशन (नकद ₹${remCashComm} + PhonePe ₹${ppComm}) पूरा भर गया ✓`);
     }
 
     function syncNoteMetadata() {
@@ -2447,12 +2445,13 @@
       const crgb = Number(document.getElementById('crgbWithdrawal').value || 0);
       const digipay = Number(document.getElementById('digipayWithdrawal').value || 0);
       const chongriSbi = Number(document.getElementById('chongriWithdrawal').value || 0);
+      const chongriDep = Number(document.getElementById('chongriDeposit').value || 0);
       const homeSbiDep = Number(document.getElementById('homeSbiDeposit').value || 0);
       const ownFt = Number(document.getElementById('ownFundTransferCash').value || 0);
       const wComm = Number(document.getElementById('manualWithdrawalComm').value || 0);
       const wCommPP = Number(document.getElementById('manualWithdrawalCommPhonePe').value || 0);
       const att = document.getElementById('entryAttendance').value || 'P';
-      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay, chongriSbi, homeSbiDep, ownFt, wComm, wCommPP })}|ATT:${att}`;
+      const portalMeta = `PORTALS:${JSON.stringify({ sbi, crgb, digipay, chongriSbi, chongriDep, homeSbiDep, ownFt, wComm, wCommPP })}|ATT:${att}`;
       const itemsMeta = currentLineItems.length > 0 ? `|ITEMS:${JSON.stringify(currentLineItems)}` : '';
       const sourcesMeta = currentCashSources.length > 0 ? `|SOURCES:${JSON.stringify(currentCashSources)}` : '';
       const rawNote = document.getElementById('expenseNote').value || '';
@@ -2467,41 +2466,34 @@
       let totalIn = 0;
       let totalShopCost = 0;
       let totalAdvance = 0;
-      let totalCashOutNonExp = 0;
+      let totalNonExpOut = 0;
 
       const tbody = document.getElementById('lineItemsBody');
       if (currentLineItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-3 text-center text-slate-400">अभी कोई काम या भुगतान नहीं जुड़ा है। ऊपर से "+ जोड़ें" दबाएं।</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="p-3 text-center text-slate-400">अभी कोई काम या नकद भुगतान नहीं जुड़ा है। ऊपर से "+ जोड़ें" दबाएं।</td></tr>';
       } else {
         tbody.innerHTML = currentLineItems.map((item, idx) => {
           totalIn += item.received;
           if (item.type === 'Operator Advance') {
             totalAdvance += item.cost;
           } else if (isUdhariExpenseItem(item)) {
-            totalCashOutNonExp += item.cost;
+            totalNonExpOut += item.cost;
           } else {
             totalShopCost += item.cost;
           }
           const isNonExp = isUdhariExpenseItem(item);
           const net = item.received - item.cost;
-          const badgeHtml = item.type === 'घर के कहने पर नकद दिया'
-            ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">💸 गल्ले से घटा (लाभ-हानि से बाहर)</span>'
-            : (item.type === 'किसी को उधार दिया' || item.type === 'भाई को उधार दिया'
-              ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 text-[10px] font-extrabold">📒 उधार (गल्ले से घटा)</span>'
-              : '');
-
           return `
             <tr class="${item.isPhonePe ? 'bg-purple-50/50' : (isNonExp ? 'bg-amber-50/40' : '')}">
               <td class="p-2.5 font-semibold text-slate-800">${item.title}</td>
-              <td class="p-2.5 text-slate-500">
+              <td class="p-2.5 text-slate-600">
                 ${item.type}
                 ${item.isPhonePe ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-extrabold">📱 PhonePe</span>' : ''}
-                ${badgeHtml}
               </td>
               <td class="p-2.5 font-bold text-blue-700">₹${item.received}</td>
               <td class="p-2.5 font-bold text-rose-600">₹${item.cost}</td>
-              <td class="p-2.5 font-extrabold ${isNonExp ? 'text-amber-800' : (net >= 0 ? 'text-emerald-700' : 'text-rose-700')}">
-                ${isNonExp ? 'नकद दिया (−₹' + item.cost + ')' : '₹' + net}
+              <td class="p-2.5 font-extrabold ${isNonExp ? 'text-amber-700' : (net >= 0 ? 'text-emerald-700' : 'text-rose-700')}">
+                ${isNonExp ? 'गल्ला −₹' + item.cost : '₹' + net}
               </td>
               <td class="p-2.5 text-center">
                 <button type="button" onclick="removeLineItem(${idx})" class="text-rose-600 font-bold px-2">✕</button>
@@ -2511,20 +2503,20 @@
         }).join('');
       }
 
-      const allCost = totalShopCost + totalAdvance + totalCashOutNonExp;
+      const allOut = totalShopCost + totalAdvance + totalNonExpOut;
       const netProfit = totalIn - totalShopCost;
 
       document.getElementById('itemTotalIn').textContent = '₹' + totalIn;
-      document.getElementById('itemTotalOut').textContent = '₹' + allCost;
+      document.getElementById('itemTotalOut').textContent = '₹' + allOut;
       document.getElementById('itemNetProfit').textContent = (netProfit >= 0 ? '₹' : '-₹') + Math.abs(netProfit);
 
       document.getElementById('otherIncome').value = totalIn;
-      if (totalAdvance > 0 && totalShopCost === 0 && totalCashOutNonExp === 0) {
+      if (totalAdvance > 0 && totalShopCost === 0 && totalNonExpOut === 0) {
         document.getElementById('expenseCategory').value = 'Operator Advance';
         document.getElementById('expenseAmount').value = totalAdvance;
       } else {
         document.getElementById('expenseCategory').value = 'दुकान खर्च';
-        document.getElementById('expenseAmount').value = allCost;
+        document.getElementById('expenseAmount').value = allOut;
       }
       syncNoteMetadata();
     }
@@ -2553,7 +2545,9 @@
             portalFeeCost += item.cost;
           } else {
             cashDrawerExp += item.cost;
-            if (isUdhariExpenseItem(item)) cashOutNonExp += item.cost;
+            if (isUdhariExpenseItem(item)) {
+              cashOutNonExp += item.cost;
+            }
           }
         }
       });
@@ -2564,18 +2558,28 @@
       const allOut = cashDrawerExp + returned + ownFtCash;
       const expected = afterWith + cashShopInc - allOut;
       const diff = actual - expected;
-      return { opening, brought, withdrawal, ownFtCash, deposit, returned, otherInc, cashShopInc, phonePeInc, actual, cashDrawerExp, cashOutNonExp, portalFeeCost, grossCash, afterWith, allOut, expected, diff };
+
+      return {
+        opening, brought, withdrawal, ownFtCash, deposit, returned,
+        otherInc, cashShopInc, phonePeInc, actual,
+        cashDrawerExp, cashOutNonExp, portalFeeCost,
+        grossCash, afterWith, allOut, expected, diff
+      };
     }
 
     function recalcPreview() {
-      const { opening, brought, withdrawal, ownFtCash, deposit, cashShopInc, phonePeInc, cashOutNonExp, portalFeeCost, grossCash, afterWith, allOut, expected, diff } = calcPreviewValues();
+      const {
+        opening, brought, withdrawal, ownFtCash, deposit,
+        cashShopInc, phonePeInc, cashOutNonExp, portalFeeCost,
+        grossCash, afterWith, allOut, expected, diff
+      } = calcPreviewValues();
+
+      const ppBadge = document.getElementById('totalPhonePeBadge');
+      if (ppBadge) ppBadge.textContent = '₹' + phonePeInc.toLocaleString('en-IN');
 
       document.getElementById('slipOpening').textContent = '₹' + opening.toLocaleString('en-IN');
       document.getElementById('slipBrought').textContent = '₹' + brought.toLocaleString('en-IN');
       document.getElementById('slipTotalCash').textContent = '₹' + (opening + brought).toLocaleString('en-IN');
-
-      const ppBadge = document.getElementById('totalPhonePeBadge');
-      if (ppBadge) ppBadge.textContent = '₹' + phonePeInc.toLocaleString('en-IN');
 
       document.getElementById('pSlipOpen').textContent = opening.toLocaleString('en-IN');
       document.getElementById('pSlipBrought').textContent = brought.toLocaleString('en-IN');
@@ -2586,12 +2590,14 @@
       document.getElementById('pSlipShopCashInc').textContent = cashShopInc.toLocaleString('en-IN');
       document.getElementById('pSlipPhonePeInc').textContent = phonePeInc.toLocaleString('en-IN');
       document.getElementById('pSlipShopInc').textContent = cashShopInc.toLocaleString('en-IN');
-      const pCashOutNonExpEl = document.getElementById('pSlipCashOutNonExp');
-      if (pCashOutNonExpEl) pCashOutNonExpEl.textContent = cashOutNonExp.toLocaleString('en-IN');
+
+      const pNonExpEl = document.getElementById('pSlipCashOutNonExp');
+      if (pNonExpEl) pNonExpEl.textContent = cashOutNonExp.toLocaleString('en-IN');
       const pOwnFtEl = document.getElementById('pSlipOwnFtCash');
       if (pOwnFtEl) pOwnFtEl.textContent = ownFtCash.toLocaleString('en-IN');
       const pFeeEl = document.getElementById('pSlipPortalFee');
       if (pFeeEl) pFeeEl.textContent = portalFeeCost.toLocaleString('en-IN');
+
       document.getElementById('pSlipAllOut').textContent = allOut.toLocaleString('en-IN');
       document.getElementById('pSlipFinal').textContent = expected.toLocaleString('en-IN');
 
@@ -2640,6 +2646,60 @@
     function hideSaveCommGuard() {
       const guardBox = document.getElementById('saveCommGuardBox');
       if (guardBox) guardBox.classList.add('hidden');
+    }
+
+    // आधिकारिक PDF / प्रिंट पर्ची (तारीख, समय और वॉटरमार्क के साथ)
+    function printDailySlip() {
+      const dt = document.getElementById('entryDate').value || todayStr;
+      const opName = (currentUser && currentUser.name) ? currentUser.name : 'HEERALAL';
+      const generatedAt = new Date().toLocaleString('en-IN', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      const text = buildDailyPaperSlipText().replace(/\*/g, '');
+      const win = window.open('', '_blank');
+      if (!win) {
+        showToast('पॉप-अप ब्लॉक है—कृपया ब्राउज़र में Pop-up की अनुमति दें', true);
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="hi">
+        <head>
+          <meta charset="UTF-8" />
+          <title>आधिकारिक दैनिक पर्ची - ${dt}</title>
+          <style>
+            body { font-family: 'Inter', system-ui, sans-serif; margin: 0; padding: 24px; background: #fff; color: #0f172a; }
+            .sheet { max-width: 780px; margin: 0 auto; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; position: relative; }
+            .header { background: #0f172a; color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+            .header h1 { margin: 0; font-size: 20px; }
+            .header p { margin: 4px 0 0; font-size: 12px; color: #fde68a; }
+            .watermark { position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 42px; font-weight: 800; color: rgba(15, 23, 42, 0.05); pointer-events: none; white-space: nowrap; }
+            .content { padding: 20px 24px; font-family: monospace; font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
+            .footer { background: #f1f5f9; border-top: 1px solid #cbd5e1; padding: 12px 24px; font-size: 11px; color: #475569; text-align: center; }
+          </style>
+        </head>
+        <body>
+          <div class="watermark">RUPESH COMPUTERS • OFFICIAL SLIP</div>
+          <div class="sheet">
+            <div class="header">
+              <div>
+                <h1>रूपेश कंप्यूटर्स — दोकड़ा शाखा</h1>
+                <p>आधिकारिक दैनिक हिसाब पर्ची (PDF) • दिनांक: ${dt}</p>
+              </div>
+              <div style="text-align:right;font-size:12px;color:#cbd5e1;">
+                <div>ऑपरेटर: <strong>${opName}</strong></div>
+                <div>समय: ${generatedAt}</div>
+              </div>
+            </div>
+            <div class="content">${text}</div>
+            <div class="footer">यह रूपेश कंप्यूटर्स पोर्टल द्वारा स्वतः जनरेट की गई आधिकारिक पर्ची है।</div>
+          </div>
+          <script>window.print();<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
     }
 
     function rebuildUdhariFromRecords() {
@@ -2796,7 +2856,8 @@
               ${b.manual ? `<button onclick="deleteManualUdhari('brother', ${origIdx})" class="text-rose-600 font-bold">✕</button>` : '<span class="text-[10px] text-slate-400">Auto</span>'}
             </td>
           </tr>
-        `;}).join('');
+        `;
+        }).join('');
     }
 
     function sendBrotherWhatsApp() {
@@ -2807,7 +2868,7 @@
         return;
       }
       let net = 0;
-      let lines = [`*रूपेश कंप्यूटर्स — दोकड़ा*`, `*उधारी हिसाब विवरण (${selected === 'ALL' ? 'सभी' : selected})*`, `--------------------`];
+      const lines = [`*रूपेश कंप्यूटर्स — दोकड़ा*`, `*उधारी हिसाब विवरण (${selected === 'ALL' ? 'सभी' : selected})*`, `--------------------`];
       rows.forEach(r => {
         net += (r.type === 'उधार दिया' ? r.amount : -r.amount);
         lines.push(`${r.date} | ${r.name} | ${r.type}: ₹${r.amount} (${r.note})`);
@@ -2832,6 +2893,10 @@
       }).join('');
 
       const win = window.open('', '_blank');
+      if (!win) {
+        showToast('पॉप-अप ब्लॉक है—कृपया अनुमति दें', true);
+        return;
+      }
       win.document.write(`
         <html><head><title>उधारी हिसाब - रूपेश कंप्यूटर्स</title></head>
         <body style="font-family:sans-serif;padding:20px">
@@ -2848,94 +2913,14 @@
       win.document.close();
     }
 
-    function printDailySlip() {
-      const dt = document.getElementById('entryDate').value || todayStr;
-      const opName = (currentUser && currentUser.name) ? currentUser.name : 'HEERALAL';
-      const generatedAt = new Date().toLocaleString('en-IN', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-      });
-      const textLines = buildDailyPaperSlipText().split('\n').slice(1);
-      const formattedHtml = textLines.map(line => {
-        if (/^=+$/.test(line.trim())) return '<hr style="border:0;border-top:2px solid #94a3b8;margin:10px 0;">';
-        if (/^-+$/.test(line.trim())) return '<hr style="border:0;border-top:1px dashed #cbd5e1;margin:8px 0;">';
-        const isBold = line.includes('*');
-        const clean = line.replace(/\*/g, '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const isSec = /^\d+\.\s/.test(clean.trim());
-        const isProfit = clean.includes('शुद्ध लाभ');
-        const isLoss = clean.includes('शुद्ध हानि');
-        const isFinal = clean.includes('अंतिम नकद शेष') || clean.includes('गल्ले में असली कैश') || clean.includes('मिलान स्थिति');
-
-        let style = 'margin:3px 0;font-size:13.5px;color:#1e293b;';
-        if (isBold) style += 'font-weight:700;';
-        if (isSec) style = 'margin:8px 0 4px;padding:5px 8px;background:#eff6ff;color:#1e3a8a;font-weight:800;font-size:14.5px;border-radius:6px;';
-        else if (isProfit) style = 'margin:6px 0;padding:6px 8px;background:#ecfdf5;color:#065f46;font-weight:800;font-size:14.5px;border-radius:6px;';
-        else if (isLoss) style = 'margin:6px 0;padding:6px 8px;background:#fff1f2;color:#9f1239;font-weight:800;font-size:14.5px;border-radius:6px;';
-        else if (isFinal) style = 'margin:4px 0;padding:5px 8px;background:#fef3c7;color:#0f172a;font-weight:800;font-size:14px;border-radius:6px;';
-
-        return `<div style="${style}">${clean}</div>`;
-      }).join('');
-
-      const win = window.open('', '_blank');
-      if (!win) {
-        showToast('पॉप-अप ब्लॉक है — कृपया ब्राउज़र में Pop-up की अनुमति दें', true);
-        return;
-      }
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="hi">
-        <head>
-          <meta charset="UTF-8" />
-          <title>रूपेश कंप्यूटर्स - दैनिक PDF पर्ची (${dt})</title>
-          <style>
-            @page { size: A4 portrait; margin: 12mm; }
-            body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8fafc; margin: 0; padding: 16px; color: #0f172a; }
-            .sheet { max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; position: relative; }
-            .hdr { background: #0f172a; color: #fff; padding: 18px 22px; display: flex; align-items: center; gap: 14px; }
-            .badge { width: 46px; height: 46px; border-radius: 10px; background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; }
-            .body { padding: 18px 24px; position: relative; z-index: 2; }
-            .wm { position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); font-size: 42px; font-weight: 800; color: rgba(15,23,42,0.045); pointer-events: none; white-space: nowrap; z-index: 1; }
-            .ftr { background: #f1f5f9; border-top: 1px solid #cbd5e1; padding: 12px 20px; text-align: center; font-size: 11.5px; color: #475569; }
-            .no-print { text-align: center; margin-bottom: 14px; }
-            .btn { background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
-            @media print { .no-print { display: none; } body { background: #fff; padding: 0; } .sheet { border: 1px solid #94a3b8; } }
-          </style>
-        </head>
-        <body>
-          <div class="no-print">
-            <button class="btn" onclick="window.print()">📄 Save as PDF / प्रिंट करें</button>
-          </div>
-          <div class="wm">RUPESH COMPUTERS • OFFICIAL SLIP</div>
-          <div class="sheet">
-            <div class="hdr">
-              <div class="badge">RC</div>
-              <div>
-                <div style="font-size:20px;font-weight:800;">रूपेश कंप्यूटर्स — दोकड़ा शाखा</div>
-                <div style="font-size:13px;color:#fde68a;font-weight:600;margin-top:2px;">आधिकारिक दैनिक हिसाब पर्ची (PDF) • दिनांक: ${dt}</div>
-                <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">ऑपरेटर: ${opName} | जनरेट समय: ${generatedAt}</div>
-              </div>
-            </div>
-            <div class="body">${formattedHtml}</div>
-            <div class="ftr">
-              <strong>यह सिस्टम द्वारा स्वतः जनरेट की गई आधिकारिक PDF पर्ची है।</strong><br/>
-              सत्यापित समय: ${generatedAt} • कृपया बिना बदलाव के WhatsApp ग्रुप में भेजें।
-            </div>
-          </div>
-          <script>setTimeout(function(){ window.print(); }, 350);<\/script>
-        </body>
-        </html>
-      `);
-      win.document.close();
-    }
-
-    // ये आइटम गल्ले के कैश से घटते हैं, लेकिन दुकान के लाभ-हानि (खर्च) में नहीं जुड़ते
+    // ये आइटम गल्ले के नकद से घटते हैं, लेकिन दुकान के लाभ-हानि में खर्च के रूप में नहीं जुड़ते
     function isUdhariExpenseItem(it) {
       return (
         it.type === 'Operator Advance' ||
         it.type === 'प्रमोद भैया उधारी वापसी' ||
         it.type === 'भाई को उधार दिया' ||
-        it.type === 'किसी को उधार दिया' ||
-        it.type === 'घर के कहने पर नकद दिया'
+        it.type === 'घर के कहने पर नकद दिया' ||
+        it.type === 'किसी को उधार दिया'
       );
     }
 
@@ -3022,7 +3007,6 @@
       document.getElementById('fStaffSal').textContent = '₹' + st.salary.toLocaleString('en-IN');
       document.getElementById('fSalNote').textContent = `${st.daysCount} दिन × ₹${st.dailyRate} | एडवांस ₹${st.advance} | शेष देय ₹${st.netPayableSalary}`;
 
-      // Render Daily Saving Bar Graph for Father
       const chartBox = document.getElementById('fatherDailyChartBox');
       if (chartBox) {
         const sortedForChart = [...st.filtered].sort((a, b) => a.date.localeCompare(b.date));
@@ -3068,12 +3052,8 @@
         const incRows = [];
         const expRows = [];
 
-        if (manualWComm > 0) {
-          incRows.push({ title: 'निकासी कमीशन (नकद)', amt: manualWComm, tag: 'नकद' });
-        }
-        if (manualWCommPP > 0) {
-          incRows.push({ title: 'निकासी कमीशन (PhonePe)', amt: manualWCommPP, tag: '📱 PhonePe' });
-        }
+        if (manualWComm > 0) incRows.push({ title: 'निकासी कमीशन (नकद)', amt: manualWComm, tag: 'नकद' });
+        if (manualWCommPP > 0) incRows.push({ title: 'निकासी कमीशन (PhonePe)', amt: manualWCommPP, tag: '📱 PhonePe' });
 
         if (items.length > 0) {
           items.forEach(it => {
@@ -3164,12 +3144,8 @@
         const manualWCommPP = Number(pBreak.wCommPP || 0);
 
         if (mode === 'INCOME') {
-          if (manualWComm > 0) {
-            rows.push({ date: r.date, title: 'निकासी कमीशन (नकद)', tag: 'नकद', amt: manualWComm });
-          }
-          if (manualWCommPP > 0) {
-            rows.push({ date: r.date, title: 'निकासी कमीशन (PhonePe)', tag: '📱 PhonePe', amt: manualWCommPP });
-          }
+          if (manualWComm > 0) rows.push({ date: r.date, title: 'निकासी कमीशन (नकद)', tag: 'नकद', amt: manualWComm });
+          if (manualWCommPP > 0) rows.push({ date: r.date, title: 'निकासी कमीशन (PhonePe)', tag: '📱 PhonePe', amt: manualWCommPP });
           if (items.length > 0) {
             items.forEach(it => {
               if (it.received > 0) {
@@ -3330,7 +3306,6 @@
       document.getElementById('kComm').textContent = '₹' + st.commission.toLocaleString('en-IN');
       document.getElementById('kExp').textContent = '₹' + st.totalExp.toLocaleString('en-IN');
       document.getElementById('kSal').textContent = `₹${st.netPayableSalary} (${st.daysCount} दिन, Adv ₹${st.advance})`;
-      document.getElementById('kHold').textContent = '₹' + st.latestHolding.toLocaleString('en-IN');
       document.getElementById('kNet').textContent = '₹' + st.netProfit.toLocaleString('en-IN');
 
       let pramodNetBal = 0;
@@ -3347,7 +3322,6 @@
       const kBroEl = document.getElementById('kBrothersDue');
       if (kBroEl) kBroEl.textContent = '₹' + broNetBal.toLocaleString('en-IN');
 
-      // चुने हुए माह की एंट्रियों को 1 तारीख से अंतिम तारीख तक सीधे क्रम में व्यवस्थित करें
       const monthRecordsAsc = dailyRecords
         .filter(r => r.date.startsWith(m))
         .sort((a, b) => a.date.localeCompare(b.date));
@@ -3378,15 +3352,16 @@
       tbody.innerHTML = monthRecordsAsc.map((r, mIdx) => {
         const idx = dailyRecords.indexOf(r);
         const pBreak = parsePortalBreakup(r);
-        // होल्डिंग केवल SBI Kiosk (दोकड़ा + चोंगरीबहार टर्मिनल 2) निकासी में से कुल पोर्टल जमा (ग्राहक + घर के कहने पर SBI जमा) घटाकर बनती है
         const sbiDokraOnly = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
-        const chongriSbiVal = Number(pBreak.chongriSbi || 0);
-        const homeSbiDepVal = Number(pBreak.homeSbiDep || 0);
-        const totalPortalDepForHolding = Number(r.deposit || 0) + homeSbiDepVal;
-        const netDisbursedForHolding = Math.max(0, (sbiDokraOnly + chongriSbiVal) - totalPortalDepForHolding);
+        const chongriW = Number(pBreak.chongriSbi || 0);
+        const chongriD = Number(pBreak.chongriDep || 0);
+        const homeSbiD = Number(pBreak.homeSbiDep || 0);
+        const dokraPlusHomeDep = Number(r.deposit || 0) + homeSbiD;
+        const netDisbursedCombined = (sbiDokraOnly + chongriW) - (dokraPlusHomeDep + chongriD);
+
         const rowKey = r.id || `${r.date}_${r.branch}`;
         const prevHold = prevDayHoldMap[rowKey] || 0;
-        const autoDayClosingHold = Math.max(0, prevHold + netDisbursedForHolding - r.settlementReceived);
+        const autoDayClosingHold = Math.max(0, prevHold + netDisbursedCombined - r.settlementReceived);
         const displayHolding = autoDayClosingHold;
 
         const isSlipChecked = r.reconcileStatus === 'Matched' || r.reconcileStatus === 'SlipOnly';
@@ -3402,12 +3377,8 @@
         const incDetails = [];
         const expDetails = [];
 
-        if (manualWComm > 0) {
-          incDetails.push({ title: 'निकासी कमीशन (नकद)', amt: manualWComm, tag: 'नकद' });
-        }
-        if (manualWCommPP > 0) {
-          incDetails.push({ title: 'निकासी कमीशन (PhonePe)', amt: manualWCommPP, tag: '📱 PhonePe' });
-        }
+        if (manualWComm > 0) incDetails.push({ title: 'निकासी कमीशन (नकद)', amt: manualWComm, tag: 'नकद' });
+        if (manualWCommPP > 0) incDetails.push({ title: 'निकासी कमीशन (PhonePe)', amt: manualWCommPP, tag: '📱 PhonePe' });
 
         if (items.length > 0) {
           items.forEach(it => {
@@ -3461,14 +3432,15 @@
           </td>
           <td class="p-2.5 text-xs">
             <div>बनना था (1%): <strong>₹${expectedWithComm}</strong></div>
-            <div>लिखा गया: <strong class="${isCommShort ? 'text-rose-700' : 'text-emerald-700'}">₹${enteredWithComm}</strong></div>
-            ${manualWCommPP > 0 ? `<div class="text-[10px] text-purple-800 font-bold">(नकद ₹${manualWComm} + PhonePe ₹${manualWCommPP})</div>` : ''}
+            <div>लिखा: <strong class="${isCommShort ? 'text-rose-700' : 'text-emerald-700'}">₹${enteredWithComm}</strong></div>
+            ${manualWCommPP > 0 ? `<div class="text-[10px] text-purple-700 font-bold">📱 PhonePe: ₹${manualWCommPP}</div>` : ''}
             ${isCommShort
               ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">⚠️ ₹${expectedWithComm - enteredWithComm} कम लिखा!</span>`
               : `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">पूरा सही ✓</span>`}
           </td>
           <td class="p-2.5 text-xs space-y-1">
             <div>लाया: <strong>₹${r.cashBrought}</strong> | जमा: <strong>₹${r.cashReturned}</strong></div>
+            ${homeSbiD > 0 ? `<div class="text-[10px] text-cyan-800 font-bold">घर SBI जमा: ₹${homeSbiD}</div>` : ''}
             ${appr.approved
               ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">मंजूर (${appr.approvedBy}) ✓</span>`
               : `<button onclick="quickApproveFromAdmin(${idx})" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 hover:bg-amber-600 text-white">Pending • Approve करें</button>`}
@@ -3478,21 +3450,24 @@
             <strong class="${r.cashDiff === 0 ? 'text-emerald-600' : 'text-rose-600'}">Diff: ₹${r.cashDiff}</strong>
           </td>
           <td class="p-2.5 text-xs space-y-1">
-            <strong id="netDisb_${idx}" class="block text-sm text-slate-900">₹${netDisbursedForHolding.toLocaleString('en-IN')}</strong>
-            <span class="block text-[11px] text-slate-500">दोकड़ा SBI ₹${pBreak.sbi} | CRGB ₹${pBreak.crgb} | DigiPay ₹${pBreak.digipay}</span>
-            ${homeSbiDepVal > 0 ? `<span class="inline-block px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-300 text-[10px] font-bold text-cyan-900">घर से SBI पोर्टल जमा: −₹${homeSbiDepVal.toLocaleString('en-IN')}</span>` : ''}
-            <div class="flex items-center gap-1 pt-0.5">
-              <span class="text-[10px] font-bold text-orange-800">चोंगरीबहार T2:</span>
-              <input type="number" id="chongri_${idx}" value="${chongriSbiVal}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${totalPortalDepForHolding})" placeholder="0" class="w-20 px-1.5 py-0.5 rounded border border-orange-400 bg-orange-50 text-[11px] font-extrabold text-orange-950" />
-            </div>
-            ${Number(pBreak.ownFt || 0) > 0 ? `<span class="inline-block px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-[10px] font-bold text-teal-800">SBI FT (अपने खाते में → कैश दिया): ₹${Number(pBreak.ownFt).toLocaleString('en-IN')}</span>` : ''}
+            <strong id="netDisbDisplay_${idx}" class="block text-sm ${netDisbursedCombined < 0 ? 'text-teal-700' : 'text-slate-900'}">${netDisbursedCombined < 0 ? '-₹' : '₹'}${Math.abs(netDisbursedCombined).toLocaleString('en-IN')}</strong>
+            <span class="block text-[11px] text-slate-500">दोकड़ा SBI ₹${sbiDokraOnly} | CRGB ₹${pBreak.crgb} | Digi ₹${pBreak.digipay}</span>
+            ${Number(pBreak.ownFt || 0) > 0 ? `<span class="inline-block px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-[10px] font-bold text-teal-800">SBI FT कैश: ₹${Number(pBreak.ownFt).toLocaleString('en-IN')}</span>` : ''}
             <div class="pt-1 border-t border-slate-200 flex items-center gap-1">
+              <span class="text-[10px] font-bold text-orange-800">चोंगरीबहार निक(+):</span>
+              <input type="number" id="chongri_${idx}" value="${chongriW}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${dokraPlusHomeDep})" class="w-20 px-1.5 py-0.5 rounded border border-orange-400 bg-orange-50 text-[11px] font-extrabold text-orange-950" />
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] font-bold text-teal-800">चोंगरीबहार जमा(−):</span>
+              <input type="number" id="chongriDep_${idx}" value="${chongriD}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${dokraPlusHomeDep})" class="w-20 px-1.5 py-0.5 rounded border border-teal-400 bg-teal-50 text-[11px] font-extrabold text-teal-950" />
+            </div>
+            <div class="flex items-center gap-1">
               <span class="text-[10px] font-bold text-amber-900">कल का होल्डिंग:</span>
-              <input type="number" id="prevHold_${idx}" value="${prevHold}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${totalPortalDepForHolding})" placeholder="10000" class="w-20 px-1.5 py-0.5 rounded border border-amber-400 bg-amber-50 text-[11px] font-extrabold text-amber-950" />
+              <input type="number" id="prevHold_${idx}" value="${prevHold}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${dokraPlusHomeDep})" placeholder="0" class="w-20 px-1.5 py-0.5 rounded border border-amber-400 bg-amber-50 text-[11px] font-extrabold text-amber-950" />
             </div>
           </td>
           <td class="p-2.5">
-            <input type="number" id="set_${idx}" value="${r.settlementReceived}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${totalPortalDepForHolding})" placeholder="कंपनी से आया" class="w-24 px-2 py-1.5 rounded-lg border-2 border-blue-400 text-xs font-extrabold bg-white" />
+            <input type="number" id="set_${idx}" value="${r.settlementReceived}" oninput="recalcSingleDayHolding(${idx}, ${sbiDokraOnly}, ${dokraPlusHomeDep})" placeholder="कंपनी से आया" class="w-24 px-2 py-1.5 rounded-lg border-2 border-blue-400 text-xs font-extrabold bg-white" />
           </td>
           <td class="p-2.5">
             <input type="number" id="hold_${idx}" value="${displayHolding}" class="w-24 px-2 py-1.5 rounded-lg border border-amber-400 bg-amber-50 text-xs font-extrabold text-amber-950" />
@@ -3533,9 +3508,9 @@
                   : incDetails.map(ir => `<div class="flex justify-between"><span>${ir.title} <span class="text-[10px] text-slate-500">(${ir.tag})</span></span><strong class="text-blue-700">+ ₹${Number(ir.amt).toLocaleString('en-IN')}</strong></div>`).join('')}
               </div>
               <div class="bg-white rounded-xl border border-rose-200 p-3 space-y-1.5">
-                <div class="font-extrabold text-rose-800 border-b border-rose-100 pb-1">➖ इस दिन का खर्च व नकद भुगतान (दुकान खर्च ₹${realShopExp.toLocaleString('en-IN')})</div>
+                <div class="font-extrabold text-rose-800 border-b border-rose-100 pb-1">➖ इस दिन का सारा खर्च व नकद भुगतान (दुकान खर्च ₹${realShopExp.toLocaleString('en-IN')})</div>
                 ${expDetails.length === 0
-                  ? '<div class="text-slate-400">कोई खर्च या भुगतान दर्ज नहीं</div>'
+                  ? '<div class="text-slate-400">कोई खर्च दर्ज नहीं</div>'
                   : expDetails.map(er => `<div class="flex justify-between"><span>${er.title} <span class="text-[10px] text-slate-500">(${er.tag})</span></span><strong class="text-rose-600">- ₹${Number(er.amt).toLocaleString('en-IN')}</strong></div>`).join('')}
               </div>
               <div class="bg-white rounded-xl border border-amber-200 p-3 space-y-1.5">
@@ -3543,9 +3518,11 @@
                 <div class="flex justify-between"><span>सुबह ओपनिंग कैश:</span><strong>₹${Number(r.openingCash || 0).toLocaleString('en-IN')}</strong></div>
                 <div class="flex justify-between"><span>बाहर/घर से लाया:</span><strong>₹${Number(r.cashBrought || 0).toLocaleString('en-IN')}</strong></div>
                 ${sources.length > 0 ? `<div class="text-[11px] text-indigo-700">${sources.map(s => `• ${s.person}: ₹${s.amount}`).join('<br/>')}</div>` : ''}
-                <div class="flex justify-between"><span>पोर्टल जमा:</span><strong>₹${Number(r.deposit || 0).toLocaleString('en-IN')}</strong></div>
+                <div class="flex justify-between"><span>ग्राहक पोर्टल जमा:</span><strong>₹${Number(r.deposit || 0).toLocaleString('en-IN')}</strong></div>
+                ${homeSbiD > 0 ? `<div class="flex justify-between text-cyan-800"><span>घर के कहने पर SBI जमा:</span><strong>₹${homeSbiD.toLocaleString('en-IN')}</strong></div>` : ''}
+                ${chongriW > 0 ? `<div class="flex justify-between text-orange-800"><span>चोंगरीबहार (T2) निकासी:</span><strong>₹${chongriW.toLocaleString('en-IN')}</strong></div>` : ''}
+                ${chongriD > 0 ? `<div class="flex justify-between text-teal-800"><span>चोंगरीबहार (T2) जमा:</span><strong>₹${chongriD.toLocaleString('en-IN')}</strong></div>` : ''}
                 <div class="flex justify-between"><span>रात घर जमा किया:</span><strong>₹${Number(r.cashReturned || 0).toLocaleString('en-IN')}</strong></div>
-                ${chongriSbiVal > 0 ? `<div class="flex justify-between text-orange-800 font-bold"><span>चोंगरीबहार T2 निकासी:</span><span>₹${chongriSbiVal.toLocaleString('en-IN')}</span></div>` : ''}
                 <div class="flex justify-between border-t border-slate-200 pt-1 text-emerald-800 font-extrabold"><span>उस दिन की शुद्ध आय:</span><span>₹${dailyNetIncome.toLocaleString('en-IN')}</span></div>
               </div>
             </div>
@@ -3579,22 +3556,26 @@
       return (monthlySettings[m] && Number(monthlySettings[m].openingHolding)) || 0;
     }
 
-    function recalcSingleDayHolding(idx, sbiDokraOnly, depositVal) {
+    function recalcSingleDayHolding(idx, sbiDokraOnly, dokraPlusHomeDep) {
       const r = dailyRecords[idx];
       const prevHoldEl = document.getElementById('prevHold_' + idx);
       const prevHoldVal = prevHoldEl ? Number(prevHoldEl.value || 0) : 0;
       if (r) setDayOpeningHolding(r.date, r.branch, prevHoldVal);
 
-      const chongriEl = document.getElementById('chongri_' + idx);
-      const chongriVal = chongriEl ? Number(chongriEl.value || 0) : 0;
-      const netDisbursed = Math.max(0, (Number(sbiDokraOnly || 0) + chongriVal) - Number(depositVal || 0));
+      const chongriW = Number((document.getElementById('chongri_' + idx) || {}).value || 0);
+      const chongriD = Number((document.getElementById('chongriDep_' + idx) || {}).value || 0);
+      const netDisbursed = (sbiDokraOnly + chongriW) - (dokraPlusHomeDep + chongriD);
 
-      const netDisbEl = document.getElementById('netDisb_' + idx);
-      if (netDisbEl) netDisbEl.textContent = '₹' + netDisbursed.toLocaleString('en-IN');
+      const netDisbEl = document.getElementById('netDisbDisplay_' + idx);
+      if (netDisbEl) {
+        netDisbEl.textContent = (netDisbursed < 0 ? '-₹' : '₹') + Math.abs(netDisbursed).toLocaleString('en-IN');
+        netDisbEl.className = `block text-sm ${netDisbursed < 0 ? 'text-teal-700' : 'text-slate-900'}`;
+      }
 
       const settlementVal = Number(document.getElementById('set_' + idx).value || 0);
       const holdingVal = Math.max(0, prevHoldVal + netDisbursed - settlementVal);
       document.getElementById('hold_' + idx).value = holdingVal;
+
       const hintEl = document.getElementById('holdHint_' + idx);
       if (hintEl) {
         hintEl.textContent = holdingVal === 0 ? 'होल्डिंग क्लियर ✓' : 'आज का क्लोजिंग होल्डिंग';
@@ -3640,16 +3621,15 @@
 
       const r = dailyRecords[idx];
       const pBreak = parsePortalBreakup(r);
-      const sbiOnlyWithdrawal = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
-      const chongriVal = Number(pBreak.chongriSbi || 0);
-      const homeSbiDepVal = Number(pBreak.homeSbiDep || 0);
-      const netDisbursedByHira = Math.max(0, (sbiOnlyWithdrawal + chongriVal) - (r.deposit + homeSbiDepVal));
+      const sbiDokraOnly = pBreak.sbi !== undefined ? Number(pBreak.sbi || 0) : r.withdrawal;
+      const netDisbursedCombined =
+        (sbiDokraOnly + Number(pBreak.chongriSbi || 0)) - (Number(r.deposit || 0) + Number(pBreak.homeSbiDep || 0) + Number(pBreak.chongriDep || 0));
       const prevHoldEl = document.getElementById('prevHold_' + idx);
       const prevHoldVal = prevHoldEl ? Number(prevHoldEl.value || 0) : (getDayOpeningHolding(r.date, r.branch) || 0);
 
       r.settlementReceived = Number(r.settlementReceived || 0) + amt;
-      r.holdingPending = Math.max(0, prevHoldVal + netDisbursedByHira - r.settlementReceived);
-      if (r.holdingPending === 0 && netDisbursedByHira > 0 && r.reconcileStatus === 'SlipOnly') {
+      r.holdingPending = Math.max(0, prevHoldVal + netDisbursedCombined - r.settlementReceived);
+      if (r.holdingPending === 0 && netDisbursedCombined > 0 && r.reconcileStatus === 'SlipOnly') {
         r.reconcileStatus = 'Matched';
       }
 
@@ -3698,11 +3678,12 @@
         setDayOpeningHolding(dailyRecords[idx].date, dailyRecords[idx].branch, Number(prevHoldEl.value || 0));
       }
 
-      // यदि ओनर ने चोंगरीबहार (T2) की निकासी यहाँ से बदली हो, तो उसे भी सुरक्षित करें
       const chongriEl = document.getElementById('chongri_' + idx);
-      if (chongriEl && dailyRecords[idx]) {
+      const chongriDepEl = document.getElementById('chongriDep_' + idx);
+      if (dailyRecords[idx] && (chongriEl || chongriDepEl)) {
         const pBreak = parsePortalBreakup(dailyRecords[idx]);
-        pBreak.chongriSbi = Number(chongriEl.value || 0);
+        if (chongriEl) pBreak.chongriSbi = Number(chongriEl.value || 0);
+        if (chongriDepEl) pBreak.chongriDep = Number(chongriDepEl.value || 0);
         dailyRecords[idx].expenseNote = updatePortalTagInNote(dailyRecords[idx].expenseNote, pBreak);
       }
 
@@ -3714,7 +3695,7 @@
       renderAdminDashboard();
       renderFatherDashboard();
 
-      showToast('✅ मिलान, चोंगरीबहार T2, होल्डिंग और लॉक सेव हो गया!');
+      showToast('✅ मिलान, होल्डिंग और लॉक सेव हो गया!');
       postToGoogleSheet({ action: 'SAVE_DAILY', record: dailyRecords[idx] });
     }
 
