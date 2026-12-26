@@ -596,15 +596,17 @@
                 💾 आज का पूरा हिसाब सेव करें
               </button>
               <button type="button" onclick="downloadOrShareSlipJPEG()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-3.5 rounded-xl shadow transition text-sm">
-                🖼️ JPEG पर्ची भेजें / डाउनलोड करें
+                🖼️ सीधे JPEG भेजें
               </button>
-              <button type="button" onclick="printDailySlip()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-5 py-3.5 rounded-xl shadow transition text-sm">
-                📄 PDF पर्ची सेव / प्रिंट करें
+              <button type="button" onclick="downloadOrShareSlipPDF()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-5 py-3.5 rounded-xl shadow transition text-sm">
+                📄 सीधे PDF भेजें
               </button>
-              <button type="button" onclick="openWhatsAppGroupOnly()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-3.5 rounded-xl shadow transition text-sm">
-                📲 WhatsApp ग्रुप खोलें
+              <button type="button" onclick="printDailySlip()" class="w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-4 py-3.5 rounded-xl shadow transition text-sm">
+                🖨️ प्रिंट
               </button>
             </div>
+            <span class="text-xs text-slate-500">मोबाइल पर "सीधे JPEG भेजें" या "सीधे PDF भेजें" दबाते ही WhatsApp में फॉरवर्ड का विकल्प खुल जाएगा।</span>
+          </div>
             <span class="text-xs text-slate-500">सेव करते ही डेटा सीधे Google Sheet में सुरक्षित हो जाएगा। रिपोर्ट केवल JPEG / PDF में भेजें।</span>
           </div>
 
@@ -1313,7 +1315,7 @@
         const isBoldLine = raw.includes('*');
         const cleanText = raw.replace(/\*/g, '');
         const isSectionTitle = /^\d+\.\s/.test(cleanText.trim());
-        const isProfit = cleanText.includes('शुद्ध लाभ');
+        const isProfit = cleanText.includes('शुद्ध लाभ') || cleanText.includes('होल्डिंग मिलान हो गया है');
         const isLoss = cleanText.includes('शुद्ध हानि');
         const isHighlight = cleanText.includes('अंतिम नकद शेष') || cleanText.includes('गल्ले में असली कैश') || cleanText.includes('मिलान स्थिति');
 
@@ -1484,49 +1486,127 @@
       return { canvas, dt };
     }
 
-    // JPEG पर्ची डाउनलोड या सीधे मोबाइल से WhatsApp पर शेयर करें
+    // कैनवास के JPEG डेटा से तुरंत असली PDF बाइनरी बनाने वाला सहायक फ़ंक्शन (बिना किसी बाहरी देरी के)
+    function buildPdfBlobFromJpeg(jpegBytes, imgW, imgH) {
+      const encoder = new TextEncoder();
+      const pw = 595.28;
+      const ph = Number(((imgH / imgW) * pw).toFixed(2));
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushStr(str) {
+        const bytes = encoder.encode(str);
+        chunks.push(bytes);
+        byteLen += bytes.length;
+      }
+      function pushBytes(arr) {
+        chunks.push(arr);
+        byteLen += arr.length;
+      }
+
+      pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+      // Object 1: Catalog
+      offsets.push(byteLen);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      // Object 2: Pages
+      offsets.push(byteLen);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      // Object 3: Page
+      offsets.push(byteLen);
+      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+      // Object 4: JPEG Image XObject
+      offsets.push(byteLen);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      // Object 5: Page Content Stream
+      const contentStream = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+      offsets.push(byteLen);
+      pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream\nendobj\n`);
+
+      // Cross-reference table
+      const xrefOffset = byteLen;
+      pushStr(`xref\n0 ${offsets.length}\n`);
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    // JPEG या PDF फ़ाइल को सीधे WhatsApp/Share शीट में फॉरवर्ड करें (डेस्कटॉप पर तुरंत डाउनलोड + ग्रुप खोलें)
+    async function shareOrForwardFile(blob, fileName, mimeType, dt, label) {
+      const file = new File([blob], fileName, { type: mimeType });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: `रूपेश कंप्यूटर्स दैनिक पर्ची (${dt})`,
+            text: `रूपेश कंप्यूटर्स — दोकड़ा शाखा दैनिक हिसाब (${dt})`,
+            files: [file]
+          });
+          showToast(`✅ ${label} सीधे शेयर हो गया!`);
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === 'AbortError') return;
+        }
+      }
+
+      // डेस्कटॉप ब्राउज़र जहाँ डायरेक्ट Share शीट नहीं होती, वहाँ तुरंत डाउनलोड करके WhatsApp ग्रुप खोलें
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+      showToast(`✅ ${fileName} तैयार हो गया — WhatsApp ग्रुप खुल रहा है, सीधे अटैच कर दें!`);
+      setTimeout(() => openWhatsAppGroupOnly(), 700);
+    }
+
+    // सीधे JPEG पर्ची फॉरवर्ड / शेयर करें
     async function downloadOrShareSlipJPEG() {
       try {
         const { canvas, dt } = generateSlipCanvas();
         const fileName = `RupeshComputers_Hisab_${dt}.jpg`;
-
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.94));
         if (!blob) {
-          showToast('JPEG बनाने में समस्या आई, कृपया PDF विकल्प उपयोग करें', true);
+          showToast('JPEG बनाने में समस्या आई', true);
           return;
         }
-
-        const file = new File([blob], fileName, { type: 'image/jpeg' });
-
-        // मोबाइल ब्राउज़र में सीधे WhatsApp शेयर शीट खोलें
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({
-              title: `रूपेश कंप्यूटर्स दैनिक पर्ची (${dt})`,
-              text: `रूपेश कंप्यूटर्स — दोकड़ा शाखा दैनिक हिसाब (${dt})`,
-              files: [file]
-            });
-            showToast('JPEG पर्ची शेयर हो गई ✓');
-            return;
-          } catch (shareErr) {
-            if (shareErr && shareErr.name === 'AbortError') return;
-          }
-        }
-
-        // डेस्कटॉप या fallback पर सीधे JPEG डाउनलोड करें
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-
-        showToast(`✅ ${fileName} डाउनलोड हो गया — अब WhatsApp ग्रुप में इमेज भेज दें!`);
+        await shareOrForwardFile(blob, fileName, 'image/jpeg', dt, 'JPEG पर्ची');
       } catch (err) {
         console.error(err);
         showToast('JPEG बनाने में त्रुटि आई', true);
+      }
+    }
+
+    // सीधे PDF पर्ची फॉरवर्ड / शेयर करें (बिना प्रिंट डायलॉग की देरी के)
+    async function downloadOrShareSlipPDF() {
+      try {
+        const { canvas, dt } = generateSlipCanvas();
+        const fileName = `RupeshComputers_Hisab_${dt}.pdf`;
+        const jpegBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+        if (!jpegBlob) {
+          showToast('PDF बनाने में समस्या आई', true);
+          return;
+        }
+        const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+        const pdfBlob = buildPdfBlobFromJpeg(jpegBytes, canvas.width, canvas.height);
+        await shareOrForwardFile(pdfBlob, fileName, 'application/pdf', dt, 'PDF पर्ची');
+      } catch (err) {
+        console.error(err);
+        showToast('PDF बनाने में त्रुटि आई', true);
       }
     }
 
@@ -1621,14 +1701,17 @@
           ? `   *आज का शुद्ध लाभ (Net Profit) = +₹${dailyNetProfit.toLocaleString('en-IN')}* (आय ₹${otherInc.toLocaleString('en-IN')} − खर्च ₹${totalShopExp.toLocaleString('en-IN')})`
           : `   *आज की शुद्ध हानि (Net Loss) = -₹${Math.abs(dailyNetProfit).toLocaleString('en-IN')}* (आय ₹${otherInc.toLocaleString('en-IN')} − खर्च ₹${totalShopExp.toLocaleString('en-IN')})`,
         `==============================`,
-        `*7. अंतिम गल्ला कैश मिलान व होल्डिंग*`,
+        `*7. अंतिम गल्ला कैश मिलान${settleRec > 0 ? ' व होल्डिंग' : ''}*`,
         phonePeInc > 0 ? `   कुल PhonePe प्राप्त (खाते में) = ₹${phonePeInc.toLocaleString('en-IN')}` : '',
         `   *अंतिम नकद शेष (गल्ले में बचना चाहिए) = ₹${expected.toLocaleString('en-IN')}*`,
         `   *गल्ले में असली कैश गिनती = ₹${act.toLocaleString('en-IN')}*`,
         kept > 0 ? `   कल सुबह के लिए रखा कैश = ₹${kept.toLocaleString('en-IN')}` : '',
         `   *मिलान स्थिति: ${diff === 0 ? 'बिल्कुल बराबर ✓' : 'अंतर ₹' + diff.toLocaleString('en-IN')}*`,
-        (prevHold > 0 || settleRec > 0 || holdPend > 0)
-          ? `   होल्डिंग मिलान: पिछला ₹${prevHold.toLocaleString('en-IN')} | सेटलमेंट आया ₹${settleRec.toLocaleString('en-IN')} | अंतिम होल्डिंग बाकी ₹${holdPend.toLocaleString('en-IN')}`
+        settleRec > 0
+          ? `   *✅ BC कंपनी सेटलमेंट जमा (₹${settleRec.toLocaleString('en-IN')}) दर्ज — होल्डिंग मिलान हो गया है ✓*`
+          : '',
+        settleRec > 0
+          ? `   होल्डिंग विवरण: पिछला ₹${prevHold.toLocaleString('en-IN')} | अंतिम होल्डिंग बाकी ₹${holdPend.toLocaleString('en-IN')}`
           : ''
       ].filter(Boolean).join('\n');
     }
